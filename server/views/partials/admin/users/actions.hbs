@@ -1,0 +1,24 @@
+<td class="admin-actions">
+	<div>
+		{{#unless is_admin}}
+			{{#if is_pro}}
+				{{> admin/action className="admin-plain" icon="icons/crown" label="Suspend Pro" url="/manage-user-pro?id=" suffix=id}}
+			{{else}}
+				{{> admin/action className="admin-plain" icon="icons/crown" label="Grant Pro" url="/manage-user-pro?id=" suffix=id}}
+			{{/if}}
+		{{/unless}}
+		{{#> admin/more label=email}}
+			<a href="/admin?view=links&amp;user={{id}}">{{> icons/link}} View links</a>
+			<a href="/admin?view=domains&amp;user={{id}}">{{> icons/globe}} View domains</a>
+			<a href="/admin?view=payments&amp;user={{id}}">{{> icons/credit_card}} View payments</a>
+			{{#ifEquals id @root.currentUserId}}
+				<a href="/settings">{{> icons/user_round}} Your settings</a>
+			{{else}}
+				{{#unless banned}}
+					{{> admin/action className="admin-danger" icon="icons/stop" label="Ban user" url="/confirm-user-ban?id=" suffix=id}}
+				{{/unless}}
+				{{> admin/action className="admin-danger" icon="icons/trash" label="Delete user" url="/confirm-user-delete?id=" suffix=id}}
+			{{/ifEquals}}
+		{{/admin/more}}
+	</div>
+</td>

@@ -1,0 +1,27 @@
+{{> header}}
+<main class="discovery">
+	<header class="discovery-hero directory-heading">
+		<div>
+			<h1>Link directory</h1>
+			<p>Browse shared links by topic.</p>
+		</div>
+		<div class="category-search">
+			{{> icons/search}}
+			<input id="category-search" type="search" aria-label="Search categories" placeholder="Search categories">
+		</div>
+	</header>
+	<p class="empty-state" role="status" hidden>No matching categories.</p>
+	<div class="category-grid">
+		{{#each categories}}
+			<a class="category-card" href="/directory/{{slug}}">
+				<span class="category-icon">{{{icon}}}</span>
+				<span class="category-copy">
+					<strong>{{name}}</strong>
+					<span>{{link_count}} {{#ifEquals link_count 1}}link{{else}}links{{/ifEquals}}</span>
+				</span>
+				{{> icons/chevron_right}}
+			</a>
+		{{/each}}
+	</div>
+</main>
+{{> footer}}

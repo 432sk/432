@@ -1,0 +1,20 @@
+<div class="qr-destination {{destination.type}}">
+  {{#ifEquals destination.type "protected"}}
+    {{> icons/lock}}
+  {{/ifEquals}}
+  {{#ifEquals destination.type "payto"}}
+    <img src="https://corecdn.info/mark/32/payto.svg" alt="" />
+  {{/ifEquals}}
+  {{#ifEquals destination.type "ipfs"}}
+    <img src="/images/ipfs-light.svg" alt="" />
+  {{/ifEquals}}
+  {{#ifEquals destination.type "magnet"}}
+    {{> icons/magnet}}
+  {{/ifEquals}}
+  {{#ifEquals destination.type "tor"}}
+    {{> icons/target}}
+  {{/ifEquals}}
+  <span>{{destination.label}}</span>
+</div>
+<div id="qr-page-code" class="qr-code" data-url="{{url}}"></div>
+<button type="button" class="primary" hx-on:click="downloadQRCode('#qr-page-code')">Download QR code</button>

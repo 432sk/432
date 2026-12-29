@@ -1,0 +1,42 @@
+<div class="content">
+  <h2>Ban link?</h2>
+  <p>
+    Ban <b>{{link}}</b> and stop it from redirecting?
+  </p>
+	<div class="ban-checklist">
+		{{#if hasOwner}}
+			<label class="checkbox"><input name="user" type="checkbox"> Also ban the owner</label>
+			<label class="checkbox"><input name="userLinks" type="checkbox"> Ban all links by this owner</label>
+		{{/if}}
+		{{#if isWeb}}
+			<label class="checkbox"><input name="host" type="checkbox"> Ban the destination IP address</label>
+			<label class="checkbox"><input name="domain" type="checkbox"> Ban the destination domain</label>
+		{{/if}}
+	</div>
+	<div class="buttons">
+    <button type="button" hx-on:click="closeDialog()">Cancel</button>
+    <button
+      type="button"
+      class="danger confirm"
+      hx-post="/api/links/admin/ban/{id}"
+      hx-ext="path-params"
+      hx-vals='{"id":"{{id}}"}'
+      hx-target="closest .content"
+      hx-swap="none"
+      hx-include=".ban-checklist"
+      hx-indicator="closest .content"
+      hx-select-oob="#dialog-error"
+    >
+      <span class="stop">
+        {{> icons/stop}}
+      </span>
+      Ban
+    </button>
+    {{> icons/spinner}}
+  </div>
+  <div id="dialog-error">
+    {{#if error}}
+      <p class="error">{{error}}</p>
+    {{/if}}
+  </div>
+</div>

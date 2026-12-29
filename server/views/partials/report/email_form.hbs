@@ -1,0 +1,50 @@
+<form id="report-email-form">
+	{{#if email_fallback_message}}
+		<p class="error">{{email_fallback_message}}</p>
+	{{/if}}
+	<p>
+		Send your report by email. Enter the shortened link and select an abuse subject below. We will
+		prepare an email to <a href="mailto:{{report_email}}">{{report_email}}</a>.
+	</p>
+	<label>
+		Link
+		<input type="text" id="report-email-link" name="link" value="{{link_value}}"
+			placeholder="{{default_domain}}/example"
+			required
+			hx-get="/api/links/report/lookup"
+			hx-trigger="change, keyup changed delay:500ms"
+			hx-target="#report-link-status"
+			hx-swap="outerHTML"
+			hx-include="#report-email-form"
+			oninput="
+				this.value = this.value.replace(/^https?:\/\//i, '');
+				const status = document.getElementById('report-link-status');
+				status.textContent = this.value ? 'Checking shortened link…' : '';
+				status.className = 'report-link-status';
+				status.dataset.verified = 'false';
+				const submit = document.getElementById('report-email-submit');
+				submit.classList.add('disabled');
+				submit.setAttribute('aria-disabled', 'true');
+				submit.href = '#';
+			" />
+		<input type="hidden" name="email_mode" value="true" />
+		<div id="report-link-status"
+			class="report-link-status {{#if email_link_verified}}success{{/if}}"
+			data-verified="{{#if email_link_verified}}true{{else}}false{{/if}}">
+			{{#if email_link_verified}}Link found. You can continue by email.{{/if}}
+		</div>
+	</label>
+	<label>
+		Abuse subject
+		<select id="report-email-subject" name="abuse_subject" required>
+			<option value="">Select a subject</option>
+			{{#each abuse_subjects}}
+				<option value="{{subject}}" {{#if selected}}selected{{/if}}>{{subject}}</option>
+			{{/each}}
+		</select>
+	</label>
+	<a id="report-email-submit" class="button primary disabled" href="#" aria-disabled="true"
+		data-report-email="{{report_email}}">
+		Continue by email
+	</a>
+</form>

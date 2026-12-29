@@ -1,0 +1,14 @@
+<div class="admin-pager" data-total="{{total}}" data-skip="{{skip}}" data-limit="{{limit}}">
+	<label>Rows per page
+		<select data-limit-select aria-label="Rows per page">
+			<option {{#ifEquals limit 10}}selected{{/ifEquals}}>10</option>
+			<option {{#ifEquals limit 20}}selected{{/ifEquals}}>20</option>
+			<option {{#ifEquals limit 50}}selected{{/ifEquals}}>50</option>
+		</select>
+	</label>
+	<div>
+		{{#if multiplePages}}<span>{{start}}–{{end}} of {{totalLabel}}</span>{{/if}}
+		<button type="button" data-step="-1" aria-label="Previous page" {{#unless hasPrevious}}disabled{{/unless}}>{{> icons/chevron_left}}</button>
+		<button type="button" data-step="1" aria-label="Next page" {{#unless hasNext}}disabled{{/unless}}>{{> icons/chevron_right}}</button>
+	</div>
+</div>

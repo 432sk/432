@@ -1,0 +1,29 @@
+{{> header}}
+<section id="refunds" class="section-container">
+	<h1>Refunds</h1>
+	<p>
+		The seller handles refunds for paid links. Contact them with the short URL, transaction
+		ID and reason for your request. Sellers must resolve requests within seven days.
+		For a Pro purchase, see <a href="/terms#withdrawal">withdrawal and Pro refunds</a>.
+	</p>
+	<p>
+		This form asks us to forward your request to the seller’s account address, using your
+		account address for replies. <strong>CorePass account aliases cannot receive email.</strong>
+		If either party uses an alias, use the seller’s direct contact method.
+		{{#if contact_email}}If you cannot reach the seller, <a href="/terms#contact">contact us</a>.{{/if}}
+	</p>
+	<p>
+		Submitting the form does not guarantee delivery or a refund. Your statutory rights remain
+		unaffected. Read the <a href="/terms#paid-link-refunds">paid-link refund terms</a> and
+		<a href="/privacy#requests">how we handle your request</a>.
+	</p>
+	{{#if user}}
+		{{> refunds/form}}
+	{{else}}
+		<div class="refund-login-panel">
+			<p>You must be signed in to submit a refund request.</p>
+			<a class="button primary" href="/login?returnTo=/refunds">Sign in to continue</a>
+		</div>
+	{{/if}}
+</section>
+{{> footer}}

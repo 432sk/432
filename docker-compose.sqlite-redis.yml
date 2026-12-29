@@ -1,0 +1,28 @@
+name: "432"
+
+services:
+  server:
+    image: 432-server
+    build:
+      context: .
+    volumes:
+      - db_data_sqlite:/var/lib/432
+      - custom_data:/432/custom
+    environment:
+      DB_FILENAME: "/var/lib/432/data.sqlite"
+      REDIS_ENABLED: true
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    ports:
+      - 3000:3000
+    depends_on:
+      redis:
+        condition: service_started
+  redis:
+    image: redis:alpine
+    restart: always
+    expose:
+      - 6379
+volumes:
+  db_data_sqlite:
+  custom_data:

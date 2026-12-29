@@ -1,0 +1,31 @@
+<section id="main-table-wrapper" class="my-links">
+	<div class="links-title">
+		<h1>My links</h1>
+		<a class="button primary" href="/"><span>{{> icons/plus}}</span> New link</a>
+	</div>
+	<table
+		hx-get="/api/links"
+		hx-target="tbody"
+		hx-swap="outerHTML"
+		hx-select="tbody"
+		hx-disinherit="*"
+		hx-include=".links-controls"
+		hx-params="not total"
+		hx-sync="this:replace"
+		hx-select-oob="#total"
+		hx-trigger="
+			load once,
+			reloadMainTable from:body,
+			click delay:100ms from:button.nav,
+			input changed delay:500ms from:[name='search'],
+			change from:[name='favorites'],
+			change from:[name='protocol'],
+			sortLinks"
+		hx-on:htmx:after-on-load="updateLinksNav()"
+	>
+		{{> links/thead}}
+		{{> links/tbody}}
+		{{> links/tfoot}}
+	</table>
+	{{> links/dialog/frame}}
+</section>

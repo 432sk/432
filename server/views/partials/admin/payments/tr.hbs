@@ -1,0 +1,23 @@
+<tr>
+	<td class="admin-primary">
+		<div class="admin-identity">
+			<span class="admin-symbol" data-type="Payment">{{> icons/credit_card}}</span>
+			<div>
+				<a class="admin-truncate" href="{{link.url}}" target="_blank" rel="noopener noreferrer" title="{{link.link}}">{{link.link}}</a>
+				<small class="admin-truncate" title="{{target}}">{{target}}</small>
+			</div>
+		</div>
+	</td>
+	<td data-label="Owner">{{> admin/account fallback="No owner"}}</td>
+	<td data-label="Merchant Core ID">
+		{{#if payment_core_id_print}}
+			<div class="admin-inline">
+				<code class="admin-truncate" title="{{payment_core_id_print}}">{{payment_core_id_print}}</code>
+				{{> admin/copy value=payment_core_id_print label="Core ID"}}
+			</div>
+		{{else}}—{{/if}}
+	</td>
+	<td data-label="Transaction ID">{{> admin/transaction}}</td>
+	<td data-label="Paid at"><time datetime="{{timestamp.iso}}">{{timestamp.day}}<small>{{timestamp.time}}</small></time></td>
+	<td data-label="Earned" class="numeric"><strong>{{amount_formatted}}</strong></td>
+</tr>

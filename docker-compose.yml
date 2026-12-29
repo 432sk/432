@@ -1,0 +1,21 @@
+name: "432"
+
+services:
+  server:
+    image: 432-server
+    build:
+      context: .
+    env_file:
+      - .env
+    volumes:
+       - db_data_sqlite:/var/lib/432
+       - custom_data:/432/custom
+    environment:
+      DB_CLIENT: "better-sqlite3"
+      DB_FILENAME: "/var/lib/432/data.sqlite"
+      DEFAULT_DOMAIN: "localhost:3000"
+    ports:
+      - 3000:3000
+volumes:
+  db_data_sqlite:
+  custom_data:

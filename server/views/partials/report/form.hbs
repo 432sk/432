@@ -1,0 +1,46 @@
+<form
+  id="report-form"
+  hx-post="/api/links/report"
+  hx-sync="this:abort"
+  hx-swap="outerHTML"
+>
+  {{#if message}}
+    <p class="success">{{message}}</p>
+  {{else}}
+    <label>
+      Link
+      <input type="text" id="report-link" name="link" value="{{link_value}}"
+        placeholder="{{default_domain}}/example" required
+        hx-get="/api/links/report/lookup"
+        hx-trigger="change, keyup changed delay:500ms"
+        hx-target="#report-link-status"
+        hx-swap="outerHTML"
+        hx-include="[name='link']"
+        oninput="
+          this.value = this.value.replace(/^https?:\/\//i, '');
+          document.getElementById('report-submit').disabled = true;
+          const status = document.getElementById('report-link-status');
+          status.textContent = this.value ? 'Checking shortened link…' : '';
+          status.className = 'report-link-status';
+        "
+        class="{{#if errors.link}}error{{/if}}" />
+      {{#if errors.link}}<small class="error">{{errors.link}}</small>{{/if}}
+      <div id="report-link-status" class="report-link-status"></div>
+    </label>
+    <label>
+      Abuse subject
+      <select name="abuse_subject" required class="{{#if errors.abuse_subject}}error{{/if}}">
+        <option value="">Select a subject</option>
+        {{#each abuse_subjects}}
+          <option value="{{subject}}" {{#if selected}}selected{{/if}}>{{subject}}</option>
+        {{/each}}
+      </select>
+      {{#if errors.abuse_subject}}<small class="error">{{errors.abuse_subject}}</small>{{/if}}
+    </label>
+    {{#if error}}<p class="error">{{error}}</p>{{/if}}
+    <button id="report-submit" type="submit" class="primary" disabled>
+      <span>{{> icons/spinner}}</span>
+      Send abuse report
+    </button>
+  {{/if}}
+</form>

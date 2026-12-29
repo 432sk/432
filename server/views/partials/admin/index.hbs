@@ -1,0 +1,57 @@
+<main id="admin-workspace" data-view="{{view}}" hx-history="false">
+	<div class="admin-heading">
+		<h1>Administration</h1>
+		<div class="admin-tools">
+			<button type="button" class="admin-refresh" aria-label="Refresh data" title="Refresh data" data-refresh>{{> icons/refresh_cw}}</button>
+			{{#ifEquals view "links"}}
+				<a class="button primary" href="/">{{> icons/plus}} New link</a>
+			{{/ifEquals}}
+			{{#ifEquals view "users"}}
+				{{> admin/action className="primary" url="/create-user" icon="icons/plus" label="Create user"}}
+			{{/ifEquals}}
+			{{#ifEquals view "domains"}}
+				{{> admin/action className="primary" url="/add-domain" icon="icons/plus" label="Add domain"}}
+			{{/ifEquals}}
+		</div>
+	</div>
+	{{> admin/table_tab}}
+	<section class="admin-panel" aria-label="Manage {{view}}">
+		<form id="admin-filters" role="search" aria-label="Filter {{view}}"
+			hx-get="/api/{{view}}/admin" hx-trigger="load, submit, reloadMainTable from:body"
+			hx-sync="this:replace" hx-target="#admin-results" hx-indicator="#admin-workspace">
+			<input name="skip" type="hidden" value="0">
+			<input name="limit" type="hidden" value="10">
+			{{#ifEquals view "links"}}
+				<input name="sort" type="hidden">
+				<input name="direction" type="hidden">
+			{{/ifEquals}}
+			<div class="admin-toolbar">
+				<div class="admin-search">
+					{{> icons/search}}
+					<input type="search" name="{{search.name}}" value="{{search.value}}" aria-label="{{search.label}}"
+						placeholder="{{search.label}}" autocomplete="off" aria-keyshortcuts="/">
+					<kbd aria-hidden="true">/</kbd>
+				</div>
+				{{#if quick}}{{> admin/field quick}}{{/if}}
+				{{#if filters}}
+					<button type="button" class="admin-filter-toggle" aria-expanded="{{#if expanded}}true{{else}}false{{/if}}" aria-controls="admin-extra">
+						{{> icons/sliders_horizontal}} Filters <span hidden></span>
+					</button>
+				{{/if}}
+				<button type="button" class="admin-reset" data-reset hidden>Clear</button>
+			</div>
+			{{#if filters}}
+				<div id="admin-extra" {{#unless expanded}}hidden{{/unless}}>
+					{{#each filters}}
+						<label>{{label}}{{> admin/field}}</label>
+					{{/each}}
+				</div>
+			{{/if}}
+		</form>
+		<div id="admin-results" aria-busy="true">
+			<div class="admin-empty" role="status">{{> icons/spinner}} Loading {{view}}…</div>
+		</div>
+	</section>
+	{{> admin/dialog/frame}}
+	<div id="admin-notice" role="status"></div>
+</main>

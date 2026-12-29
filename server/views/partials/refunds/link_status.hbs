@@ -1,0 +1,8 @@
+<div id="refund-link-status" class="refund-link-status {{#if verified}}success{{else}}error{{/if}}">
+	{{message}}
+</div>
+<button id="refund-submit" type="submit" class="primary" {{#unless verified}}disabled{{/unless}}
+	hx-swap-oob="outerHTML">
+	<span>{{> icons/spinner}}</span>
+	Send refund request
+</button>

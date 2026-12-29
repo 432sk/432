@@ -1,0 +1,12 @@
+{{> header}}
+{{#extend "stylesheets"}}
+	<link rel="stylesheet" href="/css/corepass.css?v=2">
+{{/extend}}
+<div class="section-container login-container">
+	{{> auth/form}}
+</div>
+{{> footer}}
+{{#extend "scripts"}}
+	<script src="/libs/simplewebauthn.js?v=14" defer></script>
+	<script src="/scripts/corepass-login.js?v=3" defer></script>
+{{/extend}}

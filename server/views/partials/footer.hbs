@@ -1,0 +1,25 @@
+<footer class="site-footer">
+	<nav aria-label="Policies and support">
+		<a href="/faq"{{#ifEquals section "faq"}} aria-current="page"{{/ifEquals}}>FAQ</a>
+		<a href="/terms"><span>Terms<span class="extended"> of Service</span></span></a>
+		<a href="/privacy"><span>Privacy<span class="extended"> Policy</span></span></a>
+		<a href="/refunds">Refunds</a>
+		{{#if report_email}}
+			<a href="/report">Report abuse</a>
+		{{/if}}
+		{{#if contact_email}}
+			<button class="link" hx-get="/get-support-email" hx-swap="outerHTML">
+				{{> icons/spinner}} Contact
+			</button>
+		{{/if}}
+	</nav>
+	{{#if git_url}}
+		<nav aria-label="Developers">
+			<a href="{{git_url}}/issues" target="_blank" rel="noopener">{{> icons/bug}} Report bug</a>
+			{{#if api_docs_url}}
+				<a href="{{api_docs_url}}" target="_blank" rel="noopener">{{> icons/code_xml}} API docs</a>
+			{{/if}}
+			<a href="{{git_url}}" target="_blank" rel="noopener">GitHub {{> icons/arrow_up_right}}</a>
+		</nav>
+	{{/if}}
+</footer>

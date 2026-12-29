@@ -1,0 +1,41 @@
+<h2>Custom domains</h2>
+<p>Use your own domain for short links, like <b>yoursite.com/shorturl</b>.</p>
+
+{{#if server_cname_address}}
+  <p>
+    Point your domain's DNS record to <b>{{default_domain}}</b>. For a subdomain,
+    create a CNAME record pointing to <b>{{server_cname_address}}</b>.
+    If you're using <b>Cloudflare</b>, make sure the record is set to
+    <b>DNS only</b>.
+  </p>
+{{else}}
+  <p>
+    Point your domain's DNS record to <b>{{default_domain}}</b>. If you're using
+    <b>Cloudflare</b>, make sure the record is set to <b>DNS only</b>.
+  </p>
+{{/if}}
+
+<div id="cloudflare-dns-message" class="cloudflare-dns-message" hidden></div>
+{{> settings/domain/table}}
+{{#if can_use_custom_domains}}
+  <div class="add-domain-wrapper">
+    <button
+      type="button"
+      class="secondary show-domain-form"
+      hx-indicator=".add-domain-wrapper"
+      hx-get="/add-domain-form"
+      hx-target="#domain-form-wrapper"
+      hx-swap="innerHTML"
+      hx-on::after-request="event.srcElement.classList.add('hidden')"
+    >
+      <span>{{> icons/plus}}</span>
+      Add domain
+    </button>
+    {{> icons/spinner}}
+    <div id="domain-form-wrapper">
+    </div>
+  </div>
+{{else}}
+  {{> settings/domain/pro_required}}
+{{/if}}
+{{> settings/domain/dialog}}

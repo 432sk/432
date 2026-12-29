@@ -1,0 +1,16 @@
+<nav id="admin-nav" aria-label="Administration" hx-get="/admin?view={{view}}" hx-trigger="reloadMainTable from:body"
+	hx-target="this" hx-swap="outerHTML" hx-sync="this:replace" hx-disinherit="*">
+	{{#each navigation}}
+		<a id="tab-{{key}}" href="/admin?view={{key}}" {{#if active}}aria-current="page"{{/if}}>
+			<span class="admin-symbol" aria-hidden="true">{{> (lookup . "icon")}}</span>
+			<span class="admin-label">{{name}}</span>
+			{{#if large}}
+				<strong title="{{total}}" aria-label="{{total}}">{{shortTotal}}</strong>
+			{{else if shortTotal}}
+				<strong title="{{total}}" aria-label="{{total}}"><span class="admin-full">{{total}}</span><span class="admin-compact">{{shortTotal}}</span></strong>
+			{{else}}
+				<strong>{{total}}</strong>
+			{{/if}}
+		</a>
+	{{/each}}
+</nav>

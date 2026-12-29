@@ -1,0 +1,50 @@
+<form
+	id="refund-form"
+	hx-post="/api/refunds"
+	hx-sync="this:abort"
+	hx-swap="outerHTML"
+>
+	{{#if message}}
+		<p class="success">{{message}}</p>
+	{{else}}
+		<label>
+			Link
+			<input name="link" type="text" required value="{{link_value}}"
+				placeholder="{{default_domain}}/example"
+				hx-get="/api/refunds/lookup"
+				hx-trigger="change, keyup changed delay:500ms"
+				hx-target="#refund-link-status"
+				hx-swap="outerHTML"
+				hx-include="[name='link']"
+				oninput="
+					this.value = this.value.replace(/^https?:\/\//i, '');
+					document.getElementById('refund-submit').disabled = true;
+					const status = document.getElementById('refund-link-status');
+					status.textContent = this.value ? 'Checking paid link…' : '';
+					status.className = 'refund-link-status';
+				"
+				class="{{#if errors.link}}error{{/if}}" />
+			{{#if errors.link}}<small class="error">{{errors.link}}</small>{{/if}}
+			<div id="refund-link-status" class="refund-link-status"></div>
+		</label>
+		<label>
+			Description
+			<textarea name="description" required rows="7"
+				placeholder="Explain why you are requesting a refund and include any relevant details."
+				class="{{#if errors.description}}error{{/if}}">{{description_value}}</textarea>
+			{{#if errors.description}}<small class="error">{{errors.description}}</small>{{/if}}
+		</label>
+		<label>
+			Transaction ID <small>(optional)</small>
+			<input name="transaction_id" type="text" value="{{transaction_id_value}}"
+				placeholder="CorePort transaction ID"
+				class="{{#if errors.transaction_id}}error{{/if}}" />
+			{{#if errors.transaction_id}}<small class="error">{{errors.transaction_id}}</small>{{/if}}
+		</label>
+		{{#if error}}<p class="error">{{error}}</p>{{/if}}
+		<button id="refund-submit" type="submit" class="primary" disabled>
+			<span>{{> icons/spinner}}</span>
+			Send refund request
+		</button>
+	{{/if}}
+</form>

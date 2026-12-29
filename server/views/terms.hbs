@@ -1,0 +1,482 @@
+{{> header}}
+<section id="terms" class="section-container">
+	<h1>Terms of Service</h1>
+	<p>Last updated <time datetime="2026-12-29">29 December 2026</time></p>
+	<nav class="policy-links" aria-label="Terms of Service topics">
+		<a href="#accounts">Accounts</a>
+		<a href="#links">Public links</a>
+		<a href="#paid-links">Paid links</a>
+		<a href="#pro">Pro &amp; renewal</a>
+		<a href="#withdrawal">Withdrawal &amp; refunds</a>
+		<a href="#contact">Contact</a>
+	</nav>
+
+	<p>
+		These Terms of Service apply to {{site_name}} at <a href="/">{{default_domain}}</a>,
+		including the API, short links, QR codes, Fresh Links, Directory, paid links and Pro
+		membership (the “Service”). By using the Service, you agree to these Terms.
+		Our <a href="/privacy">Privacy Policy</a> explains how we handle your information.
+	</p>
+
+	<h2 id="accounts">1. Eligibility and account security</h2>
+	<p>
+		You may use the Service only if you can legally enter into this agreement and your use is
+		permitted by the laws, regulations, court orders, industry rules, and platform policies that
+		apply to you, your location, your content, and your intended audience. Every link submitted
+		through the portal or API is subject to these Terms and all applicable legal and local
+		requirements.
+	</p>
+	<p>
+		You are responsible for your account, API keys, credentials, links, destinations, descriptions,
+		merchant information, directory categories, and all activity performed through your account.
+		You must have the necessary rights and permissions for everything you submit. Shortening,
+		listing, or charging for a link does not conceal, legalize, endorse, or transfer responsibility
+		for its destination or purpose.
+	</p>
+
+	<p>
+		To register, create a passkey and approve sharing your Core ID in CorePass. Keep access to
+		that Core ID and protect your device, wallet and API keys. Only approve requests you started.
+		We will never ask you to send us your wallet recovery phrase, device PIN or private key.
+	</p>
+	<p>
+		<a href="/login">Account recovery</a> requires the original Core ID. Approval signs out your
+		other sessions. Adding a replacement passkey removes your previous {{site_name}} passkeys.
+		Review the warning in CorePass before approving, as it may also remove other passkeys for
+		that Core ID on your device. Replace any exposed API keys separately in
+		<a href="/settings#apikey-wrapper">Settings</a>.
+	</p>
+	<p>
+		You can delete a personal account in <a href="/settings#delete-account-wrapper">Settings</a>.
+		This permanently removes your account, links and API access, including access to any
+		remaining Pro time. Save what you need first. See our
+		<a href="/privacy#retention">retention policy</a> for records that may remain.
+	</p>
+
+	<h2>2. Prohibited links and conduct</h2>
+	<p>You must not use the Service to create, share, promote or conceal any of the following.</p>
+	<ul>
+		<li>Content, goods, services or activities that are illegal in any applicable jurisdiction.</li>
+		<li>Phishing, credential harvesting, impersonation, scams, deceptive payment requests, fraud or theft of money, identity, accounts or data.</li>
+		<li>Malware, ransomware, spyware, harmful downloads, botnets, cryptojacking or malicious command-and-control systems.</li>
+		<li>Unauthorised security testing, intrusion, exploitation, access-control bypasses, denial-of-service attacks or instructions primarily intended to compromise systems or accounts.</li>
+		<li>Misleading redirects, deceptive interfaces, fake warnings, fabricated endorsements or clickbait that misrepresent the destination, content, price, risk or expected result to induce clicks or payments.</li>
+		<li>Spam, abusive automation, artificial traffic, referral or search manipulation, or attempts to evade rate limits, filters, moderation or account restrictions.</li>
+		<li>Child sexual abuse material, sexual exploitation, trafficking, terrorism, credible threats of violence or content that facilitates serious physical harm.</li>
+		<li>Unlawful hate speech, harassment, stalking, doxxing, non-consensual intimate material or unlawful discrimination.</li>
+		<li>Infringement of copyright, trademark, privacy, publicity, confidentiality or other rights.</li>
+		<li>Unlawful sales or promotion of regulated goods or services, including weapons, controlled substances, counterfeit goods or unauthorised financial services.</li>
+		<li>Redirect chains, mirrors, encoded destinations or related accounts intended to hide or restore prohibited content.</li>
+	</ul>
+	<p>
+		You must not assist another person in prohibited conduct. Technically related accounts,
+		domains, destinations, payment identifiers, or repeated patterns may be treated as part of the
+		same activity.
+	</p>
+
+	<h2 id="links">3. Short links, Fresh Links and the Directory</h2>
+	<p>
+		Where anonymous shortening is available, links created without signing in last
+		{{anonymous_link_days}} days. New Free links have a {{free_link_days}}-day lifetime.
+		Pro lets you set an expiry date or leave it open. Links can be removed earlier under
+		these Terms. Anyone who knows an unprotected short URL can open it, including from a
+		shared QR code. Use access controls at the destination for private material.
+	</p>
+	<p>
+		<a href="/latest">Fresh Links</a> is a public feed of recently created links.
+		<strong>Eligible Free account links appear automatically.</strong> Anonymous links are
+		excluded. Pro users may opt out when creating a link. We may filter, move or remove entries.
+		Inclusion does not imply that we recommend the destination.
+	</p>
+	<p>
+		Directory listing is available to Pro users. A Pro user may select an available category, but
+		category selection does not guarantee publication, placement, traffic, or continued listing.
+		We may recategorize, decline, delist, demote, or remove any Directory entry at any time and,
+		where permitted by law, without prior notice.
+	</p>
+	<p>
+		When a link is included in Fresh Links or the Directory, its short link, link type, visit count,
+		and submitted description may be shown publicly. Pro link descriptions may therefore be
+		published with the link. Do not place secrets, personal data, confidential information, or
+		content you do not want made public in a description.
+	</p>
+	<p>
+		Password-protected links are excluded from Fresh Links and the Directory. Generating a QR
+		code for a link does not change its visibility. We may change listing rules to protect
+		users, comply with law or maintain the Service.
+	</p>
+	<p>
+		Query parameters included in a shortened-link request, including their names and values, may
+		be forwarded to the destination URL. If the destination already contains a parameter with the
+		same name, the destination's existing value takes priority and is not overwritten. Query
+		parameters are not forwarded to PayTo or magnet destinations. Where forwarding applies, parameters may
+		be disclosed to and processed by the destination operator and its service providers.
+	</p>
+	<p>
+		You must not place passwords, access tokens, private keys, payment credentials, sensitive
+		personal data, or other confidential information in shortened-link query parameters. Link
+		creators are responsible for ensuring that forwarded parameters are lawful, necessary,
+		accurate, and compatible with the destination's privacy notice and terms. We do not control
+		how a third-party destination stores, uses, shares, or secures forwarded parameter values.
+	</p>
+
+	<h3>Domains, gateways and FinTag</h3>
+	<p>
+		Only connect a domain you are authorised to manage. Keep control of its registration and DNS.
+		If you enable an IPFS or PayTo gateway, the gateway processes the content identifier or
+		payment request. Check the recipient, asset and amount before authorising a payment.
+	</p>
+	<p>
+		FinTag publishes your XCB address and any fee percentage in the redirect page. Compatible
+		apps decide how to use these details. Adding a FinTag alone does not charge visitors.
+		Disclose any fee before users commit to a transaction.
+	</p>
+
+	<h3>Magnet links, torrents, and peer-to-peer media</h3>
+	<p>
+		Magnet links, torrent files, BitTorrent, and other peer-to-peer technologies are general-purpose
+		technologies and may be used only for lawful material. Permitted examples may include material you
+		created and own, material distributed with the rightsholder's permission, properly licensed open
+		content, public-domain works, and other material that applicable law allows you to download and
+		redistribute. The technology, a magnet identifier, or the availability of a link through the
+		Service does not establish that the underlying material is lawful, licensed, safe, or endorsed.
+	</p>
+	<p>
+		You must ensure that each magnet link you submit and its underlying files are and remain lawful for
+		the full time the link is available. You must hold all rights, licences, permissions, and other
+		legal grounds required to identify, download, reproduce, stream, upload, seed, share, and make the
+		material available in every jurisdiction relevant to you and your intended audience. You must
+		remove or update a link promptly if those rights expire, are withdrawn, or no longer cover the use.
+		Private copying or another copyright exception, where available, does not necessarily authorize
+		redistribution to peers or the public.
+	</p>
+	<p>
+		Starting the media player connects the user's device to third-party peer-to-peer infrastructure.
+		The player may download pieces and may also upload or seed pieces to other peers. Peer and tracker
+		operators may receive technical information such as the user's IP address. Users are responsible
+		for understanding their client settings, network exposure, local rules, data usage, and the legal
+		basis for both receiving and redistributing the material before pressing Play or opening a magnet
+		link.
+	</p>
+	<p>
+		For users in the European Union, uploading pieces of a protected work through a peer-to-peer
+		network may constitute making that work available to the public under EU copyright law, including
+		where uploading occurs automatically after a user knowingly accepts the sharing functionality.
+		See the Court of Justice of the European Union's decision in
+		<a href="https://eur-lex.europa.eu/legal-content/en/SUM/?uri=CELEX:62019CJ0597" target="_blank" rel="noopener noreferrer">Case C-597/19</a>.
+		Users must not assume that streaming rather than completing a download, sharing only file pieces,
+		or using an automatic client setting avoids copyright responsibility.
+	</p>
+	<p>
+		You must not submit magnet links for pirated films, television, music, software, books, games,
+		subscription content, leaked material, circumvention tools, or any other content whose download or
+		distribution infringes copyright, related rights, confidentiality, privacy, contractual access
+		controls, or other applicable rights. We may disable the player, delist or remove the link,
+		preserve relevant records, restrict the account, and act on sufficiently substantiated notices or
+		orders. Suspected illegal or infringing links may be reported through our reporting mechanism,
+		consistent with applicable notice-and-action requirements. Information about EU reporting rights
+		is available from the
+		<a href="https://digital-strategy.ec.europa.eu/en/factpages/user-rights-under-digital-services-act" target="_blank" rel="noopener noreferrer">European Commission's Digital Services Act guidance</a>.
+	</p>
+	<p>
+		The Service ordinarily stores and resolves the magnet link rather than hosting the underlying
+		peer-to-peer files. That technical distinction does not limit our moderation rights, make unlawful
+		content permissible, or transfer responsibility away from the person who submits, accesses, or
+		shares it. This section is a platform rule and general notice, not legal advice.
+	</p>
+
+	<h2 id="paid-links">4. Paid links and merchant obligations</h2>
+	<p>
+		Pro members can set a price of up to {{paid_link_max_amount_formatted}} for opening a link.
+		The link creator is the seller. The payment page shows the price, the seller’s full
+		receiving Core ID and any public description. Review them and any additional fees shown
+		by CorePort or your wallet before paying.
+	</p>
+	<p>
+		<strong>Each confirmed payment buys one redirect attempt.</strong> Return to the original
+		browser to open the destination. Closing the page or a failed download does not automatically
+		reverse the payment. If the destination fails or the offer was misrepresented, save the
+		short URL and transaction ID and contact the seller. Your statutory remedies still apply.
+	</p>
+	<p>
+		CorePort routes the payment to the seller’s receiving Core ID.
+		{{#if payment_collector_configured}}
+			{{#if payment_portal_fee_percent}}
+				CorePort splits a {{payment_portal_fee_percent}}% portal fee from the sale when the
+				fee recipient differs from the seller’s receiving Core ID.
+			{{/if}}
+		{{/if}}
+		We provide the redirect and payment integration. We do not hold the purchase amount in
+		escrow or guarantee the seller’s delivery.
+	</p>
+	<p>
+		<strong>When the seller’s Pro access expires, visitors may reach the destination for free,
+		even during grace.</strong> A paid link cannot prevent people from copying or sharing the
+		destination. Sellers should secure the content at its source and renew or remove the link
+		before expiry.
+	</p>
+	<h3>What sellers must do</h3>
+	<ul>
+		<li>Describe the offer, price, restrictions and delivery accurately. Provide the required seller identity, a working contact method and any applicable cancellation and refund information before payment.</li>
+		<li>Keep the destination available and lawful. Do not misrepresent the content, impersonate anyone, create false urgency or hide material conditions.</li>
+		<li>Handle delivery, support, disputes and refunds. Comply with applicable consumer, advertising, e-commerce, sanctions and tax rules, including reporting and paying any taxes due.</li>
+		<li>Review and resolve refund requests promptly and within seven days of the request being sent. Follow any shorter legal deadline. We may restrict a seller’s links or account for failing to do so.</li>
+	</ul>
+	<h3 id="paid-link-refunds">Requesting a paid-link refund</h3>
+	<p>
+		Contact the seller directly. Signed-in customers can also use the <a href="/refunds">Refunds
+		form</a> to ask us to forward a request by email. We check whether we can find a paid link
+		and seller account. This check does not verify a payment or decide whether a refund is due.
+		The seller is responsible for issuing any refund owed for their offer.
+	</p>
+	<p>
+		The form uses the seller’s account address for delivery and the customer’s account address
+		for replies. <strong>CorePass account aliases cannot receive email.</strong> If either party
+		uses an alias, use the seller’s direct contact method.{{#if contact_email}} If you cannot
+		reach the seller, <a href="#contact">contact us</a> with the link and transaction ID.{{/if}}
+		Email delivery and replies are not guaranteed. Keep evidence of your purchase and messages,
+		and use any formal notice method required by law.
+	</p>
+	<p>
+		Submit accurate requests only for your own transactions. False, abusive, automated or
+		repeated duplicate requests are prohibited. Our <a href="/privacy#requests">Privacy Policy</a>
+		explains what we share and retain. For Pro purchases, see
+		<a href="#withdrawal">withdrawal and Pro refunds</a>.
+	</p>
+
+	<h2>5. Moderation, removal, and account enforcement</h2>
+	<h3>Adult directory content and age restriction</h3>
+	<p>
+		Adult topics within the Videos and Images Directory categories are restricted to signed-in
+		users who are at least 18 years old and have
+		reached the legal age of majority required to access adult content where they live. By enabling
+		“Show Adult topics and links” in your profile settings, you confirm that you satisfy both
+		requirements and that viewing the content is lawful in your location. You must leave this profile
+		preference disabled if you do not.
+	</p>
+	<p>
+		Adult topics and their listings are hidden by default, including in Fresh Links. An eligible
+		user must enable the Adult content preference in Settings to see them. Marking a link as
+		Adult does not make otherwise prohibited or unlawful content permissible.
+	</p>
+	<p>
+		Signing in is an access restriction and does not by itself verify identity or age. We may introduce
+		additional proportionate age-assurance measures, restrict the section by territory, or suspend it
+		where reasonably necessary for safety or legal compliance. Parents and guardians are responsible
+		for using appropriate device and account controls available to them.
+	</p>
+	<p>
+		Adult listings must involve only consenting adults and lawful material. Content involving minors,
+		sexual exploitation or abuse, non-consensual intimate material, trafficking, coercion, or any
+		other illegal sexual content is strictly prohibited and may be removed and reported to competent
+		authorities. Publishers must hold all necessary rights and comply with applicable record-keeping,
+		performer-consent, classification, and access-restriction laws.
+	</p>
+	<p>
+		We may investigate links and accounts using reports, automated signals, destination checks,
+		payment records, and other reasonable evidence. We may block, disable, delist, redirect, or
+		permanently delete a link that we reasonably believe violates law, these Terms, third-party
+		rights, or platform safety policies.
+	</p>
+	<p>
+		By creating or maintaining a link on the Service, you authorize our designated administrators
+		and compliance personnel to access and inspect its destination at any time when reasonably
+		necessary to assess compliance with applicable law, these Terms, or our safety and platform
+		policies. For a paid link, this review may be performed without payment and by bypassing the
+		Service's payment gate. Such administrative access is for moderation, security, investigation,
+		or legal-compliance purposes and does not constitute a purchase of, or commercial use of, the
+		linked offering.
+	</p>
+	<p>
+		Where a destination offers files, downloads, documents, software, media, archives, or other
+		materials as part of the linked offering, you also authorize us to open, retrieve, download,
+		execute in an appropriately controlled environment where reasonably necessary, or otherwise
+		examine representative materials for the same compliance-review purposes. We are not required
+		to inspect every destination or item, and an inspection, failure to inspect, or continued
+		availability does not amount to approval, certification, endorsement, or a determination of
+		lawfulness.
+	</p>
+	<p>
+		This authorization applies only to access made available through the link or its ordinary
+		destination flow. It does not authorize us to defeat unrelated third-party authentication,
+		technical access controls, or legal restrictions. You must not submit content for which you
+		lack authority to permit the review described above.
+	</p>
+	<p>
+		Where permitted by law, an unlawful or prohibited link may be removed immediately, without
+		prior notice and without a refund or credit. A destination changing after removal does not
+		require us to restore the link. We may preserve and disclose relevant information when required
+		or permitted by law, including to competent authorities, payment providers, hosting providers,
+		or affected parties.
+	</p>
+	<p>
+		If a user repeatedly, continuously, or seriously violates these Terms, attempts to evade
+		enforcement, or creates material risk for others or the Service, we may restrict, suspend, or
+		permanently delete the account and associated links without prior notice and, where permitted
+		by law, without refund. A single severe violation may be sufficient.
+	</p>
+	<p>
+		Decisions may consider severity, frequency, intent, reach, harm, prior violations, and evasion.
+		Where applicable law requires it, we will provide a statement of reasons or an available review
+		method. Nothing in these Terms limits a right to challenge a decision that cannot lawfully be
+		waived.
+	</p>
+
+	<h2 id="pro">6. Pro membership, renewal and refunds</h2>
+	<p>
+		<a href="/pro">Pro</a> uses one-time payments through CorePort. <strong>There is no automatic
+		renewal.</strong> To stop renewing, let your paid time expire. Check your expiry date in
+		<a href="/settings">Settings</a>. CorePass account aliases cannot receive email reminders.
+	</p>
+	<ul>
+		<li><strong>Monthly</strong> costs {{pro_plans.monthly.price}} {{pro_currency}} for {{pro_plans.monthly.days}} days.</li>
+		<li><strong>Yearly</strong> costs {{pro_plans.annual.price}} {{pro_currency}} for {{pro_plans.annual.days}} days. You pay for ten monthly periods and receive {{pro_plans.annual.bonusDays}} extra days free. Choose Yearly to get this offer on activation or renewal.</li>
+		<li><strong>Custom payments</strong> buy time in proportion to the monthly rate. The Yearly bonus does not apply.</li>
+	</ul>
+	<p>
+		CorePort quotes the price in USD and takes payment in {{pro_currency}}. Check the plan,
+		amount and any processing or network fees before approval. We credit a checkout once we
+		verify CorePort’s signed confirmation. Returning to the site alone does not confirm payment.
+		If you already paid, use <strong>Check payment</strong> in the original browser before
+		trying again. Keep your transaction ID for support.
+	</p>
+	<h3 id="grace">What happens when Pro expires</h3>
+	<p>
+		Renewing early adds time to your current expiry date. At expiry, you can still sign in,
+		manage links and renew. Free creation limits apply immediately. Gateways, the media player,
+		favourites, access to statistics, FinTag and payment collection pause.
+		<strong>Paid links may open for free.</strong>
+	</p>
+	<p>
+		During the {{pro_grace_period_days}}-day grace period, existing API keys and password
+		protection keep working on otherwise valid links. You cannot add API keys. A payment
+		extends the previous expiry date, so it must cover the elapsed time and leave time remaining
+		to reactivate Pro. A partial payment moves the deadline by the time purchased without
+		restarting grace. See the <a href="/faq#grace">renewal examples</a>.
+	</p>
+	<p>
+		After grace, the next scheduled cleanup moves your account to Free. It
+		<strong>permanently deletes password-protected links and all API keys except the oldest</strong>.
+		Links without an expiry get a date {{free_link_days}} days after Pro expired, including the
+		time spent in grace. Other links keep their existing dates. A new purchase after grace
+		starts at confirmation. It can restore saved settings on remaining links, but cannot
+		recover deleted links or keys.
+	</p>
+	<h3 id="withdrawal">Withdrawal and Pro refunds</h3>
+	<p>
+		For a Pro billing error, a service problem or a withdrawal, <a href="#contact">contact us</a>
+		directly. Identify the purchase and explain what you are requesting. Include the purchase
+		date and transaction ID if available. The paid-link Refunds form goes to individual sellers.
+	</p>
+	<p>
+		Where EU consumer withdrawal rules apply, you generally have 14 days from concluding
+		an online service contract to withdraw without giving a reason. Send a clear statement
+		that you are withdrawing before the deadline. If you expressly asked for service to start
+		during that period, you may owe a proportionate amount for service already provided where
+		the law allows. See the
+		<a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm" target="_blank" rel="noopener noreferrer">EU withdrawal guidance</a>.
+	</p>
+	<p>
+		Simply leaving paid time unused, removing a listing or losing access for violating these
+		Terms does not automatically entitle you to a refund. We may review suspected fraud,
+		unauthorised payments or technical errors. Nothing in these Terms limits mandatory rights
+		to withdraw, receive a refund or obtain a remedy for a faulty service.
+	</p>
+
+	<h2>7. Availability, outages, and force majeure</h2>
+	<p>
+		The Service is provided on an "as is" and "as available" basis. Links, public listings, payment
+		features, APIs, and the server may be temporarily offline or unavailable because of maintenance,
+		capacity limits, incidents, security measures, provider failures, or other operational reasons.
+		We do not guarantee uninterrupted access, permanent link availability, error-free operation, or
+		recovery of every item.
+	</p>
+	<p>
+		We are not responsible for delay, interruption, data loss, or failure caused by events beyond
+		our reasonable control, including natural disaster, fire, flood, severe weather, epidemic, war,
+		terrorism, civil disorder, government or court action, sanctions, labor dispute, utility,
+		telecommunications or internet failure, hosting outage, cyberattack, denial-of-service attack,
+		blockchain or payment-network disruption, critical third-party failure, or widespread hardware
+		or software failure.
+	</p>
+	<p>
+		Affected obligations are suspended for the duration and extent of the event. Where reasonably
+		practicable, we will take proportionate steps to reduce disruption and restore the Service.
+		Nothing excludes responsibility that cannot be excluded by law.
+	</p>
+
+	<h2>8. Third-party services and destinations</h2>
+	<p>
+		Destinations, payment providers, identity services, gateways, blockchains, and other third-party
+		services are controlled by their operators. We do not endorse or control them and are not
+		responsible for their content, security, availability, pricing, actions, or terms. Your use of a
+		third-party service may be subject to separate terms and privacy notices.
+	</p>
+
+	<h2>9. Intellectual property and submitted content</h2>
+	<p>
+		The Service, design, software, branding, and original materials are protected by applicable
+		intellectual-property laws. Except as permitted by law or an applicable open-source license,
+		you may not copy, sell, lease, reverse engineer, or exploit them without permission.
+	</p>
+	<p>
+		You retain your rights in submitted content and grant us a worldwide, non-exclusive,
+		royalty-free license to host, process, reproduce, format, display, distribute, secure, and
+		moderate it only as reasonably necessary to operate, improve, protect, and promote the Service
+		and its public-listing features.
+	</p>
+
+	<h2>10. Privacy</h2>
+	<p>
+		Our <a href="/privacy">Privacy Policy</a> explains how information is processed, including
+		public link descriptions and merchant Core IDs, account data, API use, link analytics, payment
+		webhooks, security logs, and abuse reports.
+	</p>
+
+	<h2>11. Disclaimers and limitation of liability</h2>
+	<p>
+		To the fullest extent permitted by law, we and our suppliers disclaim implied warranties and
+		are not liable for indirect, incidental, special, consequential, exemplary, or punitive damages,
+		or loss of profits, revenue, data, goodwill, business opportunity, or digital assets arising
+		from the Service, a public listing, a payment, or a third-party destination.
+	</p>
+	<p>
+		Nothing excludes or limits liability for fraud, willful misconduct, death or personal injury
+		caused by negligence, or any liability, statutory remedy, or consumer protection that cannot
+		legally be excluded or limited.
+	</p>
+
+	<h2>12. Changes to these Terms</h2>
+	<p>
+		We may update these Terms for changes to the Service, law, security risks, or business. The
+		updated version will be posted here with a revised date. Where required by law, we will provide
+		reasonable notice of material changes. If you disagree with the new Terms, stop using the
+		Service when they take effect. Where the law requires express agreement, we will ask for it.
+	</p>
+
+	<h2>13. Severability and entire agreement</h2>
+	<p>
+		If a provision is invalid or unenforceable, it will be enforced to the maximum lawful extent
+		and the remaining provisions continue in effect. These Terms form the agreement concerning the
+		Service, together with any feature-specific terms presented to you. Failure to enforce a
+		provision is not a waiver.
+	</p>
+
+	<h2 id="contact">14. Contact and reports</h2>
+	<p>
+		For questions about these Terms, Pro purchases or a moderation decision, contact the
+		{{site_name}} operator{{#if contact_email}} at <a href="mailto:{{contact_email}}">{{contact_email}}</a>{{/if}}.
+		Include the relevant link or transaction reference and an address where we can reply.
+		Never send a password, API key, wallet recovery phrase or private key.
+	</p>
+	<p>
+		{{#if report_email}}
+			Use <a href="/report">Report abuse</a> to flag phishing, scams, malware, illegal content
+			or misleading paid links. Include the short URL and select the reason for your report.
+		{{else}}
+			Report suspected abuse to the operator with the short URL and the reason for your report.
+		{{/if}}
+		Avoid opening suspicious destinations. False, malicious or abusive reports are prohibited.
+	</p>
+</section>
+{{> footer}}

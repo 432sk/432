@@ -1,0 +1,28 @@
+<div class="content">
+	<h2>Suspend Pro membership</h2>
+	<p>Remove Pro access for <b>{{email}}</b>.</p>
+	<label>
+		Suspension date and time (optional)
+		<input name="suspended_from" type="datetime-local" value="{{suspended_from}}" />
+	</label>
+	<p class="description">Leave empty to suspend the membership immediately.</p>
+	<div class="buttons">
+		<button type="button" hx-on:click="closeDialog()">Cancel</button>
+		<button
+			type="button"
+			class="danger confirm"
+			hx-post="/api/users/admin/pro/{{id}}/suspend"
+			hx-include="closest .content"
+			hx-swap="outerHTML"
+			hx-target="closest .content"
+			hx-indicator="closest .content"
+		>
+			{{> icons/stop}}
+			Suspend Pro
+		</button>
+		{{> icons/spinner}}
+	</div>
+	<div id="dialog-error">
+		{{#if error}}<p class="error">{{error}}</p>{{/if}}
+	</div>
+</div>

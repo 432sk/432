@@ -1,0 +1,7 @@
+{{#if options}}
+	<select name="{{name}}" aria-label="{{label}}">
+		{{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{text}}</option>{{/each}}
+	</select>
+{{else}}
+	<input name="{{name}}" type="search" placeholder="{{placeholder}}" value="{{value}}" autocomplete="off">
+{{/if}}

@@ -1,0 +1,14 @@
+services:
+  server:
+    environment:
+      NODE_ENV: development
+      PORT: "3000"
+      BETTER_AUTH_URL: "http://localhost:3000"
+      CUSTOM_DOMAIN_USE_HTTPS: "false"
+      REDIS_ENABLED: "false"
+      CLOUDFLARE_EMAIL_ENABLED: "false"
+    command: ["sh", "-c", "npm run migrate && exec node --watch server/server.js"]
+    volumes:
+      - ./server:/432/server
+      - ./static:/432/static
+      - ./custom:/432/custom

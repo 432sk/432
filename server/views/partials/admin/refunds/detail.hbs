@@ -1,0 +1,15 @@
+<div class="content admin-refund">
+	<h2>Refund request #{{id}}</h2>
+	<dl>
+		<dt>Requester</dt><dd>{{sender_email}}</dd>
+		<dt>Seller</dt><dd>{{seller_email}}</dd>
+		<dt>Link</dt><dd><a href="{{link}}" target="_blank" rel="noopener noreferrer">{{link}}</a></dd>
+		<dt>Transaction ID</dt><dd>{{> admin/transaction}}</dd>
+		<dt>Submitted</dt><dd><time datetime="{{submitted.iso}}">{{submitted.day}} · {{submitted.time}}</time></dd>
+		<dt>Delivery</dt><dd>{{> admin/refunds/status}} {{#if sent}}<time datetime="{{sent.iso}}">{{sent.day}} · {{sent.time}}</time>{{/if}}</dd>
+	</dl>
+	{{#if delivery_error}}<p class="error">{{delivery_error}}</p>{{/if}}
+	<h3>Reason for request</h3>
+	<p class="admin-reason">{{description}}</p>
+	<div class="buttons"><button type="button" hx-on:click="closeDialog()">Close</button></div>
+</div>

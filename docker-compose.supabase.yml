@@ -1,0 +1,30 @@
+name: "432"
+
+services:
+  server:
+    image: ${IMAGE:-ghcr.io/bchainhub/432:latest-supabase}
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - custom_data:/432/custom
+    environment:
+      DB_CLIENT: pg
+      DB_SSL: true
+      REDIS_ENABLED: true
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    ports:
+      - 3000:3000
+    depends_on:
+      redis:
+        condition: service_started
+
+  redis:
+    image: redis:alpine
+    restart: always
+    expose:
+      - 6379
+
+volumes:
+  custom_data:

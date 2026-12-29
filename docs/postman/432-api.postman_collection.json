@@ -1,0 +1,1099 @@
+{
+  "info": {
+    "name": "432 API",
+    "description": "Complete Postman collection for the current 432 API route inventory. Use /api/v2 for new integrations. /api is also mounted as a compatibility alias.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-KEY",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "app_origin",
+      "value": "https://432.sk"
+    },
+    {
+      "key": "api_base",
+      "value": "{{app_origin}}/api/v2"
+    },
+    {
+      "key": "api_key",
+      "value": "432pk-YOUR_API_KEY"
+    },
+    {
+      "key": "link_id",
+      "value": "LINK_UUID"
+    },
+    {
+      "key": "admin_link_id",
+      "value": "LINK_UUID"
+    },
+    {
+      "key": "domain_id",
+      "value": "DOMAIN_UUID"
+    },
+    {
+      "key": "admin_domain_id",
+      "value": "DOMAIN_ID"
+    },
+    {
+      "key": "user_id",
+      "value": "USER_ID"
+    },
+    {
+      "key": "api_key_id",
+      "value": "API_KEY_ID"
+    },
+    {
+      "key": "short_address",
+      "value": "example"
+    },
+    {
+      "key": "link_password",
+      "value": "link-password"
+    },
+    {
+      "key": "cloudflare_domain_id",
+      "value": "DOMAIN_UUID"
+    },
+    {
+      "key": "directory_category_id",
+      "value": "1"
+    },
+    {
+      "key": "directory_category_slug",
+      "value": "artificial-intelligence"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "description": "Public health endpoint.",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api_base}}/health",
+            "description": "Returns OK when the server is running.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Discovery",
+      "description": "Public Fresh links and directory endpoints. No API key is required. Link-list endpoints return 20 items per page and support protocol and paid-link filtering. Password-protected links are always excluded, and paid-link destinations are withheld.",
+      "item": [
+        {
+          "name": "GET /latest",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{api_base}}/latest?page=1&type=web&paid=0",
+            "description": "Returns the latest eligible Fresh links, limited to the newest 100 and paginated by 20. Optional query parameters: page (positive integer), type (all, web, ipfs, payto, or magnet), and paid. Use paid=0 or paid=false for non-paid links only; use paid=1 or paid=true to include both paid and non-paid links."
+          }
+        },
+        {
+          "name": "GET /directory",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{api_base}}/directory",
+            "description": "Returns all active directory categories in alphabetical order, including each category's stable URL slug and eligible link count. Use id as directory_category_id when creating links and slug in the public category URL."
+          }
+        },
+        {
+          "name": "GET /directory/:category-slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{api_base}}/directory/{{directory_category_slug}}?page=1&type=ipfs&paid=0",
+            "description": "Returns eligible links in one directory category by stable slug, ordered by visit count and paginated by 20. Optional query parameters: page (positive integer), type (all, web, ipfs, payto, or magnet), and paid. Use paid=0 or paid=false for non-paid links only; use paid=1 or paid=true to include both paid and non-paid links."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "description": "Current-account endpoints accept API keys. Only administrators can grant or suspend Pro manually.",
+      "item": [
+        {
+          "name": "GET /users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/users",
+            "description": "Returns current account data, API key limit, Pro status, feature flags, and custom domains."
+          }
+        },
+        {
+          "name": "DELETE /users",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/users",
+            "description": "Deletes the current account. Admin accounts cannot be deleted.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "API Keys",
+      "description": "API key management. Key secrets are shown only once by the server response/UI.",
+      "item": [
+        {
+          "name": "POST /users/apikey",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/users/apikey",
+            "description": "Creates a new API key for the current user. Description is required and limited to 128 chars.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /users/apikey/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/users/apikey/{{api_key_id}}",
+            "description": "Deletes one API key by API key UUID."
+          }
+        },
+        {
+          "name": "POST /auth/apikey",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/auth/apikey",
+            "description": "Cookie-auth variant used by Settings -> API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/apikey/:id/regenerate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/auth/apikey/{{api_key_id}}/regenerate",
+            "description": "Regenerates one API key secret. New secret is visible only once.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /auth/apikey/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/auth/apikey/{{api_key_id}}",
+            "description": "Cookie-auth variant for deleting one API key."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "description": "Browser-oriented authentication routes.",
+      "item": [
+        {
+          "name": "GET /auth/logout",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api_base}}/auth/logout",
+            "description": "Logs out browser session by clearing auth cookies.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{api_base}}/auth/logout",
+            "description": "POST logout variant.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/auth/login",
+            "description": "Email/password auth is disabled and returns 404.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/auth/register",
+            "description": "Email/password registration is disabled and returns 404.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Links",
+      "description": "Authenticated link CRUD endpoints.",
+      "item": [
+        {
+          "name": "GET /links",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/links?limit=20&skip=0",
+            "description": "Lists links owned by the authenticated user."
+          }
+        },
+        {
+          "name": "POST /links",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links",
+            "description": "Creates a short link. Free accounts receive automatic expiry. Pro-only fields are rejected for non-Pro users.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /links - Pro password/custom/expiration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links",
+            "description": "Example Pro link using password protection, custom address, and custom expiration.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /links - Pro PayTo gateway + FinTag",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links",
+            "description": "Example Pro PayTo link using the domain configured by DOMAINS_PAYTO, gateway redirect, and FinTag metadata. Replace the FinTag with a valid ICAN XCB address.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /links - Pro IPFS gateway",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links",
+            "description": "Example Pro IPFS link using the domain configured by DOMAINS_IPFS and gateway redirect.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /links - magnet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links",
+            "description": "Creates a short magnet URI.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /links - Tor .onion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links",
+            "description": "Creates a short link for a Tor .onion URL.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /links - Pro Fresh, directory, and paid link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links",
+            "description": "Creates a Pro paid link, adds it to Fresh links, and lists it in a directory category. directory_category_id comes from GET /directory. payment_core_id must be a valid mainnet Core ID, payment_amount must be between 0.01 and the configured PAID_LINK_MAX_AMOUNT (10.00 USD by default) with up to two decimal places, and paid links cannot use password protection.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target\": \"https://example.com/pro-resource\",\n  \"description\": \"Public description shown before payment\",\n  \"fresh\": true,\n  \"directory_category_id\": {{directory_category_id}},\n  \"paid\": true,\n  \"payment_core_id\": \"CB7147879011EA207DF5B35A24CA6F0859DCFB145999\",\n  \"payment_amount\": 2.5\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /links/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links/{{link_id}}",
+            "description": "Updates a link owned by the authenticated user. Pro clients may set directory_category_id, paid, payment_core_id, and payment_amount. Fresh-link visibility can only be selected when creating a link. Paid links cannot use password protection.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated public description\",\n  \"directory_category_id\": {{directory_category_id}},\n  \"paid\": true,\n  \"payment_core_id\": \"CB7147879011EA207DF5B35A24CA6F0859DCFB145999\",\n  \"payment_amount\": 3.0\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /links/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/links/{{link_id}}",
+            "description": "Deletes one link owned by the authenticated user."
+          }
+        },
+        {
+          "name": "GET /links/:id/stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/links/{{link_id}}/stats",
+            "description": "Returns Pro link statistics for the last day, week, month, and year. Paid links also include projected verified payment counts and merchant earnings for each period."
+          }
+        },
+        {
+          "name": "POST /links/:id/protected",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links/{{link_id}}/protected",
+            "description": "Unlocks a password-protected link and returns target only when password is correct. Rate-limited when enabled.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /links/lookup/:address",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api_base}}/links/lookup/{{short_address}}",
+            "description": "Gets the original destination by short address for non-protected links. Add ?domain=example.com for custom or system domains.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /links/lookup/:address/protected",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links/lookup/{{short_address}}/protected",
+            "description": "Gets the original destination by short address for password-protected links. Rate-limited when enabled.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /links/report/lookup",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/links/report/lookup?link={{short_address}}",
+            "description": "Checks whether a shortened link exists before an abuse report is submitted. The link may be supplied as a short address or complete short URL."
+          }
+        },
+        {
+          "name": "POST /links/report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/links/report",
+            "description": "Emails an abuse report to the configured report address. Authentication is required, and the authenticated user's email address is used as Reply-To.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"link\": \"{{short_address}}\",\n  \"abuse_subject\": \"Phishing\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Short Links",
+      "description": "Public routes outside /api/v2.",
+      "item": [
+        {
+          "name": "GET /:short",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{app_origin}}/{{short_address}}",
+            "description": "Redirects to the target or shows password form for protected links.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /:short+",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{app_origin}}/{{short_address}}+",
+            "description": "Returns original target for non-protected links. Protected links do not expose target here.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /:short/qr",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{app_origin}}/{{short_address}}/qr",
+            "description": "Shows end-user QR page. Protected links require password before QR is shown.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Domains",
+      "description": "Custom domain endpoints. Custom domains require Pro and are limited to 30 per account.",
+      "item": [
+        {
+          "name": "POST /domains",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/domains",
+            "description": "Adds a custom domain to the authenticated account. Pro feature.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /domains/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/domains/{{domain_id}}",
+            "description": "Deletes one custom domain from the authenticated account."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cloudflare DNS OAuth",
+      "description": "Browser popup OAuth flow for customers adding DNS records to their own Cloudflare account.",
+      "item": [
+        {
+          "name": "GET /cloudflare/authorize/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api_base}}/cloudflare/authorize/{{cloudflare_domain_id}}",
+            "description": "Starts Cloudflare OAuth for the saved custom domain. Requires logged-in browser session.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /cloudflare/callback",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api_base}}/cloudflare/callback?code=CLOUDFLARE_CODE&state=SIGNED_STATE",
+            "description": "Cloudflare OAuth callback. The server validates state, finds the authenticated customer zone, and creates the DNS record.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refunds",
+      "description": "Authenticated refund requests and administrator delivery history.",
+      "item": [
+        {
+          "name": "GET /refunds/lookup",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/refunds/lookup?link={{app_origin}}/{{short_address}}",
+            "description": "Checks that a paid link and its seller can be found before submitting a refund request."
+          }
+        },
+        {
+          "name": "POST /refunds",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/refunds",
+            "description": "Sends a paid-link refund request to the seller with the requester's account email as Reply-To.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"link\": \"{{app_origin}}/{{short_address}}\",\n  \"description\": \"The paid destination did not provide the described content.\",\n  \"transaction_id\": \"COREPORT_TRANSACTION_ID\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /refunds/admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/refunds/admin?limit=20&skip=0&search=",
+            "description": "Admin refund-request history with a general search filter."
+          }
+        },
+        {
+          "name": "GET /refunds/admin/:id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/refunds/admin/1",
+            "description": "Admin details for one refund request."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Payments",
+      "description": "Admin-only verified paid-link payment history.",
+      "item": [
+        {
+          "name": "GET /payments/admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/payments/admin?limit=20&skip=0&user=&link=&core_id=",
+            "description": "Lists verified paid-link payments. Filter by partial user email or numeric ID, link content, or merchant Core ID."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Links",
+      "description": "Admin-only link management endpoints.",
+      "item": [
+        {
+          "name": "GET /links/admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/links/admin?limit=20&skip=0",
+            "description": "Admin list of links."
+          }
+        },
+        {
+          "name": "PATCH /links/admin/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links/admin/{{admin_link_id}}",
+            "description": "Admin edit of any link.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /links/admin/ban/:id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/links/admin/ban/{{admin_link_id}}",
+            "description": "Admin ban link. Can optionally ban domain, host, owner, or owner links.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Domains",
+      "description": "Admin-only domain management endpoints.",
+      "item": [
+        {
+          "name": "GET /domains/admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/domains/admin?limit=20&skip=0",
+            "description": "Admin list of domains."
+          }
+        },
+        {
+          "name": "POST /domains/admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/domains/admin",
+            "description": "Admin add domain.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /domains/admin/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/domains/admin/{{admin_domain_id}}",
+            "description": "Admin delete domain."
+          }
+        },
+        {
+          "name": "POST /domains/admin/ban/:id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/domains/admin/ban/{{admin_domain_id}}",
+            "description": "Admin ban domain.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Users",
+      "description": "Admin-only user management endpoints.",
+      "item": [
+        {
+          "name": "GET /users/admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/users/admin?limit=20&skip=0",
+            "description": "Admin list of users. Supports filters such as verified, banned, role, pro, domains, links, search."
+          }
+        },
+        {
+          "name": "POST /users/admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/users/admin",
+            "description": "Admin create user. Current app auth model creates a user without email/password login.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /users/admin/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{api_base}}/users/admin/{{user_id}}",
+            "description": "Admin delete user by id."
+          }
+        },
+        {
+          "name": "POST /users/admin/ban/:id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-KEY",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api_base}}/users/admin/ban/{{user_id}}",
+            "description": "Admin ban user. Can optionally ban links/domains.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": \"a1b2c3d4e5f6789012345678abcdef\",\n  \"amount\": \"5\",\n  \"currency\": \"ctn\",\n  \"status\": \"completed\",\n  \"addressTo\": \"CB1958B39698A44BDAE37F881E68DCE073823A48A631\",\n  \"addressFrom\": \"payer\",\n  \"customData\": {\n    \"userId\": 1,\n    \"plan\": \"pro\",\n    \"price\": \"5\",\n    \"fiat\": \"EUR\",\n    \"currency\": \"CTN\",\n    \"sig\": \"SIGNED_BY_432\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{{> header}}
+<section id="terms" class="section-container">
+	<h1>Privacy Policy</h1>
+	<p>Last updated <time datetime="2026-12-29">29 December 2026</time></p>
+	<nav class="policy-links" aria-label="Privacy Policy topics">
+		<a href="#corepass">CorePass</a>
+		<a href="#visits">Link visits</a>
+		<a href="#payments">Payments</a>
+		<a href="#cookies">Cookies</a>
+		<a href="#retention">Retention</a>
+		<a href="#rights">Your rights</a>
+	</nav>
+	<p>
+		The operator of <a href="/">{{default_domain}}</a> is the data controller for the personal data
+		we process to run {{site_name}}. This policy covers people who follow a link or scan a
+		QR code, as well as account holders, API users, buyers and sellers.
+		{{#if contact_email}}For privacy questions or requests, email
+		<a href="mailto:{{contact_email}}">{{contact_email}}</a>.{{/if}}
+	</p>
+
+	<h2 id="corepass">1. CorePass and your account</h2>
+	<p>
+		You can follow a public link without an account. To register, you approve sharing your
+		Core ID and create a passkey in CorePass. We use that Core ID to recognise your account
+		and verify recovery requests. Without it we cannot complete registration or recovery.
+	</p>
+	<ul>
+		<li>We keep your Core ID, any expiry of the identity link and an internal account alias derived from the Core ID. The alias looks like an email address but cannot receive messages.</li>
+		<li>For passkeys we store the credential ID, public key, signature counter and technical details such as authenticator type, supported connections and backup status. We verify signed responses. We do not receive your passkey private key, device PIN or biometric data when you sign in.</li>
+		<li>We process sign-in sessions, IP addresses, browser details, security challenges and recovery status. Recovery signs out other sessions. Adding a replacement removes previous passkeys from your account here.</li>
+		<li>Account records include your role, Pro status and dates, contact email if available, API keys and labels, favourites and preferences such as whether to show Adult listings.</li>
+	</ul>
+	<p>
+		CorePass may include verification or age information in its response. We clear identity
+		document and age-check details from the saved profile when linking the account. Enabling
+		Adult topics is a separate account preference. See the <a href="/terms#accounts">account
+		security and recovery rules</a>.
+	</p>
+
+	<h2 id="links">2. Links you create and what becomes public</h2>
+	<p>
+		We store the destination, short address, description, link type, domain, creation and
+		expiry dates, listing choices, categories, topics and any gateway, player or payment
+		settings. For password-protected links we store a password hash. We use these details
+		to generate links and QR codes, check destinations, redirect visitors and manage listings.
+	</p>
+	<p>
+		<strong>Eligible Free account links appear in <a href="/latest">Fresh Links</a>
+		automatically.</strong> Anonymous links are excluded. Pro members can opt out when
+		creating a link and can choose whether to list it in the <a href="/directory">Directory</a>.
+		Public entries can show the short URL, type, description, category and visit count.
+		Anyone with an unprotected URL can open it even if it is unlisted.
+	</p>
+	<p>
+		Paid-link pages show the seller’s full receiving Core ID, price and public description.
+		FinTag adds the XCB address and any fee percentage to the redirect page where apps can
+		read them. Public information can be copied or indexed. Keep private details and access
+		tokens out of links, campaign tags and descriptions.
+	</p>
+
+	<h2 id="visits">3. Following links and scanning QR codes</h2>
+	<p>
+		When your browser requests a link or QR page, we receive the requested URL, time, IP
+		address, browser and device information, and the referring page when supplied. We use
+		these details for routing, abuse prevention, rate limits and visit counts. We estimate
+		country from the IP address or a country code supplied by our network provider.
+	</p>
+	<p>
+		We group visits by hour and link. Link owners with statistics access can see counts
+		by country, browser, operating system, referring host, regular or QR visit, and campaign
+		tags such as source, medium, campaign, content and term. These reports do not display
+		visitors’ IP addresses. A unique campaign tag or a small number of visits may still
+		let the owner recognise a visitor.
+	</p>
+	<p>
+		The destination receives a request from your device. Query parameters may travel with
+		the redirect. Existing destination values take priority. We skip this forwarding for
+		PayTo and magnet links. IPFS and PayTo gateways can receive your IP address and the
+		content identifier or payment request.
+	</p>
+	<p>
+		<strong>Choosing Play on a magnet link starts peer-to-peer sharing.</strong> The player
+		uses a browser service worker to stream media. Trackers and peers may see your IP address
+		and which torrent you requested. Your device may also upload pieces to others. Opening
+		a magnet link in another app may have similar effects. See the
+		<a href="/terms#links">link and media rules</a>.
+	</p>
+
+	<h2 id="payments">4. CorePort payments</h2>
+	<p>
+		For a Pro purchase we link a checkout to your account and record the selected term
+		or monthly rate. For a paid link we associate the checkout with that link. We send
+		CorePort a checkout reference, the item, amount, currency, receiving Core ID, any fee
+		split and the URLs needed to return you and confirm the payment. The return address
+		may identify the short link.
+	</p>
+	<p>
+		We verify CorePort’s signed confirmation and record the transaction ID, amount,
+		currency and payment time. This lets us credit Pro time, release a paid redirect,
+		prevent duplicate credit and calculate seller earnings. Sellers can see payment
+		counts and earnings. CorePort, wallet providers and payment networks process their
+		own transaction data. Public blockchain records may permanently associate addresses
+		with amounts and transaction times.
+	</p>
+
+	<h2 id="requests">5. Refunds, abuse reports and support</h2>
+	<p>
+		The <a href="/refunds">Refunds form</a> checks the short URL against our records. When
+		you submit a request, we record the link, your account reference, both account email
+		addresses, your description, any transaction ID, timestamps and delivery status or
+		error. Our email provider attempts to send the seller the request with your account
+		address as the reply address. Administrators can review the record to investigate
+		disputes. A CorePass alias cannot receive the request or a reply. See
+		<a href="/terms#paid-link-refunds">how to reach the seller</a>.
+	</p>
+	<p>
+		{{#if report_email}}
+			<a href="/report">Abuse reports</a> include the short URL and selected category.
+			The signed-in form uses your account address for replies. If you send the report
+			through your own email app, we receive the sender address and message you send.
+		{{/if}}
+		We use support messages and reports to respond, investigate and enforce the
+		<a href="/terms">Terms of Service</a>. Share only what we need to handle your request.
+		Never send wallet recovery phrases, passwords, private keys or API secrets.
+	</p>
+
+	<h2 id="cookies">6. Cookies and browser storage</h2>
+	<ul>
+		<li><strong>Sign-in.</strong> A session cookie keeps you signed in. It normally lasts seven days and may renew with use. Short-lived passkey and recovery cookies tie a request to the browser that started it. The challenges expire after five minutes.</li>
+		<li><strong>Tab storage.</strong> We save the pending public recovery challenge in session storage so you can return from CorePass or reload. We may also cache pages there for browser history. Closing the tab normally clears this storage.</li>
+		<li><strong>Checkout.</strong> A cookie holds a random checkout reference for up to 24 hours so the original browser can check payment status. We clear it when we recognise a completed payment or you restart checkout.</li>
+	</ul>
+	<p>
+		You can clear site data in your browser. Blocking or removing these cookies may sign you
+		out or interrupt recovery or payment confirmation. Clearing a cookie does not cancel
+		a transaction. If you have already paid, keep the transaction ID and check the payment
+		before starting another checkout.
+	</p>
+
+	<h2 id="purposes">7. Why we use personal data</h2>
+	<p>Where the General Data Protection Regulation (GDPR) applies, we use the following legal bases.</p>
+	<ul>
+		<li><strong>Contract.</strong> We use the information needed to provide the account, API, redirects, listings, features, payments and support you request. Without required account or checkout details, we cannot provide the corresponding feature.</li>
+		<li><strong>Legitimate interests.</strong> We process request and security data to keep links working, measure use, provide grouped statistics, detect abuse and fraud, resolve disputes and protect our users and legal rights. We weigh those interests against your rights.</li>
+		<li><strong>Legal obligations.</strong> We keep or disclose records where required by accounting, tax or other applicable law or a binding order.</li>
+		<li><strong>Consent.</strong> Where consent is required, you can withdraw it at any time. Withdrawal does not affect earlier lawful processing.</li>
+	</ul>
+	<p>
+		Automated checks can limit requests, reject invalid credentials or prevent an unmatched
+		payment from unlocking access. If you believe a check was wrong, you can
+		<a href="#rights">ask us to review it</a>.
+	</p>
+
+	<h2 id="sharing">8. Recipients and international transfers</h2>
+	<p>
+		Hosting, database, network, security and email providers may process data for us.
+		Authorised staff can inspect links, including paid destinations, and review account,
+		payment and support records for moderation, security and dispute handling.
+		{{#if cloudflare_oauth_enabled}}
+			If you choose Cloudflare DNS setup, we exchange your authorisation for access to
+			configure the chosen domain’s DNS record with Cloudflare.
+		{{/if}}
+	</p>
+	<p>
+		CorePass, CorePort, sellers, destination operators, gateways, wallet providers and
+		peer-to-peer networks may process data under their own terms. We may share relevant
+		records with authorities, rights holders or advisers when lawfully required or necessary
+		to protect users or defend claims. A transfer of the Service may involve transferring
+		records subject to appropriate safeguards. We do not sell personal information as a
+		standalone product.
+	</p>
+	<p>
+		Providers may process data outside your country. Where the GDPR restricts a transfer
+		outside the European Economic Area, we rely on an applicable adequacy decision,
+		appropriate safeguards such as standard contractual clauses, or another permitted
+		ground. You can request details of the safeguards and a copy where applicable.
+	</p>
+
+	<h2 id="retention">9. Retention and deletion</h2>
+	<ul>
+		<li><strong>Accounts.</strong> We keep account data while the account is open. Deleting your account removes its sign-in records, passkeys held here, API keys and links. It does not remove credentials stored on your device or your CorePass wallet.</li>
+		<li><strong>Links and statistics.</strong> Anonymous links are scheduled for removal after {{anonymous_link_days}} days and new Free links after {{free_link_days}} days. Pro links can have a custom expiry or no set end date. We keep linked visit statistics with the link. Expired links are removed through scheduled cleanup.</li>
+		<li><strong>Pro expiry.</strong> After the {{pro_grace_period_days}}-day grace period, cleanup deletes password-protected links and all but the oldest API key. The expiry date for previously unlimited links is {{free_link_days}} days after Pro expired. See <a href="/terms#grace">the full downgrade rules</a>.</li>
+		<li><strong>Payments.</strong> Unconfirmed checkouts are scheduled for removal after seven days. Deleting an account removes its Pro checkout records. Deleting a link removes its paid-link checkouts and payment entries. Separate refund and accounting records can remain for disputes, fraud prevention or legal duties.</li>
+		<li><strong>Operational records.</strong> Caches, queued visits, logs, backups, support and security records may persist after deletion. Retention depends on processing and backup cycles, investigation and dispute periods, and legal recordkeeping requirements.</li>
+	</ul>
+	<p>
+		Deleting a link or account cannot erase copies held by other people, search engines,
+		destination operators or public blockchains.
+	</p>
+
+	<h2 id="rights">10. Your choices and rights</h2>
+	<p>
+		You can manage <a href="/links">your links</a>, revoke API keys, change preferences or
+		<a href="/settings#delete-account-wrapper">delete your personal account</a> in Settings.
+		To make a privacy request, contact the {{site_name}} operator{{#if contact_email}} at
+		<a href="mailto:{{contact_email}}">{{contact_email}}</a>{{/if}}. Identify the relevant
+		account or short link and what you want us to do. We may need to verify your identity.
+	</p>
+	<p>
+		Depending on applicable law, you can ask for access, correction, erasure, restriction
+		or a portable copy of your personal data. <strong>You can object to processing based on
+		legitimate interests for reasons relating to your situation.</strong> Legal exceptions
+		may apply. You can lodge a complaint with a competent data protection authority,
+		including the authority where you live or work in the EU.
+	</p>
+
+	<h2>11. Children and policy updates</h2>
+	<p>
+		The Service is not intended for children who cannot legally enter into our Terms or
+		give any required consent. Do not submit a child’s personal data without a lawful
+		basis and any necessary authorisation.
+	</p>
+	<p>
+		We will post revisions here with an updated date and give notice of material changes
+		where required.
+	</p>
+</section>
+{{> footer}}

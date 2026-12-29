@@ -1,0 +1,45 @@
+{{> header}}
+<section id="settings" class="section-container">
+	<div>
+		<h1>Settings</h1>
+		<p class="settings-identity">{{#if user.coreId}}Core ID {{user.coreIdLabel}}{{else}}{{user.email}}{{/if}}</p>
+	</div>
+	{{#if pro_in_grace}}
+		<p class="field-note">Your Pro membership is in its {{pro_grace_period_days}}-day grace period. Existing API keys still work, but no new keys can be added. After grace ends, password-protected links and all but your oldest API key will be deleted. Lifetime links will expire {{free_link_days}} days after Pro expired.</p>
+	{{/if}}
+	<div class="settings-pro-status {{#if is_pro}}active{{/if}}">
+		{{#if is_pro}}
+			<strong>Pro active</strong>
+			{{#if pro_expires_at_label}}
+				<span>Valid until {{pro_expires_at_label}}.</span>
+			{{else}}
+				<span>Included with your admin account.</span>
+			{{/if}}
+		{{else if pro_in_grace}}
+			<strong>Pro paused</strong>
+			<a class="button secondary" href="/pro">Renew Pro</a>
+		{{else}}
+			<strong>Free account</strong>
+			<span>Upgrade to Pro for 20 API keys and lifetime links.</span>
+			<a class="button secondary" href="/pro">View Pro</a>
+		{{/if}}
+		<a href="/faq#grace">Renewal and expiry FAQ</a>
+	</div>
+	<section class="settings-domains">
+		{{> settings/domain/index}}
+	</section>
+	{{> settings/apikey}}
+	<section class="settings-preferences">
+		<h2>Content preferences</h2>
+		<form method="post" action="/api/v2/users/preferences/adult">
+			<input type="hidden" name="adult_content_enabled" value="false">
+			<label class="checkbox">
+				<input type="checkbox" name="adult_content_enabled" value="true" {{#if adult_content_enabled}}checked{{/if}} onchange="this.form.requestSubmit()">
+				Show Adult topics and links
+			</label>
+			<p class="muted">By enabling this setting, you confirm that you are at least 18 and may legally access adult content where you live.</p>
+		</form>
+	</section>
+	{{> settings/delete_account}}
+</section>
+{{> footer}}

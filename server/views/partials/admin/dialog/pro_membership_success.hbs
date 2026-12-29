@@ -1,0 +1,11 @@
+<div class="content">
+	<div class="icon success">
+		{{> icons/check}}
+	</div>
+	<p>
+		Pro membership for <b>{{email}}</b> was {{action}}{{#if until}} until {{until}}{{/if}}{{#if from}} from {{from}}{{/if}}.
+	</p>
+	<div class="buttons">
+		<button type="button" hx-on:click="closeDialog()">Close</button>
+	</div>
+</div>

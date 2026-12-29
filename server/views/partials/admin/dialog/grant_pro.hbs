@@ -1,0 +1,28 @@
+<div class="content">
+	<h2>Grant Pro membership</h2>
+	<p>Give <b>{{email}}</b> access to Pro features.</p>
+	<label>
+		Expiry date and time (optional)
+		<input name="expires_at" type="datetime-local" value="{{expires_at}}" />
+	</label>
+	<p class="description">Leave empty to grant Pro for one month.</p>
+	<div class="buttons">
+		<button type="button" hx-on:click="closeDialog()">Cancel</button>
+		<button
+			type="button"
+			class="primary confirm"
+			hx-post="/api/users/admin/pro/{{id}}/grant"
+			hx-include="closest .content"
+			hx-swap="outerHTML"
+			hx-target="closest .content"
+			hx-indicator="closest .content"
+		>
+			{{> icons/badge_check}}
+			Grant Pro
+		</button>
+		{{> icons/spinner}}
+	</div>
+	<div id="dialog-error">
+		{{#if error}}<p class="error">{{error}}</p>{{/if}}
+	</div>
+</div>

@@ -1,0 +1,131 @@
+.login-container {
+	width: 900px;
+	justify-content: center;
+	padding: 1.5rem 0 2.5rem;
+}
+
+.login-panel {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	background: var(--glass);
+	-webkit-backdrop-filter: var(--frost);
+	backdrop-filter: var(--frost);
+	border: 1px solid white;
+	border-radius: 28px;
+	box-shadow: var(--glass-shadow);
+	overflow: hidden;
+}
+
+.login-panel [hidden] { display: none; }
+.login-panel a, .login-panel button.link { color: var(--color-primary); }
+.login-panel h1, .login-panel h2 { margin: 0; line-height: 1.2; letter-spacing: -.025em; }
+.login-panel h1 { font-size: 1.75rem; margin-bottom: 1rem; outline: none; }
+.login-panel h2 { font-size: 1.35rem; }
+.login-panel p { margin: 0 0 1rem; line-height: 1.5; font-size: .94rem; }
+.login-actions, .login-guides { padding: clamp(1.5rem, 3.8vw, 2.75rem); }
+.login-actions { text-align: center; align-self: center; }
+.login-brand {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .4rem;
+	margin-bottom: .8rem;
+	font-weight: 650;
+	color: #1066df;
+}
+.login-actions button, .login-actions a.button {
+	width: 100%;
+	height: auto;
+	min-height: 46px;
+	padding: .7rem;
+	font-family: inherit;
+	font-size: .95rem;
+	font-weight: 550;
+	line-height: 1.3;
+}
+.login-actions a.button, .login-actions button:not(.link) { margin-top: .75rem; }
+.login-actions [data-action="login"] { margin-top: 0; }
+.login-actions button.primary, .login-actions a.primary {
+	color: white;
+	background: var(--button-bg-primary);
+	box-shadow: 0 4px 10px #1664d528;
+}
+.login-actions button.login-alt {
+	background: white;
+	border: 1px solid #d5e0e9;
+	color: var(--text-color);
+	box-shadow: 0 2px 6px #204a680d;
+}
+.login-actions button.login-alt svg { stroke: #1768ce; }
+.login-actions button.link { justify-content: center; font-size: .9rem; }
+.login-actions button.link:hover { text-decoration: underline; border-color: transparent; }
+.login-actions .auth-terms { font-size: .8rem; color: var(--secondary-text-color); margin: 1.2rem 0 0; }
+.login-qr { width: fit-content; margin: 1rem auto; padding: 14px; background: white; }
+.login-qr img, .login-qr canvas { max-width: 100%; height: auto; }
+.login-actions .login-status, .login-actions .login-error {
+	border-radius: 12px;
+	padding: .8rem 1rem;
+	font-size: .9rem;
+	overflow-wrap: anywhere;
+}
+.login-status { background: #eaf5ff; color: #19538f; }
+.login-error { background: #fff1ed; color: #993216; }
+
+.login-guides {
+	background: linear-gradient(150deg, #e3efffa8, #e7e5ff78);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	gap: .7rem;
+}
+.login-guides p { color: #465e73; margin: 0; }
+.login-guides a {
+	display: inline-flex;
+	align-items: center;
+	gap: .35rem;
+	font-size: .9rem;
+	font-weight: 550;
+}
+.login-guides a svg { width: 16px; height: 16px; }
+.guide-buttons {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: .8rem;
+	width: 100%;
+	margin: .6rem 0;
+}
+.guide-buttons button {
+	height: 54px;
+	padding: 0 .4rem;
+	gap: .55rem;
+	border-radius: 15px;
+	border: 1px solid #fff;
+	color: var(--text-color);
+	background: #ffffffc9;
+	box-shadow: 0 3px 8px #204a6812;
+	font-size: .95rem;
+	font-weight: 560;
+}
+.guide-buttons button:hover { color: var(--color-primary); background: white; }
+.guide-buttons button svg { width: 22px; height: 22px; color: var(--color-primary); }
+.login-panel dialog {
+	width: min(94vw, 450px);
+	padding: 1rem;
+	border-radius: 18px;
+	border: 0;
+	color: var(--text-color);
+}
+.login-panel dialog::backdrop { background: #0e254aab; }
+.login-panel dialog form { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.login-panel dialog button { padding: .5rem; }
+.login-panel dialog img { display: block; width: 100%; height: auto; max-height: 75dvh; object-fit: contain; }
+@media (max-width: 720px) {
+	.login-container { width: 440px; padding: 0 0 1.5rem; margin-top: 1.65rem; }
+	.login-panel { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+	.login-actions, .login-guides { padding: 1.5rem clamp(1rem, 5vw, 2rem); }
+	.login-panel h1 { font-size: 1.55rem; margin-bottom: 1rem; }
+	.guide-buttons { max-width: 310px; }
+}

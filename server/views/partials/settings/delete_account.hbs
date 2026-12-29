@@ -1,0 +1,64 @@
+<section id="delete-account-wrapper">
+  <h2>
+    Delete account
+  </h2>
+  <p>Delete your account from {{default_domain}}.</p>
+  {{#if isAdmin}}
+    <p class="muted">Admin accounts cannot be deleted.</p>
+    <button type="button" class="danger" disabled>
+      <span>{{> icons/trash}}</span>
+      Delete
+    </button>
+  {{else}}
+    <form
+      id="delete-account"
+      data-confirm-email="{{#if user.coreId}}{{user.coreId}}{{else}}{{user.email}}{{/if}}"
+      hx-delete="/api/users"
+      {{#if is_pro}}
+        hx-confirm="Your Pro access is still active. Delete this account permanently anyway? This action is not reversible."
+      {{else}}
+        hx-confirm="Delete this account permanently? This action is not reversible."
+      {{/if}}
+      hx-select="form"
+      hx-target="this"
+      hx-swap="outerHTML"
+      hx-sync="this:abort"
+      hx-on::before-request="
+        if (this.confirm_email.value.trim().toLowerCase() !== this.dataset.confirmEmail.trim().toLowerCase()) {
+          event.preventDefault();
+        }
+      "
+    >
+      {{#if success}}
+        <p class="success">{{success}}</p>
+      {{else}}
+        <label class="{{#if errors.confirm_email}}error{{/if}}">
+          Type your {{#if user.coreId}}Core ID{{else}}email{{/if}} to confirm
+          <input
+            name="confirm_email"
+            type="{{#if user.coreId}}text{{else}}email{{/if}}"
+            placeholder="{{#if user.coreId}}{{user.coreId}}{{else}}{{user.email}}{{/if}}"
+            autocomplete="off"
+            required
+            value="{{confirm_email}}"
+            hx-on:input="
+              this.form.querySelector('button[type=submit]').disabled =
+                this.value.trim().toLowerCase() !== this.form.dataset.confirmEmail.trim().toLowerCase();
+            "
+          />
+          {{#if errors.confirm_email}}<p class="error">{{errors.confirm_email}}</p>{{/if}}
+        </label>
+        <button type="submit" class="danger" disabled>
+          <span>{{> icons/trash}}</span>
+          <span>{{> icons/spinner}}</span>
+          Delete
+        </button>
+      {{/if}}
+    </form>
+  {{/if}}
+  {{#if error}}
+    {{#unless errors}}
+      <p class="error">{{error}}</p>
+    {{/unless}}
+  {{/if}}
+</section>

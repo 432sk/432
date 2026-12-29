@@ -1,0 +1,114 @@
+<section id="apikey-wrapper">
+	<h2>API keys</h2>
+	<p>
+		Use the API to create, retrieve, and delete short links. Keep your keys private and out of client-side code.
+    {{#if api_docs_url}}
+      <a href="{{api_docs_url}}" title="API Docs" target="_blank" rel="noopener">
+        Read API docs.
+      </a>
+    {{/if}}
+  </p>
+	{{#if api_key_in_grace}}
+		<p>Your existing API keys work during the grace period. Activate Pro to add keys. After grace ends, only your oldest key will remain.</p>
+	{{/if}}
+  <p class="api-key-limit">
+    API keys: <strong>{{api_key_count}}</strong>/<strong>{{api_key_limit}}</strong>
+  </p>
+  <div id="apikey">
+    {{#if api_keys}}
+      {{#each api_keys}}
+        <div class="apikey-row" data-api-key-row>
+          <div class="apikey-details">
+            {{#if description}}
+              <strong class="apikey-name">{{description}}</strong>
+            {{else}}
+              <strong class="apikey-name">API key</strong>
+            {{/if}}
+          </div>
+          <button
+            type="button"
+            aria-label="Regenerate API key"
+            class="secondary"
+            hx-post="/api/auth/apikey/{{id}}/regenerate"
+            hx-target="#apikey-wrapper"
+            hx-swap="outerHTML"
+            hx-confirm="Regenerate this API key? The current key will stop working immediately."
+          >
+            <span>{{> icons/reload}}</span>
+            Regenerate
+          </button>
+          <button
+            type="button"
+            aria-label="Delete API key"
+            class="secondary danger"
+            hx-delete="/api/auth/apikey/{{id}}"
+            hx-target="#apikey-wrapper"
+            hx-swap="outerHTML"
+            hx-confirm="Delete this API key? This action is not reversible."
+          >
+            <span>{{> icons/trash}}</span>
+            Delete
+          </button>
+        </div>
+      {{/each}}
+    {{else}}
+      <p class="muted">No API keys generated yet.</p>
+    {{/if}}
+    {{#if error}}
+      <p class="error">{{error}}</p>
+    {{/if}}
+  </div>
+  <form
+    hx-post="/api/auth/apikey"
+    id="generate-apikey"
+    hx-target="#apikey-wrapper"
+    hx-swap="outerHTML"
+    data-api-key-form
+  >
+    <label class="apikey-description-input">
+      Description
+      <input
+        type="text"
+        name="description"
+        maxlength="128"
+        placeholder="api-key-name-prod"
+        value="{{api_key_description_suggestion}}"
+        required
+        {{#unless api_key_can_create}}disabled{{/unless}}
+      />
+    </label>
+    <button type="submit" class="secondary" data-api-key-submit {{#unless api_key_can_create}}disabled title="API key limit reached"{{/unless}}>
+      <span>{{> icons/zap}}</span>
+      <span>{{> icons/spinner}}</span>
+      {{#if api_key_can_create}}Generate key{{else}}API key limit reached{{/if}}
+    </button>
+  </form>
+	<p class="shortener-terms apikey-terms">
+		By generating an API key, you agree to our
+		<a href="/terms#accounts" target="_blank" rel="noopener noreferrer">Terms of Service</a>.
+		See our <a href="/privacy#corepass" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+	</p>
+  {{#if new_api_key}}
+    <div class="api-key-modal" data-api-key-modal>
+      <div class="api-key-modal-card" role="dialog" aria-modal="true" aria-labelledby="api-key-modal-title">
+        <h3 id="api-key-modal-title">API key generated</h3>
+        <p>
+          Copy this key now. For security, it will be visible only once.
+        </p>
+        {{#if new_api_key_description}}
+          <strong class="api-key-modal-description">{{new_api_key_description}}</strong>
+        {{/if}}
+        <code class="api-key-modal-secret" data-api-key-secret>{{new_api_key}}</code>
+        <div class="api-key-modal-actions">
+          <button type="button" class="primary" data-api-key-copy>
+            <span>{{> icons/copy}}</span>
+            Copy key
+          </button>
+          <button type="button" data-api-key-close>
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  {{/if}}
+</section>

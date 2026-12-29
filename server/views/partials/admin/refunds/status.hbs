@@ -1,0 +1,3 @@
+{{#ifEquals status "sent"}}<span class="admin-tag positive">Sent</span>
+{{else ifEquals status "failed"}}<span class="admin-tag negative">Failed</span>
+{{else}}<span class="admin-tag pending">Pending</span>{{/ifEquals}}

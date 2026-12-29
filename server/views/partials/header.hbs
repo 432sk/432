@@ -1,0 +1,42 @@
+<header class="site-header">
+	<a class="logo" href="/" aria-label="{{site_name}} home">
+		<img src="/images/logo.svg" width="276" height="80" alt="{{site_name}}">
+	</a>
+	<button type="button" class="menu-toggle" aria-label="Navigation menu" aria-controls="site-nav" aria-expanded="false">
+		{{> icons/menu}}{{> icons/x}}
+	</button>
+	<nav id="site-nav" aria-label="Main">
+		<a href="/" {{#ifEquals section ""}}aria-current="page"{{/ifEquals}}>
+			{{> icons/link}} Shorten
+		</a>
+		<a href="/links" {{#ifEquals section "links"}}aria-current="page"{{/ifEquals}}>
+			{{> icons/layers}} My links
+		</a>
+		<a href="/latest" {{#ifEquals section "latest"}}aria-current="page"{{/ifEquals}}>
+			{{> icons/sparkles}} Fresh links
+		</a>
+		<a href="/directory" {{#ifEquals section "directory"}}aria-current="page"{{/ifEquals}}>
+			{{> icons/layout_grid}} Directory
+		</a>
+	</nav>
+	<div class="account-nav">
+		<a class="pro-link" href="/pro" {{#ifEquals section "pro"}}aria-current="page"{{/ifEquals}}
+			title="{{#if pro_membership}}Pro active{{#if pro_expires_at_label}} until {{pro_expires_at_label}}{{/if}}{{else}}Upgrade to Pro{{/if}}">
+			{{> icons/crown}} Pro{{#if pro_membership}}<span>active</span>{{/if}}
+		</a>
+		{{#if user}}
+			<details class="account-menu">
+				<summary aria-label="Account menu">{{> icons/user_round}} <span>Account</span> {{> icons/chevron_down}}</summary>
+				<nav aria-label="Account">
+					<a href="/settings" {{#ifEquals section "settings"}}aria-current="page"{{/ifEquals}}>{{> icons/cog}} Settings</a>
+					{{#if isAdmin}}
+						<a href="/admin" {{#ifEquals section "admin"}}aria-current="page"{{/ifEquals}}>{{> icons/shield_cog}} Admin</a>
+					{{/if}}
+					<a href="/logout">{{> icons/logout}} Log out</a>
+				</nav>
+			</details>
+		{{else}}
+			<a class="button primary sign-in" href="/login">Sign in {{> icons/arrow_up_right}}</a>
+		{{/if}}
+	</div>
+</header>

@@ -1,0 +1,291 @@
+<td class="content">
+  {{#if id}}
+    <form
+      id="edit-form-{{id}}"
+      hx-patch="/api/links/{{id}}"
+      hx-ext="path-params"
+      hx-vals='{"id":"{{id}}"}'
+      hx-select="form"
+      hx-swap="outerHTML"
+      hx-sync="this:replace"
+      class="{{class}}"
+    >
+
+      <div>
+        <label class="{{#if errors.target}}error{{/if}}">
+          Target
+          <input
+            id="edit-target-{{id}}"
+            name="target"
+            type="text"
+            placeholder="Target…"
+            required="true"
+            value="{{target}}"
+            hx-preserve="true"
+            hx-on:input="updateEditGatewayOptions('{{id}}')"
+          />
+          {{#if errors.target}}<p class="error">{{errors.target}}</p>{{/if}}
+        </label>
+        <label class="{{#if errors.address}}error{{/if}} {{#unless can_use_custom_addresses}}disabled-feature{{/unless}}">
+          {{#if domain_name}}
+            {{domain_name}}
+          {{else if domain}}
+            {{domain}}
+          {{else}}
+            {{default_domain}}
+          {{/if}}/
+          {{#if can_use_custom_addresses}}
+            <input
+              id="edit-address-{{id}}"
+              name="address"
+              type="text"
+              placeholder="Custom address..."
+              value="{{address}}"
+              autocomplete="off"
+              maxlength="{{max_length}}"
+              required
+            />
+          {{else}}
+            <input
+              id="edit-address-{{id}}"
+              type="text"
+              value="{{address}}"
+              disabled
+            />
+            <a class="pro-feature-badge" href="/pro">
+              <span>{{> icons/star}}</span>
+              Pro
+            </a>
+          {{/if}}
+          {{#if errors.address}}<p class="error">{{errors.address}}</p>{{/if}}
+        </label>
+        <label class="{{#if errors.password}}error{{/if}} {{#unless can_use_password_protection}}disabled-feature{{/unless}}">
+          Password
+          {{#if can_use_password_protection}}
+            <input
+              id="edit-password-{{id}}"
+              name="password"
+              type="password"
+              placeholder="Password..."
+              value="{{#if password}}••••••••{{/if}}"
+              {{#if paid}}disabled{{/if}}
+              hx-preserve="true"
+            />
+            <small id="edit-password-paid-note-{{id}}" class="{{#unless paid}}hidden{{/unless}}">
+              Disable the paid link before setting a password.
+            </small>
+          {{else}}
+            <input
+              id="edit-password-{{id}}"
+              type="password"
+              placeholder="Available with Pro"
+              value="{{#if password}}Protected link{{/if}}"
+              disabled
+            />
+            <a class="pro-feature-badge" href="/pro">
+              <span>{{> icons/star}}</span>
+              Pro
+            </a>
+          {{/if}}
+          {{#if errors.password}}<p class="error">{{errors.password}}</p>{{/if}}
+        </label>
+      </div>
+      {{#if can_use_gateway}}
+        <div class="edit-gateway-row">
+          <label id="edit-gateway-label-{{id}}" class="checkbox protocol-gateway hidden">
+            <input
+              id="edit-use_gateway-hidden-{{id}}"
+              name="use_gateway"
+              type="hidden"
+              value="false"
+              {{#if use_gateway}}disabled{{/if}}
+            />
+            <input
+              id="edit-use_gateway-{{id}}"
+              name="use_gateway"
+              type="checkbox"
+              value="true"
+              disabled
+              hx-on:change="document.getElementById('edit-use_gateway-hidden-{{id}}').disabled = this.checked; updateEditGatewayOptions('{{id}}')"
+              {{#if use_gateway}}checked{{/if}}
+            />
+            <span id="edit-gateway-label-text-{{id}}">Use Gateway</span>
+          </label>
+			<label id="edit-payment-format-label-{{id}}" class="hidden">QR format
+				<select id="edit-payment-format-{{id}}" name="payment_format" data-selected="{{payment_format}}" disabled><option value="payto">PayTo</option></select>
+			</label>
+        </div>
+      {{/if}}
+			{{#if pro_features_paused}}
+				<p class="field-note">Saved Pro settings are paused. Gateways, the media player, pay-per-click, and FinTag kickback will be reinstated when you <a href="/pro">activate Pro</a>. Password-protected links will be deleted after the grace period ends.</p>
+			{{/if}}
+      <div>
+        <label class="{{#if errors.description}}error{{/if}}">
+          <span id="edit-description-label-{{id}}">{{#if paid}}Public description{{else}}Description{{/if}}</span>
+          <input
+            id="edit-description-{{id}}"
+            name="description"
+            type="text"
+            placeholder="Description..."
+            value="{{description}}"
+            hx-preserve="true"
+          />
+          {{#if errors.description}}<p class="error">{{errors.description}}</p>{{/if}}
+        </label>
+        <label class="{{#if errors.expire_in}}error{{/if}} {{#unless can_set_expiration}}disabled-feature{{/unless}}">
+          Expire in
+          {{#if can_set_expiration}}
+            <input
+              id="edit-expire_in-{{id}}"
+              name="expire_in"
+              type="text"
+              placeholder="2 minutes/hours/days"
+              value="{{relative_expire_in}}"
+              hx-preserve="true"
+            />
+          {{else}}
+            <input
+              id="edit-expire_in-{{id}}"
+              type="text"
+              placeholder="Deleted after 120 days"
+              value="{{relative_expire_in}}"
+              disabled
+            />
+            <a class="pro-feature-badge" href="/pro">
+              <span>{{> icons/infinity}}</span>
+              with Pro
+            </a>
+          {{/if}}
+          {{#if errors.expire_in}}<p class="error">{{errors.expire_in}}</p>{{/if}}
+        </label>
+      </div>
+      {{#if can_use_fintag}}
+        <div class="fintag-input-wrapper">
+          <label class="{{#if errors.fintag_ican_xcb}}error{{/if}}">
+            FinTag
+            <input
+              id="edit-fintag_ican_xcb-{{id}}"
+              name="fintag_ican_xcb"
+              type="text"
+              placeholder="cb…"
+              value="{{fintag_ican_xcb}}"
+              autocomplete="off"
+              hx-preserve="true"
+            />
+            {{#if errors.fintag_ican_xcb}}<p class="error">{{errors.fintag_ican_xcb}}</p>{{/if}}
+          </label>
+          <label class="{{#if errors.fintag_defi_fee}}error{{/if}}">
+            FinTag fee
+            <span class="input-with-suffix">
+              <input
+                id="edit-fintag_defi_fee-{{id}}"
+                name="fintag_defi_fee"
+                type="number"
+                placeholder="1.00"
+                min="0"
+                max="100"
+                step="0.01"
+                value="{{fintag_defi_fee}}"
+                autocomplete="off"
+                hx-preserve="true"
+              />
+              <span>%</span>
+            </span>
+            {{#if errors.fintag_defi_fee}}<p class="error">{{errors.fintag_defi_fee}}</p>{{/if}}
+          </label>
+        </div>
+      {{/if}}
+      <div class="publishing-options edit-publishing-options">
+		<div class="publishing-checkbox-row">
+        {{#if can_use_paid_links}}
+          <input id="edit-paid-hidden-{{id}}" type="hidden" name="paid" value="false" {{#if paid}}disabled{{/if}}>
+          <label class="checkbox"><input name="paid" type="checkbox" value="true" {{#if paid}}checked{{/if}} onchange="togglePaidLinkOptions(this, '{{id}}')">Paid link</label>
+		{{/if}}
+		{{#if can_use_player}}
+		<label id="edit-player-label-{{id}}" class="checkbox protocol-player hidden">
+			{{#if can_use_player}}<input id="edit-include_player-hidden-{{id}}" name="include_player" type="hidden" value="false" {{#if include_player}}disabled{{/if}} />{{/if}}
+			<input id="edit-include_player-{{id}}" {{#if can_use_player}}name="include_player" data-player-allowed="true"{{else}}data-player-allowed="false"{{/if}} type="checkbox" value="true" disabled
+				hx-on:change="document.getElementById('edit-include_player-hidden-{{id}}').disabled = this.checked" {{#if include_player}}checked{{/if}} />
+			<span>Include player</span>
+			{{#unless can_use_player}}<a class="pro-feature-badge" href="/pro"><span>{{> icons/star}}</span> Pro</a>{{/unless}}
+		</label>
+		{{/if}}
+		</div>
+		{{#if can_use_paid_links}}
+          <div id="edit-paid-options-{{id}}" class="paid-link-options {{#unless paid}}hidden{{/unless}}">
+            <div class="advanced-input-wrapper paid-link-fields">
+              <label class="{{#if errors.payment_core_id}}error{{/if}}">Core ID<input name="payment_core_id" type="text" value="{{payment_core_id}}" placeholder="cb…"><small>This Core ID and your description will be public on the payment page.</small>{{#if errors.payment_core_id}}<p class="error">{{errors.payment_core_id}}</p>{{/if}}</label>
+              <label class="{{#if errors.payment_amount}}error{{/if}}">Price<span class="input-with-suffix"><input name="payment_amount" type="number" min="0.01" max="{{paid_link_max_amount}}" step="0.01" value="{{payment_amount}}"><span>USDX</span></span><small>Maximum price is {{paid_link_max_amount}} USDX.</small>{{#if errors.payment_amount}}<p class="error">{{errors.payment_amount}}</p>{{/if}}</label>
+            </div>
+            {{#if payment_collector_configured}}
+              <p class="field-note">A {{payment_portal_fee_percent}}% portal fee applies to paid-link payments.</p>
+            {{/if}}
+          </div>
+        {{/if}}
+        {{#if can_use_directory}}
+        <div class="directory-listing-row">
+          <label>Directory listing
+            <select name="directory_category_id" onchange="updateDirectorySubcategories(this, '{{id}}')">
+              <option value="">Not listed</option>
+              {{#each directory_categories_main}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+              {{#if directory_category_other}}<option value="{{directory_category_other.id}}" {{#if directory_category_other.selected}}selected{{/if}}>{{directory_category_other.name}}</option>{{/if}}
+            </select>
+          </label>
+			<div id="directory-subcategories-{{id}}" class="directory-subcategories {{#unless has_directory_subcategories}}hidden{{/unless}}">
+				<input type="hidden" name="directory_subcategory_ids" value="">
+				<details class="discovery-subcategory-picker directory-topic-picker">
+					<summary title="{{#if selected_topic_summary}}{{selected_topic_summary}}{{else}}Choose genres and topics{{/if}}"><span class="topic-picker-label">{{#if selected_topic_summary}}{{selected_topic_summary}}{{else}}Genres and topics{{/if}}</span><span class="picker-chevron" aria-hidden="true"></span></summary>
+					<div class="discovery-subcategory-menu">
+						<input type="search" placeholder="Search genres or topics…" aria-label="Search genres or topics" oninput="filterDiscoverySubcategories(this)">
+						<div class="discovery-subcategory-list">
+							{{#each directory_subcategories}}
+								<label class="checkbox {{#unless category_selected}}hidden{{/unless}}" data-category-id="{{category_id}}" data-search-value="{{name}}">
+									<input type="checkbox" name="directory_subcategory_ids" value="{{id}}" {{#if selected}}checked{{/if}} {{#unless category_selected}}disabled{{/unless}} onchange="updateTopicPickerSummary(this.closest('details'))"> {{name}}
+								</label>
+							{{/each}}
+						</div>
+					</div>
+				</details>
+			</div>
+		</div>
+        {{/if}}
+      </div>
+      <div>
+        <button
+          type="button"
+          onclick="
+            const tr = closest('tr');
+            if (!tr) return;
+            tr.classList.remove('show');
+            tr.removeChild(tr.querySelector('.content'));
+          "
+        >
+          Close
+        </button>
+        <button type="submit" class="primary">
+          <span class="reload">
+            {{> icons/reload}}
+          </span>
+          <span class="loader">
+            {{> icons/spinner}}
+          </span>
+          Update
+        </button>
+      </div>
+      <div class="response">
+        {{#if error}}
+          {{#unless errors}}
+            <p class="error">{{error}}</p>
+          {{/unless}}
+        {{else if success}}
+          <p class="success">{{success}}</p>
+        {{/if}}
+      </div>
+      <template>
+        {{> links/tr}}
+      </template>
+    </form>
+  {{else}}
+    <p class="no-data">No link was found.</p>
+  {{/if}}
+</td>

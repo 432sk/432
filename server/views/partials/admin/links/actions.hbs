@@ -1,0 +1,17 @@
+<td class="admin-actions">
+	<div>
+		<a class="admin-icon" href="/stats?id={{id}}" aria-label="View link statistics" title="View statistics">{{> icons/chart}}<span>Stats</span></a>
+		<button class="admin-icon" type="button" aria-label="Show QR code" title="Show QR code"
+			hx-on:click="handleQRCode(this, 'admin-table-dialog')" data-url="{{link.url}}" data-qr-url="{{link.url}}/qr"
+			data-target="{{target}}" data-protected="{{#if password}}true{{else}}false{{/if}}">{{> icons/qrcode}}<span>QR code</span></button>
+		{{> admin/action className="admin-icon" shortLabel="Edit" icon="icons/pencil" label="Edit link" url="/admin/link/edit/" suffix=id}}
+		{{#> admin/more label=link.link}}
+			{{#if user_id}}<a href="/admin?view=links&amp;user={{user_id}}">{{> icons/user_round}} Links by this user</a>{{/if}}
+			<a href="/admin?view=links&amp;domain={{domain}}">{{> icons/globe}} Links on this domain</a>
+			{{#unless banned}}
+				{{> admin/action className="admin-danger" icon="icons/stop" label="Ban link" url="/confirm-link-ban?id=" suffix=id}}
+			{{/unless}}
+			{{> admin/action className="admin-danger" icon="icons/trash" label="Delete link" url="/confirm-link-delete?id=" suffix=id}}
+		{{/admin/more}}
+	</div>
+</td>

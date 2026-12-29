@@ -1,0 +1,19 @@
+<tr>
+	<td class="admin-primary">
+		<div class="admin-identity">
+			<span class="admin-symbol" data-type="Refund">{{> icons/undo_2}}</span>
+			<div>
+				<button type="button" class="admin-truncate admin-request" title="{{sender_email}}" data-dialog
+					hx-get="/api/refunds/admin/{{id}}" hx-indicator="#admin-table-dialog" hx-target="#admin-table-dialog .content-wrapper">{{sender_email}}</button>
+				<small><a class="admin-truncate" href="{{link}}" target="_blank" rel="noopener noreferrer" title="{{link}}">{{withoutProtocol link}}</a></small>
+			</div>
+		</div>
+	</td>
+	<td data-label="Seller"><span class="admin-truncate" title="{{seller_email}}">{{seller_email}}</span></td>
+	<td data-label="Transaction ID">{{> admin/transaction}}</td>
+	<td data-label="Submitted"><time datetime="{{timestamp.iso}}">{{timestamp.day}}<small>{{timestamp.time}}</small></time></td>
+	<td data-label="Delivery" class="admin-state">{{> admin/refunds/status}}</td>
+	<td class="admin-actions">
+		<div>{{> admin/action className="admin-plain" label="Details" icon="icons/eye" url="/api/refunds/admin/" suffix=id}}</div>
+	</td>
+</tr>

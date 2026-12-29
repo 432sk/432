@@ -1,0 +1,85 @@
+<thead>
+	<tr class="controls links-controls">
+		<th class="search">
+			<div class="link-search">
+				{{> icons/search}}
+				<input class="table-input" id="search" name="search" type="search" aria-label="Search links"
+					placeholder="Search links" hx-on:input="resetTableNav()">
+			</div>
+			<select class="table-input protocol-filter" id="protocol" name="protocol" hx-on:change="resetTableNav()" aria-label="Filter by protocol">
+				<option value="">All types</option>
+				<option value="web">Web</option>
+				<option value="payto">PayTo</option>
+				<option value="ipfs">IPFS</option>
+				<option value="magnet">Magnet</option>
+			</select>
+			{{#if can_use_favorites}}
+				<label class="checkbox favorites-filter">
+					<input
+						id="favorites"
+						name="favorites"
+						type="checkbox"
+						value="true"
+						hx-on:change="resetTableNav()"
+						{{#if favorites_only}}checked{{/if}}
+					/>
+					Favourites only
+				</label>
+			{{/if}}
+			<input id="total" name="total" type="hidden" value="{{total}}" />
+			<input id="limit" name="limit" type="hidden" value="10" />
+			<input id="skip" name="skip" type="hidden" value="0" />
+			<input id="sort" name="sort" type="hidden" value="" />
+			<input id="direction" name="direction" type="hidden" value="" />
+		</th>
+	</tr>
+	<tr class="sort-columns">
+		<th class="short-link">
+			<button type="button" class="column-sort" data-sort="short_link" onclick="cycleLinksSort(event, 'short_link')">
+				Short link
+				<span class="sort-icon ascending">{{> icons/list_sort_ascending}}</span>
+				<span class="sort-icon descending">{{> icons/list_sort_descending}}</span>
+			</button>
+		</th>
+		<th class="original-url">
+			<button type="button" class="column-sort" data-sort="target" onclick="cycleLinksSort(event, 'target')">
+				Original URL
+				<span class="sort-icon ascending">{{> icons/list_sort_ascending}}</span>
+				<span class="sort-icon descending">{{> icons/list_sort_descending}}</span>
+			</button>
+		</th>
+		<th class="created-at">
+			<button type="button" class="column-sort" data-sort="created_at" onclick="cycleLinksSort(event, 'created_at')">
+				Created
+				<span class="sort-icon ascending">{{> icons/list_sort_ascending}}</span>
+				<span class="sort-icon descending">{{> icons/list_sort_descending}}</span>
+			</button>
+		</th>
+		<th class="views">
+			<button type="button" class="column-sort" data-sort="views" onclick="cycleLinksSort(event, 'views')">
+				Views
+				<span class="sort-icon ascending">{{> icons/list_sort_ascending}}</span>
+				<span class="sort-icon descending">{{> icons/list_sort_descending}}</span>
+			</button>
+		</th>
+		{{#if can_use_earnings}}
+			<th class="earnings">
+				<button type="button" class="column-sort" data-sort="earnings" onclick="cycleLinksSort(event, 'earnings')">
+					Earned
+					<span class="sort-icon ascending">{{> icons/list_sort_ascending}}</span>
+					<span class="sort-icon descending">{{> icons/list_sort_descending}}</span>
+				</button>
+			</th>
+		{{/if}}
+		{{#if can_use_favorites}}
+			<th class="favorite">
+				<button type="button" class="column-sort" data-sort="favorite" onclick="cycleLinksSort(event, 'favorite')">
+					Fav
+					<span class="sort-icon ascending">{{> icons/list_sort_ascending}}</span>
+					<span class="sort-icon descending">{{> icons/list_sort_descending}}</span>
+				</button>
+			</th>
+		{{/if}}
+		<th class="actions">Actions</th>
+	</tr>
+</thead>

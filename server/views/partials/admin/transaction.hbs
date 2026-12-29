@@ -1,0 +1,6 @@
+{{#if transaction_id}}
+	<div class="admin-inline">
+		<code class="admin-truncate" title="{{transaction_id}}">{{transaction_id}}</code>
+		{{> admin/copy value=transaction_id label="transaction ID"}}
+	</div>
+{{else}}<span class="admin-muted">Not provided</span>{{/if}}

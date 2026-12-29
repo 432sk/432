@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  {{#if fintag_ican_xcb}}
+    <meta property="ican:xcb" content="{{fintag_ican_xcb}}" />
+  {{/if}}
+  {{#if fintag_defi_fee}}
+    <meta property="defi:fee" content="{{fintag_defi_fee}}" />
+  {{/if}}
+  <meta http-equiv="refresh" content="0; url={{target}}" />
+  <title>Redirecting</title>
+</head>
+<body>
+  <script>
+    window.location.replace({{{json target}}});
+  </script>
+</body>
+</html>

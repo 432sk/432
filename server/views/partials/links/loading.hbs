@@ -1,0 +1,17 @@
+{{#unless links}}
+	{{#ifEquals links.length 0}}
+		<tr class="no-data">
+			<td>
+				{{> icons/layers}}
+				No links to show.
+			</td>
+		</tr>
+	{{else}}
+		<tr class="loading-placeholder">
+			<td>
+				{{> icons/spinner}}
+				Loading links…
+			</td>
+		</tr>
+	{{/ifEquals}}
+{{/unless}}

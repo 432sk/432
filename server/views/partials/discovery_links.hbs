@@ -1,0 +1,23 @@
+<div class="discovery-links">
+	{{#each links}}
+		<article class="discovery-card">
+			<div class="discovery-card-heading">
+				<span class="link-type">{{type}}</span>
+				<a href="{{link}}" target="_blank" rel="ugc nofollow noopener noreferrer">{{withoutProtocol link}}</a>
+				{{#if paid}}<span class="paid-tag">Pay-per-click · {{payment_amount_formatted}}</span>{{/if}}
+			</div>
+			{{#if description}}<p>{{description}}</p>{{/if}}
+			<small>{{visit_count}} {{#ifEquals visit_count 1}}visit{{else}}visits{{/ifEquals}}</small>
+		</article>
+	{{else}}
+		<p class="empty-state">
+			<span class="empty-symbol">{{> icons/link}}</span>
+			No links match these filters yet.
+		</p>
+	{{/each}}
+</div>
+<nav class="discovery-pagination" aria-label="Pagination">
+	{{#if has_previous}}<a class="button secondary" href="?{{previous_query}}">Previous</a>{{/if}}
+	<span>Page {{page}} of {{pages}}</span>
+	{{#if has_next}}<a class="button secondary" href="?{{next_query}}">Next</a>{{/if}}
+</nav>

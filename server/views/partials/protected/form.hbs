@@ -1,0 +1,40 @@
+<form
+  id="protected-link-form"
+  hx-post="/api/links/{{id}}/protected"
+  hx-sync="this:abort"
+  hx-ext="path-params"
+  hx-vals='{"id":"{{id}}"}'
+  hx-swap="outerHTML"
+>
+  {{#if protected_qr}}
+    <input type="hidden" name="intent" value="qr" />
+  {{/if}}
+  {{#each forward_query}}
+    <input type="hidden" name="{{name}}" value="{{value}}" />
+  {{/each}}
+  {{#if message}}
+    <p class="success">{{message}}</p>
+  {{else}}
+    <div class="inputs-wrapper">
+      <label>
+        Password
+        <input
+          type="password"
+          id="protected-link-password"
+          name="password"
+          placeholder="Password..."
+          hx-preserve="true"
+          class="{{#if errors.link}}error{{/if}}"
+          autofocus
+          required
+        />
+        {{#if error}}<p class="error protected-warning">{{error}}</p>{{/if}}
+      </label>
+      <button type="submit" class="primary">
+        <span>{{> icons/spinner}}</span>
+        <span>{{> icons/key}}</span>
+        {{#if unlock_label}}{{unlock_label}}{{else}}Unlock &amp; Go{{/if}}
+      </button>
+    </div>
+  {{/if}}
+</form>

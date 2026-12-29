@@ -1,0 +1,56 @@
+<p id="domain-limit" class="api-key-limit" hx-swap-oob="true">
+  Domains: <strong>{{domain_count}}</strong> / <strong>{{domain_limit}}</strong>
+</p>
+<table id="domains-table" hx-swap-oob="true">
+  <thead>
+    <tr>
+      <th class="domain">Domain</th>
+      <th class="homepage">Homepage</th>
+      <th class="actions"></th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#if domains}}
+      {{#each domains}}
+        <tr>
+          <td class="domain">
+            {{domain}}{{#if custom}}{{/if}}
+          </td>
+          <td class="homepage">
+            {{homepage}}
+          </td>
+          <td class="actions">
+            {{#if cloudflare_oauth_enabled}}
+              <button
+                type="button"
+                class="button action cloudflare"
+                onclick="openCloudflareDnsPopup('{{id}}')"
+                title="Add DNS record with Cloudflare"
+              >
+                <span>{{> icons/plus}}</span>
+                <span class="cloudflare-text">Cloudflare</span>
+              </button>
+            {{/if}}
+            <button
+              type="button"
+              class="action delete" aria-label="Delete {{domain}}"
+              hx-on:click='openDialog("domain-dialog")'
+              hx-get="/confirm-domain-delete"
+              hx-target="#domain-dialog .content-wrapper"
+              hx-indicator="#domain-dialog"
+              hx-vals='{"id":"{{id}}"}'
+            >
+              {{> icons/trash}}
+            </button>
+          </td>
+        </tr>
+      {{/each}}
+    {{else}}
+      <tr>
+        <td class="no-entry">
+          No domains yet.
+        </td>
+      </tr>
+    {{/if}}
+  </tbody>
+</table>

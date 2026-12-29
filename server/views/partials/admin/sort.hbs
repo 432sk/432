@@ -1,0 +1,8 @@
+<button type="button" class="admin-sort" data-sort="{{key}}">
+	{{label}}
+	{{#ifEquals @root.sort key}}
+		{{#ifEquals @root.direction "asc"}}{{> icons/arrow_up}}{{else}}{{> icons/arrow_down}}{{/ifEquals}}
+	{{else}}
+		{{> icons/arrow_up_down}}
+	{{/ifEquals}}
+</button>

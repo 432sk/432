@@ -1,0 +1,311 @@
+<main class="shortener">
+	<div class="shortener-intro">
+		<img class="glass-link" src="/images/glass-link.webp" width="162" height="108" fetchpriority="high" alt="">
+		{{#if link}}
+			<h1>Your link is <span>ready.</span></h1>
+		{{else}}
+			<h1>Shorten <span>any link.</span></h1>
+			<ul class="protocols" aria-label="Supported link types">
+				<li>{{> icons/globe}} Web URLs</li>
+				<li>{{> icons/payto}} PayTo</li>
+				<li>{{> icons/box}} IPFS</li>
+				<li>{{> icons/magnet}} Magnet</li>
+			</ul>
+		{{/if}}
+	</div>
+	{{#if link}}
+		<section id="shorturl" class="shortener-panel" aria-label="Short link">
+			<div class="target-wrapper">
+				<div class="target-field">
+					{{> icons/link}}
+					<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{link}}</a>
+				</div>
+				<button type="button" class="primary copy-result" data-url="{{url}}" hx-on:click="copyResult(this)" aria-live="polite">
+					{{> icons/copy}}{{> icons/check}} <span>Copy link</span>
+				</button>
+			</div>
+			<p class="clipboard-note" role="status"></p>
+			<div class="shortener-options-row">
+				<a href="/">{{> icons/plus}} Shorten another</a>
+				<a href="{{url}}/qr" target="_blank" rel="noopener noreferrer">{{> icons/qrcode}} QR code</a>
+			</div>
+		</section>
+	{{else}}
+		<form id="shortener-form" class="shortener-panel" hx-post="/api/links" hx-trigger="submit queue:none"
+			hx-target="closest main" hx-swap="outerHTML" autocomplete="off">
+			<div class="target-wrapper">
+				<div class="target-field">
+					{{> icons/link}}
+					<input id="target" name="target" type="text" inputmode="url" aria-label="Link to shorten"
+						placeholder="Paste your link here" autocapitalize="off" spellcheck="false"
+						data-lpignore="true" hx-preserve="true" hx-on:input="updateProtocolOptions()" required>
+					<button class="paste" type="button" hx-on:click="pasteTarget(this)" aria-label="Paste from clipboard">
+						{{> icons/clipboard}} <span>Paste</span>
+					</button>
+				</div>
+				<button class="primary submit" type="submit">Shorten {{> icons/arrow_right}}{{> icons/spinner}}</button>
+			</div>
+			<p class="clipboard-note" role="status"></p>
+			<p id="shortener-error" class="error" role="alert">{{error}}</p>
+			<div class="shortener-options-row">
+				<button id="advanced" type="button" aria-controls="advanced-options"
+					aria-expanded="{{#if show_advanced}}true{{else}}false{{/if}}" hx-on:click="toggleAdvanced(this)">
+					{{> icons/sliders_horizontal}} Advanced options {{> icons/chevron_down}}
+				</button>
+				{{#if user}}
+					{{#if can_manage_fresh}}
+						<label class="checkbox">
+							<input name="fresh" type="checkbox" value="true" checked>
+							Add to Fresh links
+						</label>
+					{{else}}
+						<span class="shortener-notice">{{> icons/sparkles}} Shared in Fresh links</span>
+					{{/if}}
+				{{else}}
+					<span class="shortener-notice">{{> icons/clock}} Expires in {{anonymous_link_days}} {{#ifEquals anonymous_link_days 1}}day{{else}}days{{/ifEquals}}</span>
+				{{/if}}
+			</div>
+			<input name="show_advanced" type="hidden" value="true" {{#unless show_advanced}}disabled{{/unless}}>
+			<section id="advanced-options" class="{{#unless show_advanced}}hidden{{/unless}}" aria-labelledby="advanced">
+				<div class="advanced-input-wrapper">
+					<label class="{{#if errors.domain}}error{{/if}}">
+						Domain
+						<select
+							id="domain"
+							name="domain"
+							hx-preserve="true"
+							{{#each domains}}
+								{{#ifEquals protocol "payto"}}
+									data-payto-domain="{{domain}}"
+								{{/ifEquals}}
+								{{#ifEquals protocol "ipfs"}}
+									data-ipfs-domain="{{domain}}"
+								{{/ifEquals}}
+								{{#ifEquals protocol "magnet"}}
+									data-magnet-domain="{{domain}}"
+								{{/ifEquals}}
+							{{/each}}
+							hx-on:change="updateCustomURLDomainLabel(this)"
+						>
+							<option value="{{default_domain}}" data-protocol="default">{{default_domain}}</option>
+							{{#each domains}}
+								{{#unless protocol}}
+									<option value="{{domain}}" data-protocol="custom">{{domain}}{{#if custom}} ★{{/if}}</option>
+								{{/unless}}
+							{{/each}}
+						</select>
+						{{#if errors.domain}}<p class="error">{{errors.domain}}</p>{{/if}}
+					</label>
+					<label id="customurl-label" class="{{#if errors.customurl}}error{{/if}} {{#unless can_use_custom_addresses}}disabled-feature{{/unless}}">
+						<span id="customurl-label-value" hx-preserve="true">{{default_domain}}/</span>
+						{{#if can_use_custom_addresses}}
+							<input
+								type="text"
+								id="customurl"
+								name="customurl"
+								placeholder="Custom address…"
+								hx-preserve="true"
+								autocomplete="off"
+							/>
+						{{else}}
+							<input
+								type="text"
+								id="customurl"
+								placeholder="Requires Pro"
+								disabled
+							/>
+							<a class="pro-feature-badge" href="/pro">
+								<span>{{> icons/star}}</span>
+								Pro
+							</a>
+						{{/if}}
+						{{#if errors.customurl}}<p class="error">{{errors.customurl}}</p>{{/if}}
+					</label>
+					<label class="{{#if errors.password}}error{{/if}} {{#unless can_use_password_protection}}disabled-feature{{/unless}}">
+						Password
+						{{#if can_use_password_protection}}
+							<input
+								type="password"
+								id="password"
+								name="password"
+								placeholder="Password…"
+								hx-preserve="true"
+								autocomplete="off"
+							/>
+						{{else}}
+							<input
+								type="password"
+								id="password"
+								placeholder="Requires Pro"
+								disabled
+							/>
+							<a class="pro-feature-badge" href="/pro">
+								<span>{{> icons/star}}</span>
+								Pro
+							</a>
+						{{/if}}
+						{{#if errors.password}}<p class="error">{{errors.password}}</p>{{/if}}
+					</label>
+				</div>
+				{{#if can_use_gateway}}
+					<label id="gateway-label" class="checkbox protocol-gateway hidden">
+						<input
+							hx-on:change="updateProtocolOptions()"
+							id="use_gateway"
+							name="use_gateway"
+							type="checkbox"
+							value="true"
+							disabled
+						/>
+						<span id="gateway-label-text">Use Gateway</span>
+					</label>
+					<label id="payment-format-label" class="hidden">QR format
+						<select id="payment-format" name="payment_format" disabled><option value="payto">PayTo</option></select>
+					</label>
+				{{/if}}
+				<div class="advanced-input-wrapper">
+					<label class="expire-in {{#if errors.expire_in}}error{{/if}} {{#unless can_set_expiration}}disabled-feature{{/unless}}">
+						Expire in
+						{{#if can_set_expiration}}
+							<input
+								type="text"
+								id="expire_in"
+								name="expire_in"
+								placeholder="e.g. 2 days"
+								hx-preserve="true"
+							/>
+						{{else}}
+							<input
+								type="text"
+								id="expire_in"
+								placeholder="{{#if user}}{{free_link_days}}{{else}}{{anonymous_link_days}}{{/if}} days"
+								disabled
+							/>
+							<a class="pro-feature-badge" href="/pro">
+								<span>{{> icons/infinity}}</span>
+								with Pro
+							</a>
+						{{/if}}
+						{{#if errors.expire_in}}<p class="error">{{errors.expire_in}}</p>{{/if}}
+					</label>
+					{{#if user}}
+						<label class="description {{#if errors.description}}error{{/if}}">
+							<span id="description-label">{{#if paid_link_checked}}Public description{{else}}Description{{/if}}</span>
+							<input
+								type="text"
+								id="description"
+								name="description"
+								placeholder="Description…"
+								hx-preserve="true"
+							/>
+							{{#if errors.description}}<p class="error">{{errors.description}}</p>{{/if}}
+						</label>
+					{{/if}}
+				</div>
+				{{#if can_use_fintag}}
+					<div class="advanced-input-wrapper fintag-input-wrapper">
+						<label class="{{#if errors.fintag_ican_xcb}}error{{/if}}">
+							FinTag
+							<input
+								type="text"
+								id="fintag_ican_xcb"
+								name="fintag_ican_xcb"
+								placeholder="cb…"
+								hx-preserve="true"
+								autocomplete="off"
+							/>
+							{{#if errors.fintag_ican_xcb}}<p class="error">{{errors.fintag_ican_xcb}}</p>{{/if}}
+						</label>
+						<label class="{{#if errors.fintag_defi_fee}}error{{/if}}">
+							FinTag fee
+							<span class="input-with-suffix">
+								<input
+									type="number"
+									id="fintag_defi_fee"
+									name="fintag_defi_fee"
+									placeholder="1.00"
+									min="0"
+									max="100"
+									step="0.01"
+									hx-preserve="true"
+									autocomplete="off"
+								/>
+								<span>%</span>
+							</span>
+							{{#if errors.fintag_defi_fee}}<p class="error">{{errors.fintag_defi_fee}}</p>{{/if}}
+						</label>
+					</div>
+				{{/if}}
+				{{#if user}}
+					<div class="publishing-options">
+						<div class="publishing-checkbox-row">
+							{{#if can_use_paid_links}}
+								<label class="checkbox">
+									<input name="paid" type="checkbox" value="true" {{#if paid_link_checked}}checked{{/if}} onchange="togglePaidLinkOptions(this)">
+									Paid link
+								</label>
+							{{/if}}
+							{{#if can_use_player}}
+								<label id="player-label" class="checkbox protocol-player hidden">
+									<input id="include_player" name="include_player" data-player-allowed="true" type="checkbox" value="true" disabled>
+									<span>Include player</span>
+								</label>
+							{{/if}}
+						</div>
+						{{#if can_use_paid_links}}
+							<div id="paid-link-options" class="paid-link-options {{#unless paid_link_checked}}hidden{{/unless}}">
+								<div class="advanced-input-wrapper paid-link-fields">
+									<label class="{{#if errors.payment_core_id}}error{{/if}}">Core ID
+										<input id="payment_core_id" name="payment_core_id" type="text" value="{{payment_core_id}}" placeholder="cb…" autocomplete="off" hx-preserve="true">
+										<small>This Core ID and your description will be public on the payment page.</small>
+										{{#if errors.payment_core_id}}<p class="error">{{errors.payment_core_id}}</p>{{/if}}
+									</label>
+									<label class="{{#if errors.payment_amount}}error{{/if}}">Price
+										<span class="input-with-suffix"><input id="payment_amount" name="payment_amount" type="number" min="0.01" max="{{paid_link_max_amount}}" step="0.01" value="{{payment_amount}}" placeholder="1.00" hx-preserve="true"><span>USDX</span></span>
+										<small>Maximum price is {{paid_link_max_amount}} USDX.</small>
+										{{#if errors.payment_amount}}<p class="error">{{errors.payment_amount}}</p>{{/if}}
+									</label>
+								</div>
+								{{#if payment_collector_configured}}
+									<p class="field-note">A {{payment_portal_fee_percent}}% portal fee applies to paid-link payments.</p>
+								{{/if}}
+							</div>
+						{{/if}}
+						{{#if can_use_directory}}
+							<div class="directory-listing-row">
+								<label>
+									Directory listing
+									<select id="directory-category" name="directory_category_id" onchange="updateDirectorySubcategories(this, 'create')">
+										<option value="">Not listed</option>
+										{{#each directory_categories_main}}<option value="{{id}}">{{name}}</option>{{/each}}
+										{{#if directory_category_other}}<option value="{{directory_category_other.id}}">{{directory_category_other.name}}</option>{{/if}}
+									</select>
+								</label>
+								<div id="directory-subcategories-create" class="directory-subcategories hidden">
+									<input type="hidden" name="directory_subcategory_ids" value="">
+									<details class="discovery-subcategory-picker directory-topic-picker">
+										<summary><span class="topic-picker-label">Genres and topics</span><span class="picker-chevron" aria-hidden="true"></span></summary>
+										<div class="discovery-subcategory-menu">
+											<input type="search" placeholder="Search genres or topics…" aria-label="Search genres or topics" oninput="filterDiscoverySubcategories(this)">
+											<div class="discovery-subcategory-list">
+												{{#each directory_subcategories}}
+													<label class="checkbox hidden" data-category-id="{{category_id}}" data-search-value="{{name}}">
+														<input type="checkbox" name="directory_subcategory_ids" value="{{id}}" disabled onchange="updateTopicPickerSummary(this.closest('details'))"> {{name}}
+													</label>
+												{{/each}}
+											</div>
+										</div>
+									</details>
+								</div>
+							</div>
+						{{/if}}
+					</div>
+				{{/if}}
+			</section>
+		</form>
+		<p class="shortener-terms">
+			By shortening a link, you agree to our <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>.
+			See <a href="/privacy#links" target="_blank" rel="noopener noreferrer">what becomes public</a>.
+		</p>
+	{{/if}}
+</main>

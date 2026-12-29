@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	{{#if seo}}
+		<title>{{seo.title}}</title>
+		<meta name="description" content="{{seo.description}}">
+		<meta name="robots" content="index, follow, max-image-preview:large">
+		<link rel="canonical" href="{{seo.url}}">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="{{site_name}}">
+		<meta property="og:url" content="{{seo.url}}">
+		<meta property="og:title" content="{{seo.title}}">
+		<meta property="og:description" content="{{seo.description}}">
+		<meta property="og:image" content="{{seo.image}}">
+		<meta property="og:image:type" content="image/png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="{{site_name}} – Shorten any link. Two interlocking blue and violet glass links.">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="{{seo.title}}">
+		<meta name="twitter:description" content="{{seo.description}}">
+		<meta name="twitter:image" content="{{seo.image}}">
+		<meta name="twitter:image:alt" content="{{site_name}} – Shorten any link. Two interlocking blue and violet glass links.">
+		{{#if seo.schema}}
+			<script type="application/ld+json">{{{seo.schema}}}</script>
+		{{/if}}
+	{{else}}
+		<title>{{site_name}}{{#if title}} • {{title}}{{/if}}</title>
+		<meta name="robots" content="noindex, nofollow">
+	{{/if}}
+
+	<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="196x196" href="/images/favicon-196x196.png">
+	<link rel="icon" type="image/svg+xml" sizes="any" href="/images/favicon.svg">
+	<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+	<link rel="mask-icon" href="/images/mask-icon.svg" color="#375df7">
+	<link rel="manifest" href="/manifest.webmanifest">
+	<meta name="theme-color" content="#edf5ff">
+	<meta name="htmx-config" content='{"withCredentials":true}'>
+	<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+	{{#if fintag_ican_xcb}}
+		<meta property="ican:xcb" content="{{fintag_ican_xcb}}">
+	{{/if}}
+	{{#if fintag_defi_fee}}
+		<meta property="defi:fee" content="{{fintag_defi_fee}}">
+	{{/if}}
+	{{#if redirect_target}}
+		<meta http-equiv="refresh" content="0; url={{redirect_target}}">
+	{{/if}}
+	<link rel="stylesheet" href="/css/styles.css?v=glass-3">
+	{{#each custom_styles}}
+		<link rel="stylesheet" href="/css/{{this}}">
+	{{/each}}
+	{{{block "stylesheets"}}}
+</head>
+<body>
+	<div class="main-wrapper">
+		{{{body}}}
+	</div>
+	{{{block "scripts"}}}
+	<script src="/libs/htmx.min.js"></script>
+	<script src="/libs/qrcode.min.js"></script>
+	<script src="/scripts/main.js?v=glass-1"></script>
+</body>
+</html>

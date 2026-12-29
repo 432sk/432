@@ -1,0 +1,80 @@
+{
+  "name": "432",
+  "version": "1.0.0",
+  "description": "Modern URL shortener.",
+  "main": "./server/server.js",
+  "scripts": {
+    "dev": "node --watch-path=./server --watch-path=./custom server/server.js",
+    "start": "node server/server.js --production",
+    "migrate": "knex migrate:latest",
+    "migrate:make": "knex migrate:make",
+    "test": "node --test",
+    "test:admin:browser": "node --test test-support/admin-browser.mjs",
+    "test:corepass:browser": "node --test test-support/corepass-browser.mjs",
+    "docs:build": "cd docs/api && node generate && cd ../.."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bchainhub/432.git"
+  },
+  "keywords": [
+    "url-shortener"
+  ],
+  "license": "CORE",
+  "bugs": {
+    "url": "https://github.com/bchainhub/432/issues"
+  },
+  "homepage": "https://github.com/bchainhub/432#readme",
+  "dependencies": {
+    "@better-auth/passkey": "^1.7.32",
+    "@blockchainhub/blo": "^1.2.7",
+    "@blockchainhub/ican": "^0.4.3",
+    "@simplewebauthn/browser": "^14.2.0",
+    "bcryptjs": "3.0.3",
+    "better-auth": "^1.7.32",
+    "better-auth-corepass-passkey": "^0.1.35",
+    "better-sqlite3": "13.2.0",
+    "bull": "4.16.5",
+    "chart.js": "4.6.4",
+    "cookie-parser": "1.4.7",
+    "cors": "2.8.6",
+    "date-fns": "4.4.0",
+    "dotenv": "18.0.10",
+    "envalid": "9.0.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "8.7.6",
+    "express-validator": "7.3.2",
+    "geoip-lite": "2.0.3",
+    "hbs": "4.4.0",
+    "helmet": "9.0.0",
+    "htmx.org": "2.0.11",
+    "ioredis": "6.2.0",
+    "isbot": "5.2.10",
+    "jose": "^6.3.1",
+    "knex": "3.3.0",
+    "lucide-static": "^1.96.0",
+    "ms": "2.1.3",
+    "mysql2": "3.27.0",
+    "nodemailer": "11.4.1",
+    "payto-rl": "^1.1.9",
+    "pg": "8.23.1",
+    "pg-query-stream": "4.17.1",
+    "qrcodejs": "1.0.0",
+    "rate-limit-redis": "6.0.2",
+    "ua-parser-js": "^2.0.11",
+    "webtorrent": "3.0.21"
+  },
+  "devDependencies": {
+    "@levischuck/tiny-cbor": "^0.4.2",
+    "@types/cookie-parser": "1.4.10",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/hbs": "4.0.5",
+    "@types/ms": "2.1.0",
+    "@types/node": "26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.23.1",
+    "playwright": "1.66.1",
+    "redoc": "3.4.2"
+  }
+}

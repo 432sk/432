@@ -1,0 +1,28 @@
+<tr id="tr-{{id}}">
+	<td class="admin-primary">
+		<div class="admin-identity">
+			<span class="admin-symbol" data-type="Domain">{{> icons/globe}}</span>
+			<div>
+				<div class="admin-inline">
+					<a class="admin-truncate" href="/admin?view=links&amp;domain={{address}}" title="{{address}}">{{address}}</a>
+					{{> admin/copy value=address label="domain"}}
+				</div>
+				<small>#{{id}}</small>
+			</div>
+		</div>
+	</td>
+	<td data-label="Owner">
+		{{#if user_id}}{{> admin/account}}{{else}}<a href="/admin?view=domains&amp;owner=false">System</a>{{/if}}
+	</td>
+	<td data-label="Homepage">
+		{{#if homepage}}
+			<a class="admin-truncate" href="{{homepage}}" target="_blank" rel="noopener noreferrer" title="{{homepage}}">{{withoutProtocol homepage}}</a>
+		{{else}}<span class="admin-muted">None</span>{{/if}}
+	</td>
+	<td class="admin-state" data-label="Status">
+		{{#if banned}}<span class="admin-tag negative">Banned</span>{{else}}<span class="admin-tag positive">Active</span>{{/if}}
+	</td>
+	<td data-label="Added" title="{{created_at}}">{{relative_created_at}}</td>
+	<td data-label="Links" class="numeric"><a href="/admin?view=links&amp;domain={{address}}" title="View domain links">{{links_count}}</a></td>
+	{{> admin/domains/actions}}
+</tr>

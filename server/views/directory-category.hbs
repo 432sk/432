@@ -1,0 +1,11 @@
+{{> header}}
+<main class="discovery">
+	<header class="discovery-hero">
+		<a href="/directory">← All categories</a>
+		<h1><span class="category-title-icon">{{{category.icon}}}</span>{{category.name}}</h1>
+		<p>Browse links in this category by popularity or latest addition.</p>
+	</header>
+	{{> discovery_filter}}
+	{{> discovery_links}}
+</main>
+{{> footer}}

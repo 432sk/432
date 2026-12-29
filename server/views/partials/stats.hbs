@@ -1,0 +1,159 @@
+{{#if error}}
+  <div class="stats-error">
+    <p>{{> icons/x}} {{error}}</p>
+    <div class="stats-back-to-home">
+      <a class="back-to-home" href="/">
+        ← Back to homepage
+      </a>
+    </div>
+  </div>
+{{else}}
+  <div class="stats-info">
+    <h2>
+      Statistics for
+      <a href="{{link.link.url}}" title="Short link">
+        {{link.link.link}}
+      </a>
+    </h2>
+    <p>{{link.target}}</p>
+  </div>
+  <main id="stats">
+    <div class="stats-head">
+      <p>
+        Total views: <span class="total-number">{{link.visit_count}}</span>
+      </p>
+      <p class="stats-source-summary">
+        Regular links: <strong>{{stats.allTime.normalTotal}}</strong>
+        <span>QR pages: <strong>{{stats.allTime.qrTotal}}</strong></span>
+        {{#if link.paid}}
+          <span>Paid: <strong>{{stats.allTime.paymentTotal}}×</strong></span>
+          <span>Earned: <strong>{{stats.allTime.earningsFormatted}}</strong></span>
+        {{/if}}
+      </p>
+      <nav class="stats-nav">
+        <button type="button" class="nav" data-period="year" onclick="changeStatsPeriod(event)">Year</button>
+        <button type="button" class="nav" data-period="month" onclick="changeStatsPeriod(event)">Month</button>
+        <button type="button" class="nav" data-period="week" onclick="changeStatsPeriod(event)">Week</button>
+        <button type="button" class="nav" data-period="day" onclick="changeStatsPeriod(event)" disabled="true">Day</button>
+      </nav>
+    </div>
+
+    <div class="stats-period">
+      <h2 data-period="day"><span class="total-in-period">{{stats.lastDay.total}}</span> tracked visits in the last day — regular: {{stats.lastDay.normalTotal}}; QR: {{stats.lastDay.qrTotal}}.</h2>
+      <h2 class="hidden" data-period="week"><span class="total-in-period">{{stats.lastWeek.total}}</span> tracked visits in the last week — regular: {{stats.lastWeek.normalTotal}}; QR: {{stats.lastWeek.qrTotal}}.</h2>
+      <h2 class="hidden" data-period="month"><span class="total-in-period">{{stats.lastMonth.total}}</span> tracked visits in the last month — regular: {{stats.lastMonth.normalTotal}}; QR: {{stats.lastMonth.qrTotal}}.</h2>
+      <h2 class="hidden" data-period="year"><span class="total-in-period">{{stats.lastYear.total}}</span> tracked visits in the last year — regular: {{stats.lastYear.normalTotal}}; QR: {{stats.lastYear.qrTotal}}.</h2>
+      {{#if link.paid}}
+        <p class="payment-period-summary" data-period="day">Paid {{stats.lastDay.paymentTotal}}× · Earned {{stats.lastDay.earningsFormatted}}</p>
+        <p class="payment-period-summary hidden" data-period="week">Paid {{stats.lastWeek.paymentTotal}}× · Earned {{stats.lastWeek.earningsFormatted}}</p>
+        <p class="payment-period-summary hidden" data-period="month">Paid {{stats.lastMonth.paymentTotal}}× · Earned {{stats.lastMonth.earningsFormatted}}</p>
+        <p class="payment-period-summary hidden" data-period="year">Paid {{stats.lastYear.paymentTotal}}× · Earned {{stats.lastYear.earningsFormatted}}</p>
+      {{/if}}
+      <p class="last-update">Last updated at <span class="last-update-value" data-date="{{stats.updatedAt}}"></span>.</p>
+      <canvas class="visits" height="350" data-period="day" data-data="{{json stats.lastDay.views}}" data-normal="{{json stats.lastDay.normalViews}}" data-qr="{{json stats.lastDay.qrViews}}"></canvas>
+      <canvas class="visits hidden" height="350" data-period="week" data-data="{{json stats.lastWeek.views}}" data-normal="{{json stats.lastWeek.normalViews}}" data-qr="{{json stats.lastWeek.qrViews}}"></canvas>
+      <canvas class="visits hidden" height="350" data-period="month" data-data="{{json stats.lastMonth.views}}" data-normal="{{json stats.lastMonth.normalViews}}" data-qr="{{json stats.lastMonth.qrViews}}"></canvas>
+      <canvas class="visits hidden" height="350" data-period="year" data-data="{{json stats.lastYear.views}}" data-normal="{{json stats.lastYear.normalViews}}" data-qr="{{json stats.lastYear.qrViews}}"></canvas>
+      <hr />
+      <div class="stats-columns-wrapper">
+        <div>
+          <h2>Referrers</h2>
+          <canvas class="referrers" height="325" data-period="day" data-data="{{json stats.lastDay.stats.referrer}}"></canvas>
+          <canvas class="referrers hidden" height="325" data-period="week" data-data="{{json stats.lastWeek.stats.referrer}}"></canvas>
+          <canvas class="referrers hidden" height="325" data-period="month" data-data="{{json stats.lastMonth.stats.referrer}}"></canvas>
+          <canvas class="referrers hidden" height="325" data-period="year" data-data="{{json stats.lastYear.stats.referrer}}"></canvas>
+        </div>
+        <div>
+          <h2>Browsers</h2>
+          <canvas class="browsers" height="350" data-period="day" data-data="{{json stats.lastDay.stats.browser}}"></canvas>
+          <canvas class="browsers hidden" height="350" data-period="week" data-data="{{json stats.lastWeek.stats.browser}}"></canvas>
+          <canvas class="browsers hidden" height="350" data-period="month" data-data="{{json stats.lastMonth.stats.browser}}"></canvas>
+          <canvas class="browsers hidden" height="350" data-period="year" data-data="{{json stats.lastYear.stats.browser}}"></canvas>
+        </div>
+      </div>
+      <hr />
+      <div class="stats-columns-wrapper">
+        <div>
+          <h2>Countries</h2>
+          <div id="map-tooltip"></div>
+          <svg
+            class="map"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="world map"
+            viewBox="{{map.viewBox}}"
+            data-day="{{json stats.lastDay.stats.country}}"
+            data-week="{{json stats.lastWeek.stats.country}}"
+            data-month="{{json stats.lastMonth.stats.country}}"
+            data-year="{{json stats.lastYear.stats.country}}"
+            onmouseout="mapTooltipHoverOut()"
+            onmousemove="mapTooltipHoverOver(event)"
+            onpointerdown="mapTooltipHoverOver(event)"
+            onpointerup="mapTooltipHoverOut()"
+          >
+            {{#each map.layers}}
+              <path data-id="{{id}}" aria-label="{{name}}" d="{{d}}"></path>
+            {{/each}}
+          </svg>
+        </div>
+        <div>
+          <h2>Operating systems</h2>
+          <canvas class="os" height="350" data-period="day" data-data="{{json stats.lastDay.stats.os}}"></canvas>
+          <canvas class="os hidden" height="350" data-period="week" data-data="{{json stats.lastWeek.stats.os}}"></canvas>
+          <canvas class="os hidden" height="350" data-period="month" data-data="{{json stats.lastMonth.stats.os}}"></canvas>
+          <canvas class="os hidden" height="350" data-period="year" data-data="{{json stats.lastYear.stats.os}}"></canvas>
+        </div>
+      </div>
+      <hr />
+      {{#if link.paid}}
+        <section class="stats-payments-section">
+          <h2>Payments (USDX)</h2>
+          <canvas class="payments" height="325" data-period="day" data-data="{{json stats.lastDay.earnings}}"></canvas>
+          <canvas class="payments hidden" height="325" data-period="week" data-data="{{json stats.lastWeek.earnings}}"></canvas>
+          <canvas class="payments hidden" height="325" data-period="month" data-data="{{json stats.lastMonth.earnings}}"></canvas>
+          <canvas class="payments hidden" height="325" data-period="year" data-data="{{json stats.lastYear.earnings}}"></canvas>
+        </section>
+        <hr />
+      {{/if}}
+      <section class="stats-utm-section">
+        <h2>UTM parameters</h2>
+        <div class="stats-utm-wrapper">
+          <div>
+            <h3>Campaigns</h3>
+            <canvas class="referrers utm-chart" height="325" data-period="day" data-data="{{json stats.lastDay.stats.utmCampaign}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="week" data-data="{{json stats.lastWeek.stats.utmCampaign}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="month" data-data="{{json stats.lastMonth.stats.utmCampaign}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="year" data-data="{{json stats.lastYear.stats.utmCampaign}}"></canvas>
+          </div>
+          <div>
+            <h3>Sources</h3>
+            <canvas class="referrers utm-chart" height="325" data-period="day" data-data="{{json stats.lastDay.stats.utmSource}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="week" data-data="{{json stats.lastWeek.stats.utmSource}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="month" data-data="{{json stats.lastMonth.stats.utmSource}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="year" data-data="{{json stats.lastYear.stats.utmSource}}"></canvas>
+          </div>
+          <div>
+            <h3>Mediums</h3>
+            <canvas class="referrers utm-chart" height="325" data-period="day" data-data="{{json stats.lastDay.stats.utmMedium}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="week" data-data="{{json stats.lastWeek.stats.utmMedium}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="month" data-data="{{json stats.lastMonth.stats.utmMedium}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="year" data-data="{{json stats.lastYear.stats.utmMedium}}"></canvas>
+          </div>
+          <div>
+            <h3>Content</h3>
+            <canvas class="referrers utm-chart" height="325" data-period="day" data-data="{{json stats.lastDay.stats.utmContent}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="week" data-data="{{json stats.lastWeek.stats.utmContent}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="month" data-data="{{json stats.lastMonth.stats.utmContent}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="year" data-data="{{json stats.lastYear.stats.utmContent}}"></canvas>
+          </div>
+          <div>
+            <h3>Terms</h3>
+            <canvas class="referrers utm-chart" height="325" data-period="day" data-data="{{json stats.lastDay.stats.utmTerm}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="week" data-data="{{json stats.lastWeek.stats.utmTerm}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="month" data-data="{{json stats.lastMonth.stats.utmTerm}}"></canvas>
+            <canvas class="referrers utm-chart hidden" height="325" data-period="year" data-data="{{json stats.lastYear.stats.utmTerm}}"></canvas>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+{{/if}}

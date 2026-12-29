@@ -1,0 +1,20 @@
+<section class="section-container magnet-player-page">
+	<div id="magnet-player" class="magnet-player" data-magnet="{{target}}">
+		<div class="magnet-player-stage">
+			<div id="magnet-media">
+				<video controls playsinline preload="none" aria-label="Magnet media player"></video>
+			</div>
+			<button id="magnet-play" class="magnet-play" type="button" aria-label="Play torrent media">
+				<span class="magnet-play-symbol" aria-hidden="true">▶</span>
+				<span class="magnet-play-label">Play</span>
+			</button>
+		</div>
+		<p id="magnet-status" class="magnet-status" role="status">Player stopped</p>
+		<small class="magnet-hosting-note">This media is distributed through a magnet link.</small>
+		<a class="magnet-link" href="{{target}}" rel="nofollow">
+			<span class="inline-icon">{{> icons/magnet}}</span>
+			Magnet link
+		</a>
+	</div>
+</section>
+<script type="module" src="/scripts/magnet-player.js?v=5"></script>

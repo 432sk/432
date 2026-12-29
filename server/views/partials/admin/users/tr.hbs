@@ -1,0 +1,33 @@
+<tr id="tr-{{id}}">
+	<td class="admin-primary">
+		<div class="admin-identity">
+			<span class="admin-symbol" data-type="User">{{> icons/user_round}}</span>
+			<div>
+				<div class="admin-inline">
+					<strong class="admin-truncate" title="{{email}}">{{email}}</strong>
+					{{> admin/copy value=email label="account email"}}
+				</div>
+				<small class="admin-truncate">#{{id}}{{#ifEquals id @root.currentUserId}} · You{{/ifEquals}} · {{#if domains}}<a href="/admin?view=domains&amp;user={{id}}" title="{{domains}}">{{domains}}</a>{{else}}No domains{{/if}}</small>
+			</div>
+		</div>
+	</td>
+	<td class="admin-state" data-label="Status">
+		{{#if banned}}
+			<span class="admin-tag negative">Banned</span>
+			<small>{{#if verified}}Verified{{else}}Unverified{{/if}}</small>
+		{{else if verified}}<span class="admin-tag positive">Verified</span>
+		{{else}}<span class="admin-tag">Unverified</span>{{/if}}
+	</td>
+	<td data-label="Role">{{#if is_admin}}<span class="admin-role">{{> icons/shield}} Admin</span>{{else}}User{{/if}}</td>
+	<td data-label="Plan">
+		{{#if is_pro}}
+			<span class="admin-pro">{{> icons/crown}} Pro</span>
+			{{#if pro_expires_at_label}}<small>Until {{pro_expires_at_label}}</small>{{/if}}
+		{{else}}Free{{/if}}
+	</td>
+	<td data-label="Joined" title="{{created_at}}">{{relative_created_at}}</td>
+	<td data-label="Links" class="numeric">
+		{{#ifEquals links_count "0"}}0{{else}}<a href="/admin?view=links&amp;user={{id}}" title="View links by this user">{{links_count}}</a>{{/ifEquals}}
+	</td>
+	{{> admin/users/actions}}
+</tr>

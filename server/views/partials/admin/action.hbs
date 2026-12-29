@@ -1,0 +1,4 @@
+<button type="button" class="{{className}}" data-dialog hx-get="{{url}}{{suffix}}" hx-sync="#admin-table-dialog:replace"
+	hx-target="#admin-table-dialog .content-wrapper" hx-indicator="#admin-table-dialog" aria-label="{{label}}" title="{{label}}">
+	{{> (lookup . "icon")}}{{#if shortLabel}}<span>{{shortLabel}}</span>{{else}}{{label}}{{/if}}
+</button>

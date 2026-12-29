@@ -1,0 +1,184 @@
+{{#extend "stylesheets"}}
+	<link rel="stylesheet" href="/css/faq.css">
+{{/extend}}
+{{> header}}
+<main id="faq">
+	<h1>Frequently asked <span>questions</span></h1>
+	<div class="faq-search" role="search" hidden>
+		{{> icons/search}}
+		<input type="search" aria-label="Search questions and answers" placeholder="Search the FAQ" autocomplete="off">
+	</div>
+	<div class="faq-layout">
+		<nav aria-label="FAQ topics">
+			<a href="#payments">{{> icons/credit_card}} Payments &amp; renewal</a>
+			<a href="#grace">{{> icons/clock}} Grace &amp; downgrade</a>
+			<a href="#features">{{> icons/link}} Links &amp; domains</a>
+			<a href="#sharing">{{> icons/chart}} Sharing &amp; statistics</a>
+			<a href="#gateways">{{> icons/circle_play}} Gateways &amp; media</a>
+			<a href="#paid-links">{{> icons/circle_dollar_sign}} Paid links &amp; FinTag</a>
+			<a href="#accounts">{{> icons/key}} Accounts &amp; API</a>
+			<a href="/pro">{{> icons/crown}} Compare plans</a>
+		</nav>
+		<div class="faq-content">
+			<div class="faq-results" hidden>
+				<span role="status"></span>
+				<button type="button" class="link">Clear search</button>
+			</div>
+
+			<section id="payments">
+				<h2>Payments &amp; renewal</h2>
+				{{#> faq_item question="How much does Pro cost?" expanded=true}}
+					<p><strong>Monthly costs {{pro_price}} {{pro_currency}} for 30 days.</strong> Choose <a href="/pro">Yearly</a> to get {{pro_plans.annual.days}} days for {{pro_plans.annual.price}} {{pro_currency}}. You pay for ten 30-day periods and get two more free.</p>
+					<dl class="faq-prices">
+						{{#each price_examples}}
+							<div><dt>{{period}}</dt><dd>{{amount}}</dd></div>
+						{{/each}}
+					</dl>
+					<p>The {{pro_plans.annual.bonusDays}} free days apply when you select <strong>Yearly</strong> to activate or extend Pro. Custom payments buy time at the monthly rate. Each purchase is a one-time payment with no automatic renewal.</p>
+				{{/faq_item}}
+				{{#> faq_item question="How do I activate or extend Pro with CorePort?"}}
+					<ol>
+						<li>Sign in to the account you want to upgrade and open <a href="/pro">Pro</a>.</li>
+						<li>Choose <strong>Monthly</strong> or <strong>Yearly</strong>, then select <strong>Activate Pro</strong> or <strong>Extend Pro</strong>. For a different amount, open <strong>Pay a custom amount</strong> and enter the amount in USDX.</li>
+						<li>Review the amount and any fees in CorePort, then approve the payment.</li>
+						<li>Return to the Pro page. Once {{site_name}} verifies CorePort’s confirmation, check your new expiry date.</li>
+					</ol>
+					<p>Early renewals add time to your current expiry date, so you keep all unused days. Only administrators can grant Pro manually.</p>
+				{{/faq_item}}
+				{{#> faq_item question="I paid, but my payment is still pending. What should I do?"}}
+					<p>Return to the original browser and leave the payment page open while it checks for confirmation. Select <strong>Check payment</strong> to try again. <strong>If you already paid, don’t pay again.</strong> Only start over if you left checkout without paying.</p>
+					<p>If the payment is confirmed but Pro is still paused, check the <a href="#grace">late renewal rules</a>.{{#if contact_email}} If you still need help, use <strong>Contact</strong> at the bottom of the page and include your transaction ID.{{/if}}</p>
+				{{/faq_item}}
+				{{#> faq_item question="How do I check my expiry date or stop renewing?"}}
+					<p>Your active plan’s expiry date appears in <a href="/settings">Settings</a> and on the <a href="/pro">Pro page</a>. To stop renewing, simply let the paid time run out.</p>
+					{{#if notice_days}}
+						<p>Accounts with a contact email can receive a reminder up to {{notice_days}} days before expiry and another when grace starts. Set your own reminder if you sign in with CorePass and have no contact email.</p>
+					{{else}}
+						<p>Email reminders are off. Set a calendar reminder if you want to keep Pro active.</p>
+					{{/if}}
+				{{/faq_item}}
+			</section>
+
+			<section id="grace">
+				<h2>Grace &amp; downgrade</h2>
+				{{#> faq_item question="Will my account be blocked when Pro expires?" expanded=true}}
+					<p><strong>You can still sign in, manage links and renew.</strong> There is no separate lockout period.</p>
+					<ul>
+						<li><strong>At expiry</strong>, Pro tools pause and Free creation limits apply. Gateways, the player, statistics, favourites, FinTag and payment collection stop. <a href="#paid-links">Paid links may open for free.</a></li>
+						<li><strong>During the {{pro_grace_period_days}}-day grace period</strong>, existing password protection and API keys keep working. You can’t add new keys. Reactivating Pro restores your saved settings.</li>
+						<li><strong>After grace</strong>, the next hourly cleanup moves you to Free, deletes password-protected links and keeps only your oldest API key.</li>
+					</ul>
+				{{/faq_item}}
+				{{#> faq_item question="What gets deleted when I move to Free?"}}
+					<ul>
+						<li>All <strong>password-protected links</strong> are permanently deleted.</li>
+						<li>Only your <strong>oldest API key</strong> is kept. Update any integrations using other keys before grace ends.</li>
+						<li>Links that had no expiry get a deletion date <strong>{{free_link_days}} days after Pro expired</strong>. The grace period counts towards those {{free_link_days}} days.</li>
+						<li>Other links keep their existing expiry dates, even if a date falls during grace.</li>
+					</ul>
+					<p>You keep your account and connected domains. Your remaining links keep their short addresses. Renewing later cannot restore deleted links or keys.</p>
+				{{/faq_item}}
+				{{#> faq_item question="How much time do I get if I renew late?"}}
+					<p>During grace, payments extend the date your Pro plan expired. The payment must cover the time already elapsed and leave some time remaining to reactivate Pro.</p>
+					{{#if late_payment_example}}
+						<p>For example, if Pro expired three days ago, choosing Monthly gives you 27 days left. Choosing Yearly gives you 357 days left.</p>
+					{{/if}}
+					<p>A partial payment moves the grace deadline by the time you bought. It never restarts the full grace period. After grace ends, a new purchase starts from payment confirmation.</p>
+				{{/faq_item}}
+			</section>
+
+			<section id="features">
+				<h2>Links &amp; domains</h2>
+				{{#> faq_item question="How do I create a short link or QR code?"}}
+					<p>Paste a web URL, PayTo, IPFS or magnet link into <a href="/">Shorten</a>. Open <strong>Advanced options</strong> to customise it, then choose <strong>Shorten</strong>. Copy the result or choose <strong>QR code</strong> to download an image.</p>
+					<p>Both Free and Pro include QR codes and all four link types. Sign in before creating a link to manage it later in <a href="/links">My links</a>.</p>
+				{{/faq_item}}
+				{{#> faq_item question="How long do lifetime links last? Can I set an expiration date?" expanded=true}}
+					<p>{{#if allow_anonymous}}Links made without signing in last {{anonymous_link_days}} days. {{/if}}Free links last {{free_link_days}} days. With Pro, leave <strong>Expire in</strong> empty for a lifetime link with no default expiry while your plan stays active. <a href="#grace">Downgrade rules</a> apply if your plan lapses.</p>
+					<p>To set a duration, enter a value such as <code>2 days</code> in <strong>Expire in</strong>. A direct link can still redirect after that date while Pro is active. If access must end at a precise time, delete the link and restrict access at the destination.</p>
+				{{/faq_item}}
+				{{#> faq_item question="How do I choose a custom short address?"}}
+					<p>In <strong>Advanced options</strong>, enter a name such as <code>summer</code> in the field after the domain to make <code>{{default_domain}}/summer</code>. Choose a name available on that domain. Leave it blank for an automatically generated address.</p>
+				{{/faq_item}}
+				{{#> faq_item question="How do custom domains and protocol domains work?"}}
+					<p>Pro lets you connect up to {{domain_limit}} of your own domains. Follow the DNS instructions under <a href="/settings">Settings</a> → <strong>Custom domains</strong>, choose <strong>Add domain</strong>, then select the domain when shortening a link.</p>
+					<p>Protocol domains are shared domains for specific link types. {{#if protocol_domains_available}}Paste a PayTo, IPFS or magnet link to see matching options in the domain menu. Available domains include {{protocol_domains_label}}.{{else}}This site currently offers no protocol domains. You can still use {{default_domain}}.{{/if}}</p>
+				{{/faq_item}}
+				{{#> faq_item question="How do I password-protect a link?"}}
+					<p>Enter a <strong>Password</strong> in Advanced options and share it separately. Visitors must enter it to open the short link. Anyone who already knows the destination can visit it directly.</p>
+					<p>Protected links stay out of public listings and can’t also be paid links. They are deleted when the <a href="#grace">grace period</a> ends.</p>
+				{{/faq_item}}
+			</section>
+
+			<section id="sharing">
+				<h2>Sharing &amp; statistics</h2>
+				{{#> faq_item question="Are my links public? How do I turn off Fresh links?"}}
+					<p>Free accounts share new links in <a href="/latest">Fresh links</a> by default. Your description may be public. With Pro, clear <strong>Add to Fresh links</strong> before shortening. Keep <strong>Directory listing</strong> set to <strong>Not listed</strong> to stay out of both lists. Anyone with the URL can still open an unprotected link.</p>
+				{{/faq_item}}
+				{{#> faq_item question="How do I publish in the Directory?"}}
+					<p>In Advanced options, choose a <strong>Directory listing</strong> category and select relevant genres or topics. Visitors can find your link and description in the <a href="/directory">Directory</a>. Edit the link and choose <strong>Not listed</strong> to remove it from the Directory.</p>
+				{{/faq_item}}
+				{{#> faq_item question="How do I save favourites and view access statistics?"}}
+					<p>In <a href="/links">My links</a>, select the heart beside a link, then use <strong>Favourites only</strong> to find it again.</p>
+					<p>Choose the chart icon to compare regular and QR visits, traffic sources, countries, browsers and operating systems. Paid links also show payment counts and earnings.</p>
+				{{/faq_item}}
+				{{#> faq_item question="Can I forward query parameters and track campaigns?"}}
+					<p>Add a campaign tag such as <code>?utm_source=newsletter</code> to a short web link. The destination keeps its existing parameter values and receives new ones. Pro statistics show UTM campaign data. PayTo and magnet links skip query forwarding.</p>
+				{{/faq_item}}
+			</section>
+
+			<section id="gateways">
+				<h2>Gateways &amp; media</h2>
+				{{#> faq_item question="What does the IPFS gateway do?"}}
+					<p>Paste an <code>ipfs://</code> link and select <strong>Use IPFS Gateway</strong> in Advanced options. Visitors can open the content through a regular HTTPS address. The content still needs to be available on IPFS.</p>
+				{{/faq_item}}
+				{{#> faq_item question="When should I use the PayTo gateway?"}}
+					<p>Paste a <code>payto://</code> payment request and select <strong>Use PayTo Gateway</strong> to open a payment page in the browser. Choose a compatible <strong>QR format</strong> when available. To charge visitors for opening a destination, use a <a href="#paid-links">paid link</a>.</p>
+				{{/faq_item}}
+				{{#> faq_item question="How do I play audio or video from a magnet link?"}}
+					<p>Paste a <code>magnet:</code> link, open Advanced options and select <strong>Include player</strong>. Visitors choose <strong>Play</strong> to start streaming. Playback needs compatible peers and a file format the browser can play.</p>
+					<p>The player uses peer-to-peer sharing, which can expose your IP address to peers and upload parts of the file. Only share content you have permission to distribute.</p>
+				{{/faq_item}}
+			</section>
+
+			<section id="paid-links">
+				<h2>Paid links &amp; FinTag</h2>
+				{{#> faq_item question="How does pay-per-click work, and what happens if Pro lapses?" expanded=true}}
+					<p>In Advanced options, enable <strong>Paid link</strong>, enter your receiving Core ID and set a price up to {{paid_link_max_amount_formatted}}. The payment page displays your Core ID and description publicly.</p>
+					<p>Each confirmed CorePort payment buys one redirect attempt. {{#if payment_collector_configured}}{{#if payment_portal_fee_percent}}A {{payment_portal_fee_percent}}% portal fee applies to paid-link sales. {{/if}}{{/if}}View earnings in <a href="/links">My links</a>.</p>
+					<p><strong>Payment collection stops as soon as Pro expires.</strong> Visitors may reach the destination for free, even during grace. Renew before expiry or remove the link and protect the content at its destination.</p>
+				{{/faq_item}}
+				{{#> faq_item question="What is FinTag kickback?"}}
+					<p>Enter your XCB address in <strong>FinTag</strong> and a percentage in <strong>FinTag fee</strong>. The redirect page shares these details with apps that support FinTag. The app decides how to handle the fee. Adding a FinTag alone does not charge visitors.</p>
+				{{/faq_item}}
+				{{#> faq_item question="How do I request a refund for a paid link?"}}
+					<p>Contact the seller directly with your short URL, transaction ID and reason for the request. The seller must resolve it within seven days. You can also sign in and use <a href="/refunds">Refunds</a> to request email forwarding, but CorePass account aliases cannot receive email. For Pro purchases, see <a href="/terms#withdrawal">withdrawal and Pro refunds</a>.</p>
+				{{/faq_item}}
+			</section>
+
+			<section id="accounts">
+				<h2>Accounts &amp; API</h2>
+				{{#> faq_item question="How do I sign in, register or recover my account?"}}
+					<p>Enable CorePass as a passkey provider using the <a href="https://corepass.net/passkey/" target="_blank" rel="noopener noreferrer">setup manual</a>. On the <a href="/login">sign-in page</a>, choose <strong>Create an account</strong> or <strong>Sign in with CorePass</strong>. Approve the request and return to the same browser.</p>
+					<p>If you lost your passkey, select <strong>Recover account</strong> and use the original Core ID. Recovery signs out other sessions. Adding a replacement removes previous {{site_name}} passkeys. Review the warnings in CorePass before approving.</p>
+				{{/faq_item}}
+				{{#> faq_item question="How do I use the API and manage my keys?"}}
+					<p>Open <a href="/settings#apikey-wrapper">Settings → API keys</a>. Free includes {{api_key_limits.free}} key and Pro allows up to {{api_key_limits.pro}}. Use a separate key per integration so you can replace one without interrupting the others.</p>
+					<p>Copy the secret when it appears and keep it on your server. Send it in the <code>X-API-KEY</code> header to create, retrieve or delete links.{{#if api_docs_url}} See the <a href="{{api_docs_url}}" target="_blank" rel="noopener noreferrer">API documentation</a> for examples.{{/if}}</p>
+				{{/faq_item}}
+				{{#> faq_item question="How many links can I create per second?"}}
+					<p>Free accounts can create up to {{creation_limits.free.limit}} links per second and Pro accounts up to {{pro_rate}}. The limit applies across all keys for an account.{{#if allow_anonymous}} Without signing in, you can create {{creation_limits.anonymous.limit}} link every {{creation_limits.anonymous.window}} seconds per IP address.{{/if}} If you get a 429 error, wait before retrying and slow down your requests.</p>
+				{{/faq_item}}
+				{{#if report_email}}
+					{{#> faq_item question="How do I report a suspicious link?"}}
+						<p>Use <a href="/report">Report abuse</a> to send the short URL and a description of the problem for review. Avoid opening a link you believe is unsafe.</p>
+					{{/faq_item}}
+				{{/if}}
+			</section>
+		</div>
+	</div>
+</main>
+{{> footer}}
+{{#extend "scripts"}}
+	<script type="module" src="/scripts/faq.js"></script>
+{{/extend}}

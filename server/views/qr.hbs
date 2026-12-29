@@ -1,0 +1,13 @@
+{{> header}}
+
+<main id="qr-page">
+  <h1>QR code</h1>
+  {{#if protected_qr}}
+    <p>Enter the password to show the QR code.</p>
+    {{> protected/form}}
+  {{else}}
+    {{> qr/code}}
+  {{/if}}
+</main>
+
+{{> footer}}

@@ -1,0 +1,49 @@
+<div class="admin-meta">
+	<span role="status">
+		{{#if rows}}
+			{{#ifEquals total 1}}<strong>1</strong> {{singular}}{{else}}<strong>{{start}}–{{end}}</strong> of {{totalLabel}} {{view}}{{/ifEquals}}
+		{{else}}No {{view}}{{/if}}
+		{{#if filtered}}<span class="admin-filtered">Filtered</span>{{/if}}
+	</span>
+	{{#ifEquals view "links"}}
+		<label class="admin-mobile-sort">Sort
+			<select aria-label="Sort links" data-sort-mobile>
+				<option value="">Newest</option>
+				<option value="created_at:asc">Oldest</option>
+				<option value="views:desc">Most views</option>
+				<option value="views:asc">Fewest views</option>
+				<option value="earnings:desc">Highest earnings</option>
+				<option value="earnings:asc">Lowest earnings</option>
+				<option value="short_link:asc">Short link A–Z</option>
+				<option value="short_link:desc">Short link Z–A</option>
+				<option value="target:asc">Destination A–Z</option>
+				<option value="target:desc">Destination Z–A</option>
+			</select>
+		</label>
+	{{/ifEquals}}
+</div>
+{{#if rows}}
+	<table class="admin-table" aria-label="{{name}}">
+		<thead><tr>{{> (lookup . "head")}}</tr></thead>
+		<tbody>
+			{{#each rows}}{{> (lookup @root "row")}}{{/each}}
+		</tbody>
+	</table>
+{{else}}
+	<div class="admin-empty">
+		<span class="admin-symbol">{{> (lookup . "icon")}}</span>
+		{{#if filtered}}
+			<h2>No matching {{view}}</h2>
+			<p>Try a different search or clear the filters.</p>
+			<button type="button" data-reset>Clear all filters</button>
+		{{else}}
+			<h2>No {{view}} yet</h2>
+			{{#ifEquals view "users"}}<p>New accounts will appear here.</p>{{/ifEquals}}
+			{{#ifEquals view "links"}}<p>Short links will appear here as people create them.</p>{{/ifEquals}}
+			{{#ifEquals view "domains"}}<p>Add a custom domain to manage its links here.</p>{{/ifEquals}}
+			{{#ifEquals view "payments"}}<p>Completed payments for paid links will appear here.</p>{{/ifEquals}}
+			{{#ifEquals view "refunds"}}<p>Requests sent to sellers will appear here.</p>{{/ifEquals}}
+		{{/if}}
+	</div>
+{{/if}}
+{{> admin/table_nav}}

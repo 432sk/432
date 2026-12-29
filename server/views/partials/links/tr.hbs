@@ -1,0 +1,65 @@
+<tr id="tr-{{id}}" {{#if swap_oob}}hx-swap-oob="true"{{/if}}>
+	<td class="short-link right-fade">
+		<div class="clipboard small">
+			<button
+				aria-label="Copy"
+				hx-on:click="handleShortURLCopyLink(this);"
+				data-url="{{link.url}}"
+			>
+				{{> icons/copy}}
+			</button>
+			{{> icons/check}}
+		</div>
+		<a href="{{link.url}}" title="{{link.link}}" target="_blank" rel="noopener noreferrer">
+			{{link.link}}
+		</a>
+	</td>
+	<td class="original-url right-fade">
+		<a href="{{target}}" title="{{target}}" target="_blank" rel="noopener noreferrer">
+			{{target}}
+		</a>
+		{{#if description}}
+			<p class="description">
+				{{description}}
+			</p>
+		{{/if}}
+	</td>
+	<td class="created-at">
+		{{relative_created_at}}
+		{{#if relative_expire_in}}
+			<p class="description">
+				Expires in {{relative_expire_in}}
+			</p>
+		{{/if}}
+	</td>
+	<td class="views">
+		{{visit_count}}<span class="views-label"> views</span>
+	</td>
+	{{#if can_use_earnings}}
+		<td class="earnings">
+			<span>{{earnings_formatted}}</span>
+			<small>Paid {{successful_payments}}×</small>
+		</td>
+	{{/if}}
+	{{#if can_use_favorites}}
+		<td class="favorite">
+			<button
+				class="action favorite {{#if favorite}}active{{/if}}"
+				aria-label="{{#if favorite}}Remove from favourites{{else}}Add to favourites{{/if}}"
+				data-tooltip="{{#if favorite}}Remove from favourites{{else}}Add to favourites{{/if}}"
+				hx-patch="/api/links/{{id}}/favorite"
+				hx-vals='{"favorite":{{#if favorite}}false{{else}}true{{/if}} }'
+				hx-swap="none"
+				hx-sync="this:drop"
+			>
+				{{> icons/heart}}
+			</button>
+		</td>
+	{{/if}}
+	{{> links/actions}}
+</tr>
+<tr class="edit">
+	<td class="loading">
+		{{> icons/spinner}}
+	</td>
+</tr>

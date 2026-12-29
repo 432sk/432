@@ -1,0 +1,303 @@
+{{> header}}
+<section id="pro" class="section-container">
+	<div class="pro-hero">
+		<h1>{{#if is_pro}}Your <span class="highlight">Pro</span> plan{{else}}Upgrade to <span class="highlight">Pro</span>{{/if}}</h1>
+		{{#if is_pro}}
+			{{#if pro_expires_at_label}}
+				<p class="hero-subtitle">Your Pro plan is active until {{pro_expires_at_label}}.</p>
+			{{else}}
+				<p class="hero-subtitle">Your Pro access is active.</p>
+			{{/if}}
+		{{else}}
+			<p class="hero-subtitle">Use your own domain, protect your links, and track visits.</p>
+		{{/if}}
+	</div>
+
+	<div class="pro-flex-layout">
+		<div class="pricing-card">
+			<div class="pricing-header">
+				<h2>{{> icons/crown}} {{site_name}} Pro</h2>
+				<p class="price-reference">One-time payments. No automatic renewal.</p>
+			</div>
+			<div class="subscribe-section">
+				{{#if is_pro}}
+					<div class="subscription-status">
+						<strong>Current Pro access is active.</strong>
+						{{#if is_admin_pro}}
+							<p class="subscription-note">Included with your admin account.</p>
+						{{else}}
+							{{#if pro_subscribed_at_label}}
+								<p class="subscription-note">Subscribed on {{pro_subscribed_at_label}}.</p>
+							{{/if}}
+							{{#if pro_expires_at_label}}
+								<p class="subscription-note">Paid through {{pro_expires_at_label}}.</p>
+							{{/if}}
+						{{/if}}
+					</div>
+				{{/if}}
+
+				{{#if coreport_confirmed}}
+					<p class="subscription-note" role="status">CorePort confirmed your payment of {{coreport_confirmed}}{{#if coreport_term_days}} for {{coreport_term_days}} days of Pro{{/if}}.</p>
+				{{/if}}
+				{{#if coreport_pending}}
+					{{#if coreport_term_days}}<strong>{{coreport_term_days}} days of Pro</strong>{{/if}}
+					{{> coreport_pending}}
+				{{else if coreport_can_pay}}
+					<form class="coreport-payment-form" method="post" action="/api/coreport/pro">
+						<input type="hidden" name="quoted_price" value="{{pro_price}}">
+						{{> pro_options selectable=true}}
+						<button class="button primary subscribe-btn" type="submit">
+							<span>{{> icons/star}}</span>
+							{{#if is_paid_pro}}Extend Pro{{else}}Activate Pro{{/if}} with CorePort
+						</button>
+					</form>
+					<details class="pro-custom">
+						<summary>Pay a custom amount {{> icons/chevron_down}}</summary>
+						<form class="coreport-payment-form" method="post" action="/api/coreport/pro">
+							<input type="hidden" name="plan" value="custom">
+							<input type="hidden" name="quoted_price" value="{{pro_price}}">
+							<p class="subscription-note">Every {{pro_price}} USDX adds 30 days. Custom payments buy time proportionally. Only Yearly includes the {{pro_plans.annual.bonusDays}} free days.</p>
+							<label for="pro-amount">Payment amount (USDX)</label>
+							<input id="pro-amount" type="number" name="amount" min="0.01" max="999999" step="0.01" inputmode="decimal" value="{{pro_price}}" required>
+							<button class="button secondary subscribe-btn" type="submit">Pay custom amount with CorePort</button>
+						</form>
+					</details>
+				{{else}}
+					{{> pro_options}}
+					{{#unless user}}
+						<a class="button primary subscribe-btn" href="/login?returnTo=/pro">
+							<span>{{> icons/star}}</span>
+							Sign in to activate Pro
+						</a>
+					{{else unless is_admin_pro}}
+						<p class="subscription-note error">CorePort payments are temporarily unavailable.</p>
+					{{/unless}}
+				{{/if}}
+				{{#unless is_admin_pro}}
+					<p class="subscription-note">CorePort shows any fees before you pay. Return here to check your new expiry date.</p>
+					<p class="subscription-note"><a href="/terms#pro" target="_blank" rel="noopener noreferrer">Pro terms and refunds</a> · <a href="/privacy#payments" target="_blank" rel="noopener noreferrer">Payment privacy</a></p>
+					{{#if pro_in_grace}}
+						<p class="subscription-note">During grace, your purchase extends the previous paid-through date. It must cover the elapsed time to reactivate Pro.</p>
+					{{/if}}
+				{{/unless}}
+				<p class="subscription-note"><a href="/faq#payments">Payment FAQ</a> · <a href="/faq#grace">What happens when Pro expires?</a></p>
+				<script src="/scripts/coreport.js?v=2" defer></script>
+			</div>
+		</div>
+		<div class="features-table">
+			<table>
+				<thead>
+					<tr>
+						<th>Feature</th>
+						<th>Free</th>
+						<th>Pro</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Lifetime Links<span class="feature-footnote-marker">{{> icons/square_asterisk}}</span></td>
+						<td><span class="status-icon neutral" role="img" aria-label="Time limited">{{> icons/clock_fading}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>API Access</td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>QR Code</td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>Multi-protocol links</td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>Custom Domains</td>
+						<td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td>
+						<td>30</td>
+					</tr>
+					<tr>
+						<td>Protocol Domains</td>
+						<td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td>
+						<td>
+							{{#if protocol_domains_available}}
+								<span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span>
+							{{else}}
+								<span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span>
+							{{/if}}
+						</td>
+					</tr>
+					<tr>
+						<td>Access Statistics</td>
+						<td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>Favourites</td>
+						<td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>Protected Links</td>
+						<td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>Link Expiration</td>
+						<td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>IPFS Gateway</td>
+						<td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>PayTo Gateway</td>
+						<td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>Media Player</td>
+						<td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr>
+						<td>FinTag Kickback</td>
+						<td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td>
+						<td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td>
+					</tr>
+					<tr><td>Disable Fresh links additions</td><td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td><td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td></tr>
+					<tr><td>Directory listing</td><td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td><td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td></tr>
+					<tr><td>Pay-per-click</td><td><span class="status-icon x" role="img" aria-label="Not included">{{> icons/x}}</span></td><td><span class="status-icon check" role="img" aria-label="Included">{{> icons/check}}</span></td></tr>
+					<tr>
+						<td>API Keys</td>
+						<td>1<span class="count-suffix">×</span></td>
+						<td>20<span class="count-suffix">×</span></td>
+					</tr>
+					<tr>
+						<td>Links per second <span class="inline-icon feature-label-icon">{{> icons/circle_gauge}}</span></td>
+						<td>10<span class="inline-icon rate-link-icon">{{> icons/link}}</span></td>
+						<td>1,000<span class="inline-icon rate-link-icon">{{> icons/link}}</span></td>
+					</tr>
+				</tbody>
+			</table>
+			<p class="table-note"><span class="inline-icon">{{> icons/clock_fading}}</span><span>Links created without an account are deleted after {{anonymous_link_days}} days. Free-account links are deleted after {{free_link_days}} days, while Pro links have no default expiration during active membership. After grace ends, lifetime Pro links expire {{free_link_days}} days from the paid Pro expiration date, and password-protected links are deleted.</span></p>
+			<p class="table-note secondary-note"><span class="inline-icon">{{> icons/circle_gauge}}</span><span>Without an account, you can create 1 link every 10 seconds.</span></p>
+			<p class="table-note secondary-note"><span class="inline-icon">{{> icons/square_asterisk}}</span><span>All links are subject to applicable laws, our Terms of Service, and platform policies.</span></p>
+		</div>
+	</div>
+	<div class="features-details">
+		<h3>What you get with Pro</h3>
+		<div class="features-grid">
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/compass}}</span>
+				<div>
+					<h4>Custom Domain</h4>
+					<p>Use up to 30 custom domains to create branded, professional short links.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/chart}}</span>
+				<div>
+					<h4>Detailed Statistics</h4>
+					<p>Track clicks, payments, UTM parameters, referrers, countries, browsers, and operating systems.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/link}}</span>
+				<div>
+					<h4>Protocol Domains</h4>
+					{{#if protocol_domains_available}}
+						<p>Use {{protocol_domains_label}} in addition to the default {{default_domain}} domain.</p>
+					{{else}}
+						<p>Protocol-specific domains are not currently available.</p>
+					{{/if}}
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/write}}</span>
+				<div>
+					<h4>Custom Address</h4>
+					<p>Choose a custom short URL instead of using random characters.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/infinity}}</span>
+				<div>
+					<h4>Lifetime Links<span class="feature-footnote-marker">{{> icons/square_asterisk}}</span></h4>
+					<p>Keep links without an expiration while Pro is active. Anonymous links are kept for {{anonymous_link_days}} days, and free-account links for {{free_link_days}} days.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/lock}}</span>
+				<div>
+					<h4>Protected Links</h4>
+					<p>Secure your links with password protection.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/clock}}</span>
+				<div>
+					<h4>Link Expiration</h4>
+					<p>Choose how long a link should last. <a href="/faq#features">Read about expiration limits</a>.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/globe}}</span>
+				<div>
+					<h4>IPFS Gateway</h4>
+					<p>Automatically serve decentralized content through the IPFS gateway.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/payto}}</span>
+				<div>
+					<h4>PayTo Gateway</h4>
+					<p>Open a PayTo request in the browser and choose a compatible payment QR format.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/magnet}}</span>
+				<div>
+					<h4>Media Player</h4>
+					<p>Play supported audio and video directly from magnet links.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/split}}</span>
+				<div>
+					<h4>FinTag Kickback</h4>
+					<p>Set custom FinTag kickback addresses for your links.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/circle_dollar_sign}}</span>
+				<div>
+					<h4>Pay-per-click</h4>
+					<p>Charge up to {{paid_link_max_amount_formatted}} per visit through CorePort. <a href="/faq#paid-links">Learn about fees and access after expiry</a>.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/notebook_tabs}}</span>
+				<div>
+					<h4>Directory Listing</h4>
+					<p>Publish selected links in a relevant directory category so visitors can discover them more easily.</p>
+				</div>
+			</div>
+			<div class="feature-item">
+				<span class="feature-icon">{{> icons/git_pull_request_arrow}}</span>
+				<div>
+					<h4>Query Parameter Forwarding</h4>
+					<p>Forward query parameters to a web destination while preserving its existing values. PayTo and magnet links skip forwarding.</p>
+				</div>
+			</div>
+		</div>
+		<p class="table-note"><a href="/faq#features">How to use each Pro feature</a></p>
+	</div>
+</section>
+
+{{> footer}}

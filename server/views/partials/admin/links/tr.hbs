@@ -1,0 +1,37 @@
+<tr id="tr-{{id}}">
+	<td class="admin-primary">
+		<div class="admin-identity">
+			<span class="admin-symbol" data-type="{{kind}}" title="{{kind}}">{{> (lookup . "typeIcon")}}</span>
+			<div>
+				<div class="admin-inline">
+					<a class="admin-truncate" href="{{link.url}}" title="{{link.link}}" target="_blank" rel="noopener noreferrer">{{link.link}}</a>
+					{{> admin/copy value=link.url label="short link"}}
+				</div>
+				<small>
+					{{#if user_id}}{{> admin/account}}{{else}}<a href="/admin?view=links&amp;anonymous=true">Anonymous</a>{{/if}}
+				</small>
+			</div>
+		</div>
+	</td>
+	<td data-label="Destination" class="admin-target">
+		<a class="admin-truncate" href="{{target}}" title="{{target}}" target="_blank" rel="noopener noreferrer">{{target}}</a>
+		{{#if description}}<small class="admin-truncate" title="{{description}}">{{description}}</small>{{/if}}
+	</td>
+	<td class="admin-state" data-label="Status">
+		{{#if banned}}<span class="admin-tag negative">Banned</span>
+		{{else if expired}}<span class="admin-tag">Expired</span>
+		{{else}}<span class="admin-tag positive">Active</span>{{/if}}
+		{{#if password}}<small>{{> icons/lock}} Protected</small>{{/if}}
+		{{#if paid}}<small>Paid link</small>{{/if}}
+	</td>
+	<td data-label="Created" title="{{created_at}}">
+		{{relative_created_at}}
+		{{#if relative_expire_in}}{{#unless expired}}<small>Expires in {{relative_expire_in}}</small>{{/unless}}{{/if}}
+	</td>
+	<td class="numeric" data-label="Views">{{visit_count}}</td>
+	<td class="numeric" data-label="Earned">
+		{{#if showEarnings}}{{earnings_formatted}}{{else}}<span class="admin-muted" aria-label="No earnings">—</span>{{/if}}
+		{{#if successful_payments}}<small>{{successful_payments}} paid</small>{{/if}}
+	</td>
+	{{> admin/links/actions}}
+</tr>

@@ -1,0 +1,57 @@
+<div class="login-panel" data-corepass data-return-to="{{return_to}}" data-origin="{{auth_origin}}">
+	<section class="login-actions" aria-labelledby="login-title">
+		<div class="login-brand"><img src="/images/corepass.svg" width="24" height="24" alt=""> CorePass</div>
+		<h1 id="login-title" tabindex="-1">Sign in to {{site_name}}</h1>
+		<p class="login-error" data-error role="alert" {{#unless error}}hidden{{/unless}}>{{error}}</p>
+		<p class="login-status" data-status role="status" hidden></p>
+		<button class="link" type="button" data-cancel-prompt hidden>Cancel passkey request</button>
+		<noscript>Enable JavaScript to use CorePass.</noscript>
+		<div data-step="choices">
+			<button class="primary" type="button" data-action="login" disabled><span>{{> icons/key}}</span>Sign in with CorePass</button>
+			<button class="login-alt" type="button" data-action="register" disabled><span>{{> icons/new_user}}</span>Create an account</button>
+			<button class="link" type="button" data-action="recover" disabled>Recover account</button>
+			<p class="auth-terms">By continuing, you agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>. See our <a href="/privacy#corepass" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+		</div>
+		<div data-step="register" hidden>
+			<p>Choose CorePass when your device asks where to save your passkey. Approve the request to share your Core ID, then return here.</p>
+			<button class="primary" type="button" data-action="create"><span>{{> icons/key}}</span>Create passkey</button>
+		</div>
+		<div data-step="waiting" hidden>
+			<p>Your passkey is saved. Approve the Core ID request in CorePass and return to this browser. We’ll check for confirmation automatically.</p>
+			<button class="login-alt" type="button" data-action="check">Check again</button>
+		</div>
+		<div data-step="recover" hidden>
+			<p>Use the Core ID linked to your {{site_name}} account. Approval signs out your other sessions. Adding a replacement passkey removes your previous {{site_name}} passkeys.</p>
+			<p>CorePass may also remove other passkeys saved for this Core ID on your phone. Only approve a recovery you started yourself.</p>
+			<button class="primary" type="button" data-action="start">Start recovery</button>
+		</div>
+		<div data-step="scan" hidden>
+			<p>Open CorePass on this device or scan the code using CorePass on your phone. Return to this browser after approval.</p>
+			<div class="login-qr" data-qr role="img" aria-label="Scan this code in CorePass to recover your account"></div>
+			<a class="button primary" data-open>Open CorePass</a>
+		</div>
+		<div data-step="replace" hidden>
+			<p>CorePass verified your identity. Choose CorePass to save the replacement passkey for this account.</p>
+			<button class="primary" type="button" data-action="replace">Add replacement passkey</button>
+		</div>
+		<button class="link" type="button" data-action="back" hidden>Back to sign in</button>
+	</section>
+	<aside class="login-guides" aria-labelledby="guide-title">
+		<h2 id="guide-title">Set up your passkey</h2>
+		<p>Enable CorePass as a passkey provider in your device settings. Watch the guide for your device.</p>
+		<div class="guide-buttons">
+			<button type="button" data-guide="android" aria-label="Play Android setup guide">
+				{{> icons/circle_play}} Android
+			</button>
+			<button type="button" data-guide="ios" aria-label="Play iOS setup guide">
+				{{> icons/circle_play}} iOS
+			</button>
+		</div>
+		<a href="https://corepass.net/passkey/" target="_blank" rel="noopener noreferrer">Setup manual {{> icons/arrow_up_right}}</a>
+		<a href="https://corepass.net/" target="_blank" rel="noopener noreferrer">Get CorePass {{> icons/arrow_up_right}}</a>
+	</aside>
+	<dialog aria-labelledby="guide-name">
+		<form method="dialog"><strong id="guide-name"></strong><button class="link" aria-label="Close guide">Close</button></form>
+		<img width="415" height="480" alt="">
+	</dialog>
+</div>

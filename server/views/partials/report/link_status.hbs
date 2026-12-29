@@ -1,0 +1,11 @@
+<div id="report-link-status" data-verified="{{#if verified}}true{{else}}false{{/if}}"
+  class="report-link-status {{#if verified}}success{{else}}error{{/if}}">
+  {{message}}
+</div>
+{{#unless email_mode}}
+<button id="report-submit" type="submit" class="primary" {{#unless verified}}disabled{{/unless}}
+  hx-swap-oob="outerHTML">
+  <span>{{> icons/spinner}}</span>
+  Send abuse report
+</button>
+{{/unless}}

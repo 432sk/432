@@ -1,0 +1,18 @@
+<div class="pro-options" role="{{#if selectable}}radiogroup{{else}}group{{/if}}" aria-label="Pro payment options">
+	<label class="pro-option">
+		{{#if selectable}}<input type="radio" name="plan" value="monthly" checked>{{/if}}
+		<span class="pro-period">Monthly <small>{{pro_plans.monthly.days}} days</small></span>
+		<span class="pro-cost">{{pro_plans.monthly.price}} <small>{{pro_currency}}</small></span>
+	</label>
+	<label class="pro-option annual">
+		{{#if selectable}}<input type="radio" name="plan" value="annual">{{/if}}
+		<span class="pro-period">
+			Yearly <small>{{pro_plans.annual.days}} days</small>
+			<span class="pro-bonus">{{pro_plans.annual.bonusDays}} days free</span>
+		</span>
+		<span class="pro-cost">
+			<s>{{pro_plans.annual.regularPrice}} {{pro_currency}}</s>
+			{{pro_plans.annual.price}} <small>{{pro_currency}}</small>
+		</span>
+	</label>
+</div>

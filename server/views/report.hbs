@@ -1,0 +1,27 @@
+{{> header}}
+<section id="report" class="section-container">
+  <h1>Report Abuse</h1>
+  <p>
+    Help us keep the Service safe by reporting shortened links used for phishing, malware, scams,
+    illegal content, impersonation, spam, or other harmful activity. We review reports as quickly as
+    reasonably possible and may disable links or accounts that violate our Terms of Service.
+  </p>
+  <p>
+    Do not open or interact with a destination you believe may be malicious. For an immediate
+    threat to life or safety, contact the appropriate local authorities first.
+  </p>
+  {{#if user}}
+    {{#if mail_enabled}}
+    {{> report/form}}
+    {{else}}
+      {{> report/email_form}}
+    {{/if}}
+  {{else}}
+    <div class="report-login-panel">
+      <p>Sign in to send an abuse report through the form.</p>
+      <a class="button primary" href="/login?returnTo=/report">Sign in to continue</a>
+    </div>
+    {{> report/email_form}}
+  {{/if}}
+</section>
+{{> footer}}

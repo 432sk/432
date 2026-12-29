@@ -1,0 +1,32 @@
+{{> header}}
+<main class="paid-link-page">
+	<section class="paid-link-card">
+		<span class="paid-link-icon">{{> icons/circle_dollar_sign}}</span>
+		<h1>Payment required</h1>
+		<p>You need to pay <strong>{{amount_formatted}}</strong> to reveal the destination and be redirected.</p>
+		{{#if description}}
+			<hr class="paid-description-divider">
+			<p class="paid-description">{{description}}</p>
+		{{/if}}
+		<section class="collector-identity" aria-label="Payment collector">
+			<img src="{{collector_identicon}}" width="96" height="96" alt="Collector identicon">
+			<div>
+				<small>Collector</small>
+				<code>{{collector_core_id_print}}</code>
+			</div>
+		</section>
+		{{#if coreport_pending}}
+			{{> coreport_pending}}
+		{{else if payment_available}}
+			<form method="post" action="{{checkout_action}}">
+				<button class="primary" type="submit">Pay {{amount_formatted}} with CorePort</button>
+			</form>
+			<p><small>Each payment buys one redirect attempt. Check any fees in CorePort and return to this browser after payment.</small></p>
+			<p><small><a href="/terms#paid-links" target="_blank" rel="noopener noreferrer">Paid-link terms and refunds</a> · <a href="/privacy#payments" target="_blank" rel="noopener noreferrer">Payment privacy</a></small></p>
+		{{else}}
+			<p class="error">Payments are temporarily unavailable. Please try again later.</p>
+		{{/if}}
+		<script src="/scripts/coreport.js" defer></script>
+	</section>
+</main>
+{{> footer}}

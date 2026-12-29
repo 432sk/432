@@ -1,0 +1,54 @@
+<form class="discovery-filter" method="get">
+	<select name="type" aria-label="Link type" onchange="this.form.requestSubmit()">
+		<option value="all" {{#if type_all}}selected{{/if}}>All types</option>
+		<option value="web" {{#if type_web}}selected{{/if}}>Web</option>
+		<option value="ipfs" {{#if type_ipfs}}selected{{/if}}>IPFS</option>
+		<option value="payto" {{#if type_payto}}selected{{/if}}>PayTo</option>
+		<option value="magnet" {{#if type_magnet}}selected{{/if}}>Magnet</option>
+	</select>
+	{{#if has_subcategories}}
+		<details class="discovery-subcategory-picker">
+			<summary title="{{#if selected_topic_summary}}{{selected_topic_summary}}{{else}}Choose genres and topics{{/if}}"><span class="topic-picker-label">{{#if selected_topic_summary}}{{selected_topic_summary}}{{else}}Genres and topics{{/if}}</span><span class="picker-chevron" aria-hidden="true"></span></summary>
+			<div class="discovery-subcategory-menu">
+				<input type="search" placeholder="Search genres or topics…" aria-label="Search genres or topics" oninput="filterDiscoverySubcategories(this)">
+				<div class="discovery-subcategory-list">
+					<input type="hidden" name="topics" value="{{topics_filter}}">
+					{{#each subcategories}}
+						<label class="checkbox" data-search-value="{{name}}">
+							<input type="checkbox" value="{{slug}}" data-topic-slug="{{slug}}" {{#if selected}}checked{{/if}} onchange="updateDiscoveryTopics(this)">
+							{{name}}
+						</label>
+					{{/each}}
+				</div>
+			</div>
+		</details>
+	{{/if}}
+	<input id="discovery-paid-filter" type="hidden" name="paid" value="{{paid_filter}}">
+	<label class="checkbox discovery-non-paid">
+		<input type="checkbox" {{#if non_paid}}checked{{/if}}
+			onchange="
+				document.getElementById('discovery-paid-filter').value = this.checked ? '0' : '1';
+				this.form.requestSubmit();
+			">
+		Free links only
+	</label>
+	{{#unless hide_sort}}<details class="discovery-sort-picker">
+		<summary>
+			<span class="inline-icon">{{> icons/list_sort_descending}}</span>
+			<span>{{#if sort_latest}}Latest{{else}}Popular{{/if}}</span>
+			<span class="picker-chevron" aria-hidden="true"></span>
+		</summary>
+		<div class="discovery-sort-menu">
+			<label class="{{#if sort_top}}selected{{/if}}">
+				<input type="radio" name="by" value="popular" {{#if sort_top}}checked{{/if}} onchange="this.form.requestSubmit()">
+				<span>Popular</span>
+				{{#if sort_top}}<span class="sort-check">{{> icons/check}}</span>{{/if}}
+			</label>
+			<label class="{{#if sort_latest}}selected{{/if}}">
+				<input type="radio" name="by" value="latest" {{#if sort_latest}}checked{{/if}} onchange="this.form.requestSubmit()">
+				<span>Latest</span>
+				{{#if sort_latest}}<span class="sort-check">{{> icons/check}}</span>{{/if}}
+			</label>
+		</div>
+	</details>{{/unless}}
+</form>

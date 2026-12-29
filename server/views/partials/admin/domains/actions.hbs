@@ -1,0 +1,12 @@
+<td class="admin-actions">
+	<div>
+		{{#> admin/more label=address}}
+			<a href="/admin?view=links&amp;domain={{address}}">{{> icons/link}} View links</a>
+			{{#if user_id}}<a href="/admin?view=domains&amp;user={{user_id}}">{{> icons/globe}} Domains by this user</a>{{/if}}
+			{{#unless banned}}
+				{{> admin/action className="admin-danger" icon="icons/stop" label="Ban domain" url="/confirm-domain-ban?id=" suffix=id}}
+			{{/unless}}
+			{{> admin/action className="admin-danger" icon="icons/trash" label="Delete domain" url="/confirm-domain-delete-admin?id=" suffix=id}}
+		{{/admin/more}}
+	</div>
+</td>

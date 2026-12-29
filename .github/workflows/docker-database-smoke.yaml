@@ -1,0 +1,63 @@
+name: Docker database smoke tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose-smoke:
+    name: ${{ matrix.database }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - database: sqlite
+            compose_file: docker-compose.yml
+          - database: postgres
+            compose_file: docker-compose.postgres.yml
+          - database: mariadb
+            compose_file: docker-compose.mariadb.yml
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create test environment
+        run: |
+          cat > .env <<'EOF'
+          SITE_NAME=432
+          DEFAULT_DOMAIN=localhost:3000
+          BETTER_AUTH_SECRET=test-secret-for-ci-only
+          DB_NAME=432
+          DB_USER=postgres
+          DB_PASSWORD=postgres
+          EOF
+
+      - name: Build and start ${{ matrix.database }} stack
+        run: docker compose -f ${{ matrix.compose_file }} up -d --build
+
+      - name: Wait for app health
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://localhost:3000/api/health; then
+              exit 0
+            fi
+            docker compose -f ${{ matrix.compose_file }} ps
+            sleep 2
+          done
+          docker compose -f ${{ matrix.compose_file }} logs
+          exit 1
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose -f ${{ matrix.compose_file }} logs
+
+      - name: Stop stack
+        if: always()
+        run: docker compose -f ${{ matrix.compose_file }} down -v
