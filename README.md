@@ -42,7 +42,7 @@ The public 432 portal runs at [432.sk](https://432.sk).
 
 The only prerequisite is [Node.js](https://nodejs.org/) 24 or newer. The Docker image tracks the latest Node.js release line. The default local database is SQLite. You can optionally use Postgres or MariaDB/MySQL for the database and Redis for cache/queues.
 
-1. Clone this repository or download the latest release from [bchainhub/432](https://github.com/bchainhub/432).
+1. Clone [432sk/432](https://github.com/432sk/432) or download a [release](https://github.com/432sk/432/releases).
 2. Install dependencies:
 
 ```sh
@@ -94,7 +94,7 @@ Available Compose files:
 Official Docker images are published to GitHub Container Registry:
 
 ```text
-ghcr.io/bchainhub/432
+ghcr.io/432sk/432
 ```
 
 Published database-default tags:
@@ -177,7 +177,7 @@ Set these GitHub repository secrets to enable deployment:
 | `GHCR_USERNAME` | No | GHCR username when the package is private |
 | `GHCR_TOKEN` | No | GHCR token with package read access when the package is private |
 
-When all required deploy secrets are present, pushes to `main` build and push `ghcr.io/bchainhub/432:latest`, SSH to the server, run `docker compose pull server`, and restart the service with `docker compose up -d server`.
+When all required deploy secrets are present, pushes to `main` build and push `ghcr.io/432sk/432:latest`, SSH to the server, run `docker compose pull server`, and restart the service with `docker compose up -d server`.
 
 ### Docker Database Persistence and Backups
 
@@ -216,7 +216,7 @@ For production, use Postgres with managed backups or scheduled database dumps.
 
 API documentation is kept in the repository:
 
-[View API documentation →](https://github.com/bchainhub/432/blob/main/docs/api.md)
+[View API documentation →](https://github.com/432sk/432/blob/main/docs/api.md)
 
 Local file: [docs/api.md](./docs/api.md)
 
@@ -234,7 +234,7 @@ All variables are optional except `BETTER_AUTH_SECRET`, which is required in pro
 4. Open `/login` and follow the [CorePass passkey setup manual](https://corepass.net/passkey/). Choose **Create an account**, then **Create passkey**. Select CorePass, approve sharing your Core ID and return to the same browser. For subsequent visits choose **Sign in with CorePass**.
 5. For a lost passkey, select **Recover account**. Scan the QR code or choose **Open CorePass** on the phone. Approve with the original Core ID, return to the browser that started recovery and add a replacement passkey. Approval ends existing sessions. The previous passkey is removed after the replacement is registered.
 
-CorePass passkeys are the only way to sign in or register. Each verified Core ID gets a separate account with a permanent, non-deliverable `@corepass.example` alias in Kutt's email-based tables. To grant administrator access, add the account's alias from the `users` table to `ADMIN_EMAILS`.
+CorePass passkeys are the only way to sign in or register. Each verified Core ID gets a separate account with a permanent, non-deliverable `@corepass.example` alias in the portal's email-based tables. To grant administrator access, add the account's alias from the `users` table to `ADMIN_EMAILS`.
 
 **Upgrading an existing installation**
 
@@ -309,7 +309,7 @@ BETTER_AUTH_SECRET_FILE=/path/to/secret_file
 | `REFUND_EMAIL_FROM_NAME` | Sender display name for refund-request emails | `432 Refunds` | `Example Refunds` |
 | `REPORT_EMAIL` | Abuse report recipient | - | `reports@432.sk` |
 | `CONTACT_EMAIL` | Public support contact | - | `support@example.com` |
-| `GIT_URL` | Repository URL. Footer repository links and API docs links are hidden when empty. | - | `https://github.com/bchainhub/432` |
+| `GIT_URL` | Repository URL. Footer repository links and API docs links are hidden when empty. | - | `https://github.com/432sk/432` |
 | `PRO_MEMBERSHIP` | Enable Pro membership UI | `false` | `true` |
 | `PRO_PRICE` | USDX per 30 days of Pro. Yearly costs ten times this amount. | `10` | `10` |
 | `PRO_CURRENCY` | CorePort quote currency for USDX | `USD` | `USD` |
@@ -329,8 +329,8 @@ BETTER_AUTH_SECRET_FILE=/path/to/secret_file
 
 1. Run `npm run migrate` before serving traffic. The `coreport_checkouts` table binds each checkout to a Pro account or paid link, its price, the receiving Core ID and any portal split. Finish outstanding checkouts from the previous release before switching. The new webhook needs a checkout reference.
 2. Set `BETTER_AUTH_URL` to the public HTTPS origin and `COREPORT_URL` to `https://coreport.net` for production. Set `COREPORT_CORE_ID` to the Pro merchant's mainnet Core ID. Paid links use the creator's receiving Core ID.
-3. Allow CorePort to reach `POST /api/coreport/webhook` over HTTPS. Set `COREPORT_WEBHOOK_URL` if it differs from the default. Check that the selected CorePort instance publishes its ES256 key at `/.well-known/jwks.json` or configure its trusted JWKS URL or public JWK. Checkout stops before redirecting the payer when Kutt cannot load a verification key.
-4. For signed links, set `COREPORT_LINK_KEY` to the key registered for the Pro merchant with CorePort (at least 32 characters). Kutt only signs links for that receiver. Automatic returns for unsigned links require CorePort to allow the return hostname. Payers can also go Back to Kutt in the same browser.
+3. Allow CorePort to reach `POST /api/coreport/webhook` over HTTPS. Set `COREPORT_WEBHOOK_URL` if it differs from the default. Check that the selected CorePort instance publishes its ES256 key at `/.well-known/jwks.json` or configure its trusted JWKS URL or public JWK. Checkout stops before redirecting the payer when 432 cannot load a verification key.
+4. For signed links, set `COREPORT_LINK_KEY` to the key registered for the Pro merchant with CorePort (at least 32 characters). 432 only signs links for that receiver. Automatic returns for unsigned links require CorePort to allow the return hostname. Payers can also go Back to 432 in the same browser.
 
 Set `PRO_PRICE=10` in existing deployment environments to adopt the new base price. The Pro page offers three one-time purchases.
 
@@ -344,7 +344,7 @@ Yearly charges for ten 30-day periods and credits twelve. The server fixes the s
 
 The payment link quotes USD, selects PayTo in USDX and requires strict USDX settlement. CorePort may add processing fees at checkout. Paid-link earnings use the verified seller payout after the configured split.
 
-A browser return can arrive before the signed webhook. Kutt waits for confirmation and ties the return to a per-browser HTTP-only cookie for 24 hours. Each successful paid-link checkout authorizes one redirect. Kutt removes unpaid checkouts after seven days. Run `node --test test/coreport*.test.js` to test with a disposable signing key and SQLite database.
+A browser return can arrive before the signed webhook. 432 waits for confirmation and ties the return to a per-browser HTTP-only cookie for 24 hours. Each successful paid-link checkout authorizes one redirect. 432 removes unpaid checkouts after seven days. Run `node --test test/coreport*.test.js` to test with a disposable signing key and SQLite database.
 
 ## Cloudflare Customer DNS Setup
 
@@ -397,7 +397,7 @@ When using Docker, mount the `custom_data` volume at `/432/custom`.
 
 ## Contributing
 
-Pull requests are welcome. For bugs and feature requests, use the GitHub issue templates in this repository.
+Pull requests are welcome. For bugs and feature requests, use the [GitHub issue templates](https://github.com/432sk/432/issues/new/choose).
 
 ## License
 

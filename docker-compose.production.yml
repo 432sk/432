@@ -2,7 +2,7 @@ name: "432"
 
 services:
   server:
-    image: ${IMAGE:-ghcr.io/bchainhub/432:latest}
+    image: ${IMAGE:-ghcr.io/432sk/432:latest}
     restart: always
     env_file:
       - .env

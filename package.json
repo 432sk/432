@@ -15,16 +15,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bchainhub/432.git"
+    "url": "git+https://github.com/432sk/432.git"
   },
   "keywords": [
     "url-shortener"
   ],
   "license": "CORE",
   "bugs": {
-    "url": "https://github.com/bchainhub/432/issues"
+    "url": "https://github.com/432sk/432/issues"
   },
-  "homepage": "https://github.com/bchainhub/432#readme",
+  "homepage": "https://github.com/432sk/432#readme",
   "dependencies": {
     "@better-auth/passkey": "^1.7.32",
     "@blockchainhub/blo": "^1.2.7",
