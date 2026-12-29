@@ -19,6 +19,7 @@ test.before(async () => {
 	await knex.schema.createTable("users", table => {
 		table.increments("id");
 		table.string("email");
+		table.string("core_id");
 		table.string("role").defaultTo("USER");
 		table.string("pro_status");
 		table.timestamp("pro_expires_at");

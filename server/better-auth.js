@@ -4,7 +4,6 @@ const corepass = require("./corepass");
 const { getDatabaseConnection } = require("./database-config");
 const query = require("./queries");
 const utils = require("./utils");
-const { ROLES } = require("./consts");
 
 let authPromise;
 let handlerPromise;
@@ -17,22 +16,18 @@ function getBaseURL() {
 
 async function ensureAppUser(authUser, sessionRecord) {
 	if (!authUser?.isCorePass || !sessionRecord?.id) return null;
-	const { registered, coreId } = await corepass.state({ user: authUser, session: sessionRecord });
+	const { registered, coreId: verifiedCoreId } = await corepass.state({ user: authUser, session: sessionRecord });
 	if (!registered) return null;
 
-	const email = authUser.email.toLowerCase();
-	const isAdmin = utils.getAdminEmails().includes(email);
-	let user = await query.user.find({ email });
+	const coreId = verifiedCoreId.trim().toUpperCase();
+	let user = await query.user.find({ core_id: coreId });
 
 	if (!user) {
 		user = await query.user.create({
-			email,
+			email: authUser.email.toLowerCase(),
 			password: null,
-			role: isAdmin ? ROLES.ADMIN : ROLES.USER,
 			verified: authUser.emailVerified ?? true,
-		});
-	} else if (isAdmin && user.role !== ROLES.ADMIN) {
-		user = await query.user.update({ id: user.id }, { role: ROLES.ADMIN });
+		}, coreId);
 	}
 
 	return {

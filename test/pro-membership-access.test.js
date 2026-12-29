@@ -13,7 +13,7 @@ test("manual Pro membership changes require an administrator", async t => {
 		NODE_ENV: "test", NODE_APP_INSTANCE: "1", REDIS_ENABLED: "false",
 		DB_CLIENT: "better-sqlite3", DB_FILENAME: join(directory, "test.sqlite"), DATABASE_URL: "",
 		DEFAULT_DOMAIN: "links.example.com", BETTER_AUTH_URL: "https://links.example.com",
-		BETTER_AUTH_SECRET: randomUUID(), ADMIN_EMAILS: "", PRO_MEMBERSHIP: "true"
+		BETTER_AUTH_SECRET: randomUUID(), ADMIN_COREIDS: "", PRO_MEMBERSHIP: "true"
 	});
 	const db = require("../server/knex");
 	const app = require("../server/server");

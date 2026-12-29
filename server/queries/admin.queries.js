@@ -1,5 +1,13 @@
 const knex = require("../knex");
 const env = require("../env");
+const { ROLES } = require("../consts");
+const { getAdminCoreIds } = require("../utils");
+
+// Match isAdmin for both positive and negated filters, including legacy accounts.
+function adminUser(query) {
+	query.where(legacy => legacy.whereNull("users.core_id").where("users.role", ROLES.ADMIN))
+		.orWhere(corepass => corepass.whereNotNull("users.core_id").whereIn("users.core_id", getAdminCoreIds()));
+}
 
 // One round trip for the unfiltered counts in the admin navigation.
 async function totals() {
@@ -33,4 +41,4 @@ function filterLink(query, value) {
 	);
 }
 
-module.exports = { totals, filterUser, filterLink };
+module.exports = { totals, filterUser, filterLink, adminUser };

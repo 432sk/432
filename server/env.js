@@ -84,7 +84,7 @@ const spec = {
   PAID_LINK_MAX_AMOUNT: num({ default: 10 }),
   BETTER_AUTH_URL: str({ default: "" }),
   BETTER_AUTH_SECRET: str({ default: "" }),
-  ADMIN_EMAILS: str({ default: "" }),
+	ADMIN_COREIDS: str({ default: "" }),
   CLOUDFLARE_CLIENT_ID: str({ default: "" }),
   CLOUDFLARE_CLIENT_SECRET: str({ default: "" }),
   CLOUDFLARE_REDIRECT_URI: str({ default: "" }),

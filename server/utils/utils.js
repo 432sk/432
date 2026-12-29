@@ -39,22 +39,18 @@ const customAlphabetRegex = new RegExp(`^[${customAlphabetEscaped}_-]+$`);
 const customAddressRegex = new RegExp("^[a-zA-Z0-9-_]+$");
 const customDomainLimit = 30;
 
-function getAdminEmails() {
-  if (!env.ADMIN_EMAILS) return [];
-
-  return env.ADMIN_EMAILS
-    .split(",")
-    .map(email => email.trim().toLowerCase())
-    .filter(Boolean);
+function getAdminCoreIds() {
+	return env.ADMIN_COREIDS.split(",")
+		.map(id => id.trim().toUpperCase())
+		.filter(id => /^(CB|AB|CE)\d{2}([A-F0-9]{40}|[A-F0-9]{114})$/.test(id));
 }
 
 function isAdmin(user) {
-  if (!user) return false;
-  if (user.admin === true) return true;
-  if (String(user.role).toUpperCase() === ROLES.ADMIN) return true;
-
-  const email = String(user.email || "").trim().toLowerCase();
-  return !!email && getAdminEmails().includes(email);
+	if (!user) return false;
+	// CorePass accounts may still have a role saved by the previous configuration.
+	const coreId = user.coreId ?? user.core_id;
+	if (coreId != null) return getAdminCoreIds().includes(coreId.trim().toUpperCase());
+	return user.admin === true || String(user.role).toUpperCase() === ROLES.ADMIN;
 }
 
 function deleteCurrentToken(res) {
@@ -357,13 +353,15 @@ const sanitize = {
   },
   user_admin: user => {
     const timestamps = parseTimestamps(user);
+		const admin = isAdmin(user);
     return {
       ...user,
       ...timestamps,
       links_count: (user.links_count ?? 0).toLocaleString("en-US"),
       relative_created_at: getTimeAgo(timestamps.created_at),
       relative_updated_at: getTimeAgo(timestamps.updated_at),
-      is_admin: isAdmin(user),
+			role: admin ? ROLES.ADMIN : ROLES.USER,
+			is_admin: admin,
       is_pro: hasProAccess(user),
       pro_expires_at_label: user.pro_expires_at
         ? new Date(user.pro_expires_at).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" })
@@ -626,7 +624,7 @@ module.exports = {
   generateId,
   getCustomCSSFileNames,
   getDifferenceFunction,
-  getAdminEmails,
+	getAdminCoreIds,
   getInitStats,
   getShortURL,
   getStatsPeriods,

@@ -1,4 +1,4 @@
-const { filterUser, filterLink } = require("./admin.queries");
+const { adminUser, filterUser, filterLink } = require("./admin.queries");
 const bcrypt = require("bcryptjs");
 const { subDays } = require("date-fns");
 
@@ -7,7 +7,6 @@ const redis = require("../redis");
 const knex = require("../knex");
 const checkout = require("./checkout.queries");
 const env = require("../env");
-const { ROLES } = require("../consts");
 
 const CustomError = utils.CustomError;
 
@@ -334,7 +333,7 @@ async function batchRemoveExpiredNonPro(cutoffDate = new Date()) {
             .whereNotNull("links.expire_in")
             .where("links.expire_in", "<", cutoff)
             .whereNotNull("users.id")
-            .whereNot("users.role", ROLES.ADMIN)
+						.whereNot(adminUser)
             .where(pro => {
               pro
                 .whereNotIn("users.pro_status", ["pro", "pro_plus"])

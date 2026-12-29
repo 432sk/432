@@ -50,7 +50,7 @@ test("administration", async t => {
 	const origin = "http://localhost:" + server.address().port;
 	Object.assign(process.env, {
 		DB_CLIENT: "better-sqlite3", DB_FILENAME: join(directory, "test.sqlite"), DATABASE_URL: "",
-		DEFAULT_DOMAIN: "432.example", REDIS_ENABLED: "false", ADMIN_EMAILS: "",
+		DEFAULT_DOMAIN: "432.example", REDIS_ENABLED: "false", ADMIN_COREIDS: "",
 		BETTER_AUTH_URL: origin, BETTER_AUTH_SECRET: randomUUID(), TRUST_PROXY: "false",
 		NODE_APP_INSTANCE: "1", NODE_ENV: "test", PRO_MEMBERSHIP: "true"
 	});

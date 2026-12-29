@@ -234,9 +234,11 @@ All variables are optional except `BETTER_AUTH_SECRET`, which is required in pro
 4. Open `/login` and follow the [CorePass passkey setup manual](https://corepass.net/passkey/). Choose **Create an account**, then **Create passkey**. Select CorePass, approve sharing your Core ID and return to the same browser. For subsequent visits choose **Sign in with CorePass**.
 5. For a lost passkey, select **Recover account**. Scan the QR code or choose **Open CorePass** on the phone. Approve with the original Core ID, return to the browser that started recovery and add a replacement passkey. Approval ends existing sessions. The previous passkey is removed after the replacement is registered.
 
-CorePass passkeys are the only way to sign in or register. Each verified Core ID gets a separate account with a permanent, non-deliverable `@corepass.example` alias in the portal's email-based tables. To grant administrator access, add the account's alias from the `users` table to `ADMIN_EMAILS`.
+CorePass passkeys are the only way to sign in or register. To grant administrator access, add the account's full Core ID to `ADMIN_COREIDS`. Separate multiple IDs with commas. Matching is case-insensitive. Restart the app with the updated environment to apply additions or removals to both sessions and API keys.
 
 **Upgrading an existing installation**
+
+Before upgrading, replace any administrator aliases with the corresponding Core IDs in `ADMIN_COREIDS`. An empty list disables administrator access for all CorePass accounts, including those previously promoted through an alias.
 
 Previous Google and wallet sessions no longer grant access to the site. Existing accounts, links and API keys stay in the database. Creating a CorePass account does not transfer ownership of existing links, Pro memberships or admin privileges. Plan access for existing users and administrators before deploying this change.
 
@@ -323,7 +325,7 @@ BETTER_AUTH_SECRET_FILE=/path/to/secret_file
 | `PAYMENT_COLLECTOR_COREID` | Optional portal fee collector for paid links; no portal fee is applied when empty | - | `cb71dda...` |
 | `PAYMENT_PORTAL_FEE_PERCENT` | Portal share of paid-link payments, a whole percentage from 0 to 99 | `2` | `2` |
 | `PAID_LINK_MAX_AMOUNT` | Maximum paid-link price in USDX | `10` | `10` |
-| `ADMIN_EMAILS` | Comma-separated admin account aliases | - | `<alias>@corepass.example` |
+| `ADMIN_COREIDS` | Comma-separated Core IDs of administrators | - | `CB…` |
 
 ## CorePort payments in USDX
 

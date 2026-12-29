@@ -1,4 +1,4 @@
-const { filterUser } = require("./admin.queries");
+const { adminUser, filterUser } = require("./admin.queries");
 const { addMinutes } = require("date-fns");
 const { randomUUID } = require("node:crypto");
 
@@ -13,7 +13,10 @@ async function find(match) {
   if ((match.id || match.apikey) && env.REDIS_ENABLED) {
     const key = redis.key.user(match.id || match.apikey);
     const cachedUser = await redis.client.get(key);
-    if (cachedUser) return JSON.parse(cachedUser);
+		if (cachedUser) {
+			const user = JSON.parse(cachedUser);
+			if (Object.hasOwn(user, "core_id")) return user;
+		}
   }
 
   const query = knex("users");
@@ -174,7 +177,7 @@ async function extendProFromCorePortPayment(params) {
 async function deactivateExpiredPro(now = new Date()) {
 	const cutoff = new Date(now.getTime() - env.PRO_GRACE_PERIOD_DAYS * 86400000);
 	const expiredUsers = await knex("users").whereIn("pro_status", ["pro", "pro_plus"])
-		.whereNot("role", ROLES.ADMIN).whereNotNull("pro_expires_at")
+		.whereNot(adminUser).whereNotNull("pro_expires_at")
 		.where("pro_expires_at", "<=", utils.dateToUTC(cutoff));
 	let count = 0;
 	for (const user of expiredUsers) {
@@ -206,7 +209,7 @@ async function deactivateExpiredPro(now = new Date()) {
 async function findProGraceNotices(now = new Date()) {
 	const cutoff = new Date(now.getTime() - env.PRO_GRACE_PERIOD_DAYS * 86400000);
 	return knex("users").select("id", "email", "pro_expires_at", "pro_grace_payment_pending")
-		.whereIn("pro_status", ["pro", "pro_plus"]).whereNot("role", ROLES.ADMIN)
+		.whereIn("pro_status", ["pro", "pro_plus"]).whereNot(adminUser)
 		.whereNull("pro_grace_notified_at")
 		.where("pro_expires_at", "<=", utils.dateToUTC(now))
 		.where("pro_expires_at", ">", utils.dateToUTC(cutoff));
@@ -221,6 +224,7 @@ async function findProExpirationNotices(now = new Date(), noticeDays = 7) {
 	const cutoff = new Date(now.getTime() + noticeDays * 24 * 60 * 60 * 1_000);
 	return knex("users")
 		.select("id", "email", "pro_expires_at")
+		.whereNot(adminUser)
 		.whereNot("pro_status", "free")
 		.whereNotNull("pro_expires_at")
 		.whereNull("pro_expiration_notified_at")
@@ -248,6 +252,7 @@ async function remove(user) {
 
 const selectable_admin = [
   "users.id",
+	"users.core_id",
   "users.email",
   "users.verified",
   "users.role",
@@ -270,8 +275,23 @@ function normalizeMatch(match) {
   return newMatch;
 }
 
+function filterMembership(query, params) {
+	if (params.role === ROLES.ADMIN) query.where(adminUser);
+	else if (params.role === ROLES.USER) query.whereNot(adminUser);
+	else if (params.role) query.where("users.role", params.role);
+
+	if (params.pro === undefined) return;
+	const now = utils.dateToUTC(new Date());
+	const activePro = builder => builder
+		.whereNotNull("users.pro_status")
+		.whereIn("users.pro_status", ["pro", "pro_plus"])
+		.where(expiry => expiry.whereNull("users.pro_expires_at").orWhere("users.pro_expires_at", ">=", now));
+
+	if (params.pro) query.where(builder => builder.where(adminUser).orWhere(activePro));
+	else query.whereNot(adminUser).whereNot(activePro);
+}
+
 async function getAdmin(match, params) {
-  const adminEmails = utils.getAdminEmails();
   const query = knex("users")
     .select(...selectable_admin)
     .select("l.links_count")
@@ -287,22 +307,7 @@ async function getAdmin(match, params) {
 
 	filterUser(query, params?.search, "users.id");
 
-  if (params?.role) {
-    const adminEmails = utils.getAdminEmails();
-    if (params.role === ROLES.ADMIN) {
-      query.andWhere(builder => {
-        builder
-          .where("users.role", ROLES.ADMIN)
-          .orWhereIn("users.email", adminEmails.length ? adminEmails : [""]);
-      });
-    } else if (params.role === ROLES.USER) {
-      query
-        .whereNot("users.role", ROLES.ADMIN)
-        .whereNotIn("users.email", adminEmails.length ? adminEmails : [""]);
-    } else {
-      query.andWhere("users.role", params.role);
-    }
-  }
+	filterMembership(query, params);
 
   if (params?.domains !== undefined) {
     query.andWhere("d.domains", params?.domains ? "is not" : "is", null);
@@ -310,40 +315,6 @@ async function getAdmin(match, params) {
 
   if (params?.links !== undefined) {
     query.andWhere("links_count", params?.links ? "is not" : "is", null);
-  }
-
-  if (params?.pro !== undefined) {
-    const now = utils.dateToUTC(new Date());
-    if (params.pro) {
-      query.andWhere(builder => {
-        builder
-          .where("users.role", ROLES.ADMIN)
-          .orWhereIn("users.email", adminEmails.length ? adminEmails : [""])
-          .orWhere(pro => {
-            pro
-              .whereIn("users.pro_status", ["pro", "pro_plus"])
-              .where(expiry => {
-                expiry
-                  .whereNull("users.pro_expires_at")
-                  .orWhere("users.pro_expires_at", ">=", now);
-              });
-          });
-      });
-    } else {
-      query
-        .whereNot("users.role", ROLES.ADMIN)
-        .whereNotIn("users.email", adminEmails.length ? adminEmails : [""])
-        .andWhere(builder => {
-          builder
-            .whereNotIn("users.pro_status", ["pro", "pro_plus"])
-            .orWhereNull("users.pro_status")
-            .orWhere(expired => {
-              expired
-                .whereNotNull("users.pro_expires_at")
-                .where("users.pro_expires_at", "<", now);
-            });
-        });
-    }
   }
 
   query.leftJoin(
@@ -366,7 +337,6 @@ async function getAdmin(match, params) {
 }
 
 async function totalAdmin(match, params) {
-  const adminEmails = utils.getAdminEmails();
   const query = knex("users")
     .count("* as count")
     .fromRaw("users")
@@ -374,22 +344,7 @@ async function totalAdmin(match, params) {
 
 	filterUser(query, params?.search, "users.id");
 
-  if (params?.role) {
-    const adminEmails = utils.getAdminEmails();
-    if (params.role === ROLES.ADMIN) {
-      query.andWhere(builder => {
-        builder
-          .where("users.role", ROLES.ADMIN)
-          .orWhereIn("users.email", adminEmails.length ? adminEmails : [""]);
-      });
-    } else if (params.role === ROLES.USER) {
-      query
-        .whereNot("users.role", ROLES.ADMIN)
-        .whereNotIn("users.email", adminEmails.length ? adminEmails : [""]);
-    } else {
-      query.andWhere("users.role", params.role);
-    }
-  }
+	filterMembership(query, params);
 
   if (params?.domains !== undefined) {
     query.andWhere("domains", params?.domains ? "is not" : "is", null);
@@ -414,47 +369,14 @@ async function totalAdmin(match, params) {
     );
   }
 
-  if (params?.pro !== undefined) {
-    const now = utils.dateToUTC(new Date());
-    if (params.pro) {
-      query.andWhere(builder => {
-        builder
-          .where("users.role", ROLES.ADMIN)
-          .orWhereIn("users.email", adminEmails.length ? adminEmails : [""])
-          .orWhere(pro => {
-            pro
-              .whereIn("users.pro_status", ["pro", "pro_plus"])
-              .where(expiry => {
-                expiry
-                  .whereNull("users.pro_expires_at")
-                  .orWhere("users.pro_expires_at", ">=", now);
-              });
-          });
-      });
-    } else {
-      query
-        .whereNot("users.role", ROLES.ADMIN)
-        .whereNotIn("users.email", adminEmails.length ? adminEmails : [""])
-        .andWhere(builder => {
-          builder
-            .whereNotIn("users.pro_status", ["pro", "pro_plus"])
-            .orWhereNull("users.pro_status")
-            .orWhere(expired => {
-              expired
-                .whereNotNull("users.pro_expires_at")
-                .where("users.pro_expires_at", "<", now);
-            });
-        });
-    }
-  }
-
   const [{ count }] = await query;
 
   return typeof count === "number" ? count : parseInt(count);
 }
 
-async function create(params) {
+async function create(params, verifiedCoreId = null) {
   let [user] = await knex("users").insert({
+		core_id: verifiedCoreId,
     email: params.email,
     password: params.password,
     role: params.role ?? ROLES.USER,
